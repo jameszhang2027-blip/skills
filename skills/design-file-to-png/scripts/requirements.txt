@@ -1,0 +1,12 @@
+# 核心转换依赖（pip 安装，均为跨平台纯 Python / 带 wheel）
+psd-tools>=1.9
+Pillow>=10.0
+pymupdf>=1.24
+
+# 以下为系统级工具，非 pip 包，单独安装（方法见 SKILL.md「环境准备」）：
+#   pngquant —— 可选，压缩用；装不上自动降级 Pillow optimize
+#              macOS: brew install pngquant
+#              Windows: winget install pngquant / choco install pngquant / scoop install pngquant
+#   inkscape —— 仅处理 CDR 必需（老版 .ai 兜底也用）；跨平台提供官方安装包
+#              macOS: brew install --cask inkscape
+#              Windows: winget install Inkscape.Inkscape 或官网下载

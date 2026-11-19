@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Mobile UI Design — 预览</title>
+<style>
+:root{
+  --primary:#4D7CFE; --primary-soft:#EAF1FF; --primary-deep:#2F5FE0;
+  --bg:#F4F6FB; --card:#FFFFFF;
+  --text-main:#1C2333; --text-sub:#8A93A6; --text-light:#B4BCCB;
+  --success:#34C77B; --warning:#FF9F43; --danger:#FF6B6B;
+  --radius:16px; --radius-sm:12px;
+  --shadow:0 6px 20px rgba(46,70,130,0.06);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+body{font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif;background:#fff;
+  display:flex;gap:56px;justify-content:center;align-items:flex-start;padding:56px 40px;}
+.phone{width:390px;height:844px;background:var(--bg);border-radius:44px;border:10px solid #1C2333;
+  box-shadow:0 24px 64px rgba(28,35,51,0.18);overflow:hidden;position:relative;flex-shrink:0;
+  display:flex;flex-direction:column;}
+.statusbar{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 24px;font-size:14px;font-weight:600;color:var(--text-main);flex-shrink:0}
+.content{flex:1;overflow:hidden;padding:0 20px;display:flex;flex-direction:column;gap:12px}
+.tabbar{height:84px;background:var(--card);border-top:1px solid #F2F4F9;display:flex;flex-shrink:0}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;color:var(--text-light)}
+.tab.on{color:var(--primary);font-weight:600}
+.navbar{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 4px;flex-shrink:0}
+.navbar .title{font-size:20px;font-weight:700;color:var(--text-main)}
+.nav-right{width:34px;height:34px;border-radius:17px;background:var(--card);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+h1.greet{font-size:22px;font-weight:700;color:var(--text-main);margin:8px 0 12px}
+.grad-card{border-radius:var(--radius);padding:18px;color:#fff;background:linear-gradient(135deg,#4D7CFE,#2F5FE0);box-shadow:0 10px 26px rgba(77,124,254,.28)}
+.grad-card .lab{font-size:12px;opacity:.85}
+.grad-card .val{font-size:30px;font-weight:700;margin-top:4px}
+.grad-card .row{display:flex;gap:16px;margin-top:12px;font-size:11px;opacity:.9}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--card);border-radius:var(--radius-sm);padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow)}
+.ic{width:36px;height:36px;border-radius:11px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center}
+.ic svg{width:20px;height:20px}
+.tile .t{font-size:14px;font-weight:600;color:var(--text-main)}
+.tile .s{font-size:11px;color:var(--text-sub)}
+.sect{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.sect .h{font-size:16px;font-weight:600;color:var(--text-main)}
+.sect .more{font-size:11px;color:var(--text-light)}
+.chips{display:flex;gap:8px}
+.chip{font-size:11px;font-weight:600;padding:3px 8px;border-radius:99px;background:#fff;color:var(--text-sub)}
+.chip.on{background:var(--primary);color:#fff}
+.lrow{background:var(--card);border-radius:var(--radius-sm);padding:12px 14px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow)}
+.lrow .nm{font-size:14px;font-weight:600;color:var(--text-main)}
+.lrow .sb{font-size:11px;color:var(--text-sub);margin-top:2px}
+.lrow .grow{flex:1}
+.badge{font-size:11px;font-weight:600;padding:3px 8px;border-radius:99px;background:#E9FAF1;color:var(--success)}
+.badge.warn{background:#FFF4E5;color:var(--warning)}
+.gauge-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0 2px}
+.gauge-num{font-size:34px;font-weight:700;color:var(--primary)}
+.gauge-lab{font-size:11px;color:var(--text-sub)}
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mode{height:62px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10px;color:var(--text-sub)}
+.mode.on{background:var(--primary-soft);color:var(--primary);font-weight:600}
+.mode svg{width:20px;height:20px}
+.slider{position:relative;height:6px;border-radius:3px;background:#E9EDF5;margin:10px 2px 4px}
+.slider .fill{position:absolute;left:0;top:0;bottom:0;width:64%;background:var(--primary);border-radius:3px}
+.slider .dot{position:absolute;left:64%;top:50%;transform:translate(-50%,-50%);width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--primary);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.info2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.info2 .num{font-size:18px;font-weight:700;color:var(--text-main)}
+.info2 .lab{font-size:10px;color:var(--text-light);margin-top:2px}
+.avatar-row{display:flex;align-items:center;gap:14px;padding:12px 0 2px}
+.avatar{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#7FA6FF,#4D7CFE);display:flex;align-items:center;justify-content:center;font-size:26px}
+.avatar-row .nm{font-size:18px;font-weight:700;color:var(--text-main)}
+.vip{display:inline-block;font-size:11px;font-weight:600;padding:3px 8px;border-radius:99px;background:var(--primary-soft);color:var(--primary);margin-left:8px;vertical-align:2px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.qitem{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--text-sub);position:relative}
+.qic{width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.qic svg{width:20px;height:20px}
+.dotmark{position:absolute;top:-3px;right:14px;min-width:16px;height:16px;border-radius:8px;background:var(--danger);color:#fff;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.menu{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:0 16px}
+.mrow{height:48px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #F2F4F9}
+.mrow:last-child{border-bottom:none}
+.mic{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center}
+.mic svg{width:16px;height:16px}
+.mrow .t{flex:1;font-size:14px;font-weight:500;color:var(--text-main)}
+.arrow{color:var(--text-light);font-size:16px}
+.switch{width:40px;height:22px;border-radius:11px;background:var(--primary);position:relative}
+.switch::after{content:"";position:absolute;right:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.legend{width:100%;text-align:center;color:var(--text-light);font-size:12px;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<!-- ===== 屏1 首页/仪表盘 ===== -->
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span>􀙇 􀛨</span></div>
+  <div class="content">
+    <h1 class="greet">早上好，James 👋</h1>
+    <div class="grad-card">
+      <div class="lab">今日用电</div>
+      <div class="val">12.6 <span style="font-size:14px;font-weight:500">kW·h</span></div>
+      <div class="row"><span>● 实时功率 1.2 kW</span><span>较昨日 −8%</span></div>
+    </div>
+    <div class="grid2">
+      <div class="tile"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></div><div class="t">客厅空调</div><div class="s">运行中 · 24°C</div></div>
+      <div class="tile"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></div><div class="t">客厅灯</div><div class="s">已开启 · 80%</div></div>
+    </div>
+    <div class="sect"><span class="h">近 7 日趋势</span><span class="more">详情 ›</span></div>
+    <div class="card">
+      <svg width="100%" height="110" viewBox="0 0 320 110" preserveAspectRatio="none">
+        <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#4D7CFE" stop-opacity=".25"/><stop offset="1" stop-color="#4D7CFE" stop-opacity="0"/>
+        </linearGradient></defs>
+        <path d="M0,80 C40,72 60,44 100,50 C140,56 160,30 200,36 C240,42 270,64 320,52 L320,110 L0,110 Z" fill="url(#g1)"/>
+        <path d="M0,80 C40,72 60,44 100,50 C140,56 160,30 200,36 C240,42 270,64 320,52" fill="none" stroke="#4D7CFE" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="200" cy="36" r="5" fill="#fff" stroke="#4D7CFE" stroke-width="2.5"/>
+      </svg>
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-light);margin-top:6px"><span>周一</span><span>周二</span><span>周三</span><span>周四</span><span>周五</span><span>周六</span><span>周日</span></div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21H3z"/></svg>首页</div>
+    <div class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>设备</div>
+    <div class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>消息</div>
+    <div class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>我的</div>
+  </div>
+</div>
+
+<!-- ===== 屏2 设备列表页 ===== -->
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span>􀙇 􀛨</span></div>
+  <div class="content">
+    <div class="navbar"><span class="title">我的设备</span><div class="nav-right"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg></div></div>
+    <div class="chips">
+      <span class="chip on">全部 12</span><span class="chip">在线 9</span><span class="chip">离线 3</span><span class="chip">客厅</span><span class="chip">卧室</span>
+    </div>
+    <div class="sect"><span class="h">常用设备</span><span class="more">管理 ›</span></div>
+    <div class="lrow">
+      <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></div>
+      <div class="grow"><div class="nm">客厅空调</div><div class="sb">制冷 · 24°C · 静音</div></div><span class="badge">运行中</span>
+    </div>
+    <div class="lrow">
+      <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></div>
+      <div class="grow"><div class="nm">客厅吸顶灯</div><div class="sb">亮度 80% · 暖白</div></div><span class="badge">已开启</span>
+    </div>
+    <div class="lrow">
+      <div class="ic" style="background:#FFF4E5;color:var(--warning)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
+      <div class="grow"><div class="nm">扫地机器人</div><div class="sb">清扫中 · 剩余 26 分钟</div></div><span class="badge warn">低电量</span>
+    </div>
+    <div class="lrow">
+      <div class="ic" style="background:#F1F3F8;color:var(--text-light)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
+      <div class="grow"><div class="nm">玄关摄像头</div><div class="sb">上次在线 · 昨天 22:41</div></div><span class="badge" style="background:#F1F3F8;color:var(--text-light)">离线</span>
+    </div>
+    <div class="sect"><span class="h">场景</span><span class="more">全部 ›</span></div>
+    <div class="lrow">
+      <div class="ic" style="background:#E9FAF1;color:var(--success)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <div class="grow"><div class="nm">离家模式</div><div class="sb">关灯 · 关空调 · 布防</div></div><span class="arrow">›</span>
+    </div>
+    <div class="lrow" style="justify-content:center;color:var(--primary);font-size:14px;font-weight:600">＋ 添加设备</div>
+  </div>
+  <div class="tabbar">
+    <div class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21H3z"/></svg>首页</div>
+    <div class="tab on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>设备</div>
+    <div class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>消息</div>
+    <div class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>我的</div>
+  </div>
+</div>
+
+<!-- ===== 屏3 设备详情控制页 ===== -->
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span>􀙇 􀛨</span></div>
+  <div class="content">
+    <div class="navbar">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C2333" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>
+      <span class="title" style="font-size:16px">客厅空调</span>
+      <div class="nav-right"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4D7CFE" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.34 1.87l.06.06a2 2 0 11-2.83 2.83l-.06-.06A1.7 1.7 0 0015 19.4a1.7 1.7 0 00-1 1.55V21a2 2 0 11-4 0v-.09A1.7 1.7 0 009 19.4a1.7 1.7 0 00-1.87.34l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.7 1.7 0 004.6 15a1.7 1.7 0 00-1.55-1H3a2 2 0 110-4h.09A1.7 1.7 0 004.6 9a1.7 1.7 0 00-.34-1.87l-.06-.06a2 2 0 112.83-2.83l.06.06A1.7 1.7 0 009 4.6a1.7 1.7 0 001-1.55V3a2 2 0 114 0v.09a1.7 1.7 0 001 1.51 1.7 1.7 0 001.87-.34l.06-.06a2 2 0 112.83 2.83l-.06.06A1.7 1.7 0 0019.4 9a1.7 1.7 0 001.55 1H21a2 2 0 110 4h-.09a1.7 1.7 0 00-1.51 1z"/></svg></div>
+    </div>
+    <div style="text-align:center;font-size:11px;color:var(--text-sub)">制冷模式 · 运行中</div>
+    <div class="gauge-wrap">
+      <svg width="170" height="170" viewBox="0 0 170 170">
+        <circle cx="85" cy="85" r="72" fill="none" stroke="#E9EDF5" stroke-width="14"/>
+        <circle cx="85" cy="85" r="72" fill="none" stroke="#4D7CFE" stroke-width="14" stroke-linecap="round"
+          stroke-dasharray="452" stroke-dashoffset="158" transform="rotate(-90 85 85)"/>
+        <text x="85" y="82" text-anchor="middle" font-size="44" font-weight="700" fill="#4D7CFE">24°</text>
+        <text x="85" y="108" text-anchor="middle" font-size="11" fill="#8A93A6">目标温度</text>
+      </svg>
+    </div>
+    <div class="modes">
+      <div class="mode on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v10M12 3l-3 3M12 3l3 3"/><path d="M5 15c2 2 12 2 14 0"/></svg>制冷</div>
+      <div class="mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21V11M12 21l-3-3M12 21l3-3"/><path d="M5 9c2-2 12-2 14 0"/></svg>制热</div>
+      <div class="mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8c3-2 13-2 16 0M4 12c3-2 13-2 16 0M4 16c3-2 13-2 16 0"/></svg>送风</div>
+      <div class="mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>除湿</div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-sub)"><span>风速</span><span>自动 · 64%</span></div>
+      <div class="slider"><div class="fill"></div><div class="dot"></div></div>
+    </div>
+    <div class="info2">
+      <div class="card"><div class="num">1.2 kW</div><div class="lab">实时功率</div></div>
+      <div class="card"><div class="num">26.4°</div><div class="lab">室温</div></div>
+    </div>
+    <div class="lrow" style="margin-top:2px">
+      <div class="ic" style="background:#F0EDFF;color:#7B61FF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+      <div class="grow"><div class="nm">定时关闭</div><div class="sb">今晚 23:00</div></div><span class="arrow">›</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 屏4 个人中心 ===== -->
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span>􀙇 􀛨</span></div>
+  <div class="content">
+    <div class="navbar"><span class="title">我的</span><div class="nav-right"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4D7CFE" stroke-width="2"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg></div></div>
+    <div class="avatar-row">
+      <div class="avatar">🧑‍💻</div>
+      <div><div class="nm">James<span class="vip"> Pro 会员</span></div><div style="font-size:11px;color:var(--text-sub);margin-top:3px">智能家庭 · 12 台设备 · 3 位成员</div></div>
+    </div>
+    <div class="quad" style="margin-top:10px">
+      <div class="qitem"><div class="qic" style="background:#EAF1FF;color:#4D7CFE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21H3z"/></svg></div>我的家</div>
+      <div class="qitem"><div class="qic" style="background:#E9FAF1;color:#34C77B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21C7 17 3 13.5 3 9.5A4.5 4.5 0 0112 6a4.5 4.5 0 019 3.5C21 13.5 17 17 12 21z"/></svg></div>成员</div>
+      <div class="qitem"><div class="dotmark">3</div><div class="qic" style="background:#FFF4E5;color:#FF9F43"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/></svg></div>提醒</div>
+      <div class="qitem"><div class="qic" style="background:#F0EDFF;color:#7B61FF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 5.8L20 9l-4.3 3.8L17 19l-5-3.2L7 19l1.3-6.2L4 9l5.6-1.2z"/></svg></div>场景</div>
+    </div>
+    <div class="sect"><span class="h">通用</span></div>
+    <div class="menu">
+      <div class="mrow">
+        <div class="mic" style="background:#EAF1FF;color:#4D7CFE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/></svg></div>
+        <span class="t">外观与主题</span><span style="font-size:12px;color:var(--text-light)">跟随系统</span><span class="arrow">›</span>
+      </div>
+      <div class="mrow">
+        <div class="mic" style="background:#E9FAF1;color:#34C77B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M5 12l4-4M5 12l4 4M19 5v14"/></svg></div>
+        <span class="t">访客模式</span><span class="switch" style="background:#E3E7EF"></span>
+      </div>
+      <div class="mrow">
+        <div class="mic" style="background:#FFF4E5;color:#FF9F43"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <span class="t">家庭安全</span><span class="badge" style="margin-left:auto">已开启</span><span class="arrow">›</span>
+      </div>
+      <div class="mrow">
+        <div class="mic" style="background:#F0EDFF;color:#7B61FF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 015.8 1c0 2-3 2.5-3 4"/><circle cx="12" cy="17.5" r=".5" fill="currentColor"/></svg></div>
+        <span class="t">帮助与反馈</span><span class="arrow">›</span>
+      </div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21H3z"/></svg>首页</div>
+    <div class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>设备</div>
+    <div class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>消息</div>
+    <div class="tab on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>我的</div>
+  </div>
+</div>
+
+</body>
+</html>

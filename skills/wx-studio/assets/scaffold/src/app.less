@@ -1,0 +1,95 @@
+/* 全局样式与 Design Token 骨架
+   原则（超级单词项目定稿）：
+   1. token 全部挂 :root,page 双选择器 —— H5 没有 page 元素，只写 page 会导致
+      所有 var() 失效（按钮透明、圆环消失），只写 :root 则 weapp 失效；
+   2. 彩色只落在「可交互 + 反馈」处，底色/正文用中性带色调；
+   3. box-shadow 静态使用（不参与动画，weapp 性能红线）；
+   4. 字号基准 28rpx 正文 / 32rpx 按钮 / 24rpx 辅助（初中生可再放大一档） */
+
+:root,
+page {
+  /* 色板 —— 换主题只改这里 */
+  --c-primary: #6C5CE7;          /* 主色：按钮、选中态、进度 */
+  --c-primary-soft: #F0EDFF;     /* 主色淡底（选中态底色） */
+  --c-accent: #FF9F43;           /* 强调暖橙（连击/激励场景） */
+  --c-success: #2ED573;
+  --c-success-soft: #E6F9EE;
+  --c-danger: #FF6B6B;
+  --c-danger-soft: #FFEDED;
+  --c-warn: #FFC048;
+  --c-warn-soft: #FFF6E4;
+  --c-ink: #24243A;              /* 正文近黑（带主色调） */
+  --c-sub: #7A7A93;              /* 次要文字 */
+  --c-muted: #9A9AB0;
+  --c-line: #E4E5F0;
+  --c-bg: #F3F4FB;               /* 页面底 */
+  --c-card: #FFFFFF;
+
+  /* 形状 */
+  --radius-card: 24px;
+  --radius-btn: 999px;
+  --shadow-card: 0 4px 16px rgba(92, 79, 216, 0.08);
+
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-size: 28px;
+  line-height: 1.47;
+  letter-spacing: -0.5px;
+}
+
+.card {
+  background: var(--c-card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  border: 1px solid #ffffff; /* 内衬高光边，卡片浮起 */
+  padding: 32px;
+}
+
+/* 主按钮：垂直渐变主色 */
+.btn-primary {
+  background: linear-gradient(180deg, #8577FF, #6C5CE7);
+  color: #fff;
+  border-radius: var(--radius-btn);
+  font-size: 32px;
+  font-weight: 600;
+  text-align: center;
+  padding: 24px 0;
+}
+
+/* 次级按钮：白底 + 主色描边 + 主色字。
+   红线：底色禁用页面底同色（#F3F4FB 上放 #F3F4FB = 按钮隐身，真机教训） */
+.btn-ghost {
+  background: #fff;
+  color: var(--c-primary);
+  font-weight: 600;
+  border: 2.5px solid #D8D2FA;
+  border-radius: var(--radius-btn);
+  font-size: 32px;
+  text-align: center;
+  padding: 21.5px 0; /* 24 - 2.5 边框，保持总高一致 */
+}
+
+/* 危险操作：白底浅红描边红字（同理不做灰底） */
+.btn-danger-ghost {
+  background: #fff;
+  color: var(--c-danger);
+  font-weight: 600;
+  border: 2.5px solid #FFD9D9;
+  border-radius: var(--radius-btn);
+  font-size: 30px;
+  text-align: center;
+  padding: 19.5px 0;
+}
+
+/* ===== 按压反馈工具类（weapp 红线）=====
+   微信小程序 WXSS 不支持 :active 伪类——:active 缩放反馈在真机全部无效。
+   必须配合 Taro 组件的 hoverClass 属性使用（交互元素一律用 View 不用 Text）：
+   .hp     = 按钮/卡片类：轻微缩放下沉
+   .hp-dim = 行/链接类：变淡（不位移，避免列表抖动） */
+.hp {
+  transform: scale(0.97);
+  opacity: 0.9;
+}
+.hp-dim {
+  opacity: 0.55;
+}

@@ -9,11 +9,11 @@ skills/
 ├── README.md           仓库说明
 ├── .gitignore          Git 忽略规则
 └── skills/
-    ├── README.md        目录说明与 Skill 登记表
-    ├── _template/       新建 Skill 的模板
+    ├── README.md          目录说明与 Skill 登记表
+    ├── _template/         新建 Skill 的模板
     │   └── SKILL.md
-    └── <skill-name>/    每个 Skill 一个目录
-        └── SKILL.md     Skill 定义（必需，含 frontmatter）
+    └── <skill-name>/      每个 Skill 一个目录
+        └── SKILL.md       Skill 定义（必需，含 frontmatter）
 ```
 
 ## 什么是 Skill
@@ -30,6 +30,14 @@ Skill 是一个包含 `SKILL.md` 的目录，用于给 Agent 扩展专门的知�
 
 ## Skill 清单
 
-| Skill | 说明 |
+| Skill | 用途 |
 |-------|------|
-| （暂无） | 新增 Skill 后请在此登记 |
+| [mobile-ui-design](skills/mobile-ui-design/) | 移动端 UI 设计系统（框架无关）：design tokens、组件规格、页面骨架、各栈实现映射 |
+| [wx-studio](skills/wx-studio/) | 一站式构建 + 发布微信小程序（零编程基础，全程免微信开发者工具） |
+| [design-file-to-png](skills/design-file-to-png/) | 设计文件（PSD/CDR/PDF/AI）批量转 PNG + AI 视觉分类归档 |
+| [local-rag-kb](skills/local-rag-kb/) | 一键搭建本地私有知识库（AnythingLLM + Ollama/云端 API + MCP 接入） |
+| [system-one-code-review](skills/system-one-code-review/) | 代码评审方法（阻断项门控、不打分、散文 findings） |
+| [overseas-product-analyst](skills/overseas-product-analyst/) | 出海产品竞品分析与文案策略 |
+| [overseas-startup-trends-digest](skills/overseas-startup-trends-digest/) | 抓海外创业热点，产出中文《海外创业热点日报》 |
+| [agent-mail-auto-forward](skills/agent-mail-auto-forward/) | 智能体邮箱（Agent Mail）自动转发 / 定时汇总 |
+| [bs4-doc-scraper](skills/bs4-doc-scraper/) | 文档站抓取为 Markdown 语料（BeautifulSoup） |

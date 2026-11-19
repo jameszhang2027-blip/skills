@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>普通人如何免费开发自己的微信小程序？</title>
+<meta name="description" content="不写代码，免费做一个自己的微信小程序。6 步做完，扫码就能用。">
+<style>
+  :root{
+    --primary:#7B61FF; --primary-deep:#5A3FE0; --primary-soft:#F1EEFF;
+    --ink:#131318; --sub:#5F5F6E; --muted:#A5A5B2;
+    --line:#ECECF2; --bg:#F6F6F9; --card:#FFFFFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.7; font-size:14px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:600px;margin:0 auto;padding:18px 20px 84px}
+
+  /* 深色 hero + 光晕 */
+  .hero{position:relative;overflow:hidden;border-radius:26px;background:#17112E;color:#fff}
+  .hero-text{padding:40px 26px 10px;position:relative;z-index:1}
+  .hero-visual{width:100%;display:block;margin:4px 0 -1px}
+  .hero::before{content:"";position:absolute;width:320px;height:320px;right:-70px;top:-90px;
+    background:radial-gradient(circle,rgba(123,97,255,.55),transparent 70%);border-radius:50%}
+  .hero::after{content:"";position:absolute;width:240px;height:240px;left:-70px;bottom:-110px;
+    background:radial-gradient(circle,rgba(123,97,255,.32),transparent 70%);border-radius:50%}
+  .hero>*{position:relative;z-index:1}
+  .chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.16);color:#fff;font-size:11px;font-weight:600;
+    padding:5px 12px;border-radius:999px;letter-spacing:.3px}
+  .chip::before{content:"";width:6px;height:6px;border-radius:50%;background:#7BFFB2}
+  .hero h1{font-size:32px;font-weight:800;line-height:1.28;margin-top:20px;letter-spacing:-1px}
+  .hero p{font-size:14px;opacity:.75;margin-top:12px}
+
+  /* 三步 */
+  .steps3{display:flex;gap:12px;margin:16px 0 0}
+  .s3{flex:1;background:var(--card);border-radius:16px;box-shadow:0 4px 16px rgba(20,20,40,.05);
+    padding:18px 14px;display:flex;flex-direction:column;gap:10px}
+  .icbox{width:38px;height:38px;border-radius:12px;background:var(--primary-soft);
+    color:var(--primary);display:flex;align-items:center;justify-content:center}
+  .s3 b{font-size:14px;font-weight:600}
+  .s3 small{font-size:11px;color:var(--muted)}
+
+  .sec{margin:34px 0 0}
+  .sec-label{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:1px;
+    text-transform:uppercase;margin-bottom:6px}
+  .sec h2{font-size:21px;font-weight:800;letter-spacing:-.4px;margin-bottom:6px}
+  .sec .desc{font-size:13.5px;color:var(--sub)}
+
+  /* 步骤：编辑式大数字 */
+  .step{display:flex;gap:20px;padding:26px 2px;border-bottom:1px solid var(--line)}
+  .step:last-child{border-bottom:none}
+  .num{flex:0 0 44px;font-size:42px;font-weight:800;line-height:1;color:#D9D2FF;
+    font-variant-numeric:tabular-nums}
+  .body{flex:1;min-width:0}
+  .body h3{font-size:16.5px;font-weight:700;margin-bottom:5px;letter-spacing:-.2px}
+  .body p{color:var(--sub);font-size:13.5px}
+  .body b{color:var(--ink);font-weight:600}
+  .body a{display:inline-flex;align-items:center;gap:4px;margin-top:12px;color:var(--primary);
+    font-weight:600;font-size:13.5px;text-decoration:none}
+  .note{margin-top:12px;padding:11px 14px;background:var(--primary-soft);border-radius:12px;
+    font-size:12.5px;color:#5440C7;line-height:1.6}
+  .help-step{margin-top:10px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+  .help-step a{color:var(--primary);font-weight:600;text-decoration:none;margin:0;font-size:12.5px}
+  .help-step a::after{content:""}
+
+  /* 视频 */
+  .video{margin-top:6px;background:var(--card);border-radius:16px;box-shadow:0 4px 16px rgba(20,20,40,.05);
+    padding:20px 18px;display:flex;align-items:center;gap:14px}
+  .play{width:46px;height:46px;border-radius:50%;background:var(--primary);color:#fff;
+    display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+    box-shadow:0 6px 18px rgba(123,97,255,.35)}
+  .video b{font-size:15px;font-weight:700;display:block}
+  .video small{color:var(--muted);font-size:12.5px}
+
+  /* FAQ */
+  .faq{margin-top:6px}
+  .row{display:flex;gap:16px;padding:15px 2px;border-bottom:1px solid var(--line);align-items:baseline}
+  .row:last-child{border-bottom:none}
+  .q{flex:0 0 82px;color:var(--ink);font-size:14px;font-weight:700}
+  .a{flex:1;color:var(--sub);font-size:13.5px}
+  .a b{color:var(--ink);font-weight:600}
+
+  .close{margin-top:26px;background:var(--card);border-left:3px solid #34C77B;border-radius:12px;
+    padding:15px 18px;font-size:13.5px;color:#2A7A4C;box-shadow:0 4px 16px rgba(20,20,40,.04)}
+
+  /* 求助条（A：全局兜底引流） */
+  .helpbar{margin-top:20px;background:var(--card);border-radius:14px;box-shadow:0 4px 16px rgba(20,20,40,.05);
+    padding:16px 18px;display:flex;align-items:center;gap:14px}
+  .helpbar .ic{flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:var(--primary-soft);
+    color:var(--primary);display:flex;align-items:center;justify-content:center}
+  .helpbar b{font-size:14.5px;font-weight:700;display:block;color:var(--ink)}
+  .helpbar small{color:var(--sub);font-size:12.5px}
+  .helpbar a{margin-left:auto;flex:0 0 auto;background:var(--primary);color:#fff;font-weight:600;
+    font-size:13px;padding:9px 16px;border-radius:999px;text-decoration:none;white-space:nowrap}
+
+  footer{margin-top:32px;text-align:center;color:var(--muted);font-size:12.5px}
+
+  .brand{position:fixed;right:16px;bottom:16px;background:#FFFFFF;color:#131318;
+    font-size:12.5px;font-weight:700;padding:6px 14px;border-radius:999px;text-decoration:none;
+    box-shadow:0 6px 20px rgba(19,19,24,.22);z-index:99;transition:transform .15s;
+    display:inline-flex;align-items:center;gap:8px}
+  .brand:active{transform:scale(.96)}
+  .brand img{height:22px;width:auto;display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="hero-text">
+      <span class="chip">免费 · 不用写代码</span>
+      <h1>不写代码，<br>做自己的微信小程序</h1>
+      <p>做完 6 步，扫码就能用。不需要会编程，也不花一分钱。</p>
+    </div>
+    <img class="hero-visual" src="hero.png" alt="小程序 3D 主视觉">
+  </div>
+
+  <div class="steps3">
+    <div class="s3">
+      <span class="icbox"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.6 0-3.1-.4-4.4-1.2L3 20l1.2-4.3A8.5 8.5 0 1 1 21 11.5Z"/></svg></span>
+      <b>说需求</b><small>把想法告诉 AI</small>
+    </div>
+    <div class="s3">
+      <span class="icbox"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+      <b>看效果</b><small>网页上点几下</small>
+    </div>
+    <div class="s3">
+      <span class="icbox"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></span>
+      <b>扫码用</b><small>微信里就能玩</small>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-label">Guide</div>
+    <h2>六步做完</h2>
+    <p class="desc">需要你亲自动手的只有三件事：说想法、看效果、扫个脸。代码、编译、上传都交给 AI。</p>
+
+    <div class="step">
+      <div class="num">01</div>
+      <div class="body">
+        <h3>注册一个小程序账号</h3>
+        <p>主体选「个人」：<b>身份证 + 手机号</b>就够，免费，也无需营业执照。</p>
+        <div class="note">注册时会让你用本人微信扫码、刷脸——这一步得你自己来，是为了账户安全。</div>
+        <div class="help-step"><span>这一步卡住了？</span><a href="https://www.myzhiyuexing.cn/ticket.html" target="_blank" rel="noopener">去官网提交工单</a></div>
+        <a href="https://mp.weixin.qq.com" target="_blank" rel="noopener">打开微信公众平台</a>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">02</div>
+      <div class="body">
+        <h3>把名称和头像填好</h3>
+        <p>登录后台填上<b>名称、头像、简介</b>。名字随时能改，先随便起一个也行。</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">03</div>
+      <div class="body">
+        <h3>复制一串 AppID</h3>
+        <p>在「设置 → 开发设置」复制 <b>AppID</b>——一长串 <b>wx</b> 开头的字符，发给 AI。</p>
+        <div class="note">AppID 就像身份证号，抄一下而已，没有风险。</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">04</div>
+      <div class="body">
+        <h3>下载一个密钥文件</h3>
+        <p>在「开发管理 → 开发设置 → 小程序代码上传」生成并下载一个 <b>.key 文件</b>，这是 AI 替你上传的钥匙。</p>
+        <div class="note">密钥只能下载一次，丢了就重置；交给 AI 存进项目目录即可。</div>
+        <div class="help-step"><span>这一步卡住了？</span><a href="https://www.myzhiyuexing.cn/ticket.html" target="_blank" rel="noopener">去官网提交工单</a></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">05</div>
+      <div class="body">
+        <h3>把家人朋友加进来</h3>
+        <p>在「成员管理 → 体验成员」加他们的微信号，最多 <b>15 人</b>，加完就能扫码用。</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">06</div>
+      <div class="body">
+        <h3>上传，然后扫码</h3>
+        <p>AI 上传后，在「版本管理 → 开发版本」点 <b>「选为体验版」</b>，生成二维码发给家人。</p>
+        <div class="note">体验版不收费、不用审核、不过期。二维码 7 天失效，但扫过一次后从微信下拉「最近使用」直接进。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="video">
+    <span class="play"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+    <div><b>有视频教程，跟着做更省心</b><small>操作录屏整理中，上线后放这里</small></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-label">FAQ</div>
+    <h2>你可能想问的</h2>
+    <div class="faq">
+      <div class="row"><span class="q">要花钱吗</span><span class="a">注册和实名都<b>免费</b>，体验版也永久免费。</span></div>
+      <div class="row"><span class="q">能收钱吗</span><span class="a">个人主体<b>不能开微信支付</b>；要收款得用企业主体。</span></div>
+      <div class="row"><span class="q">要审核吗</span><span class="a">体验版<b>不用审核</b>；正式上线给所有人用才要审核和备案。</span></div>
+      <div class="row"><span class="q">数据放哪</span><span class="a">默认<b>存在用户自己手机</b>，不上传服务器。</span></div>
+    </div>
+  </div>
+
+  <div class="close">只是给家人朋友用的话，走到「体验版」这步就完成了——全程 0 成本，也不用管审核和备案。</div>
+
+  <div class="helpbar">
+    <span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H8l-4 4z"/></svg></span>
+    <div><b>遇到问题了？</b><small>想找人帮你做，也可以直接找我们</small></div>
+    <a href="https://www.myzhiyuexing.cn/ticket.html" target="_blank" rel="noopener">去官网提交工单</a>
+  </div>
+
+  <footer>哪一步卡住了，回到对话里说一声，AI 带你走</footer>
+
+  <a class="brand" href="https://www.myzhiyuexing.cn" target="_blank" rel="noopener">
+    <img src="logo.png" alt="知阅行 logo">
+    <span>知阅行</span>
+  </a>
+
+</div>
+</body>
+</html>

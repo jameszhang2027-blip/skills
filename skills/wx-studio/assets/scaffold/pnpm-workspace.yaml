@@ -1,0 +1,13 @@
+# pnpm 10+ 默认忽略依赖的构建脚本（postinstall），而 Taro 依赖含原生二进制
+# （@tarojs/binding / @swc/core / esbuild）。不声明本文件会在首次 pnpm install 报
+# ERR_PNPM_IGNORED_BUILDS，即使「装上了」也会在构建时缺二进制直接失败。
+allowBuilds:
+  '@parcel/watcher': true
+  '@swc/core': true
+  '@tarojs/binding': true
+  '@tarojs/cli': true
+  core-js: true
+  core-js-pure: true
+  esbuild: true
+  less: true
+  protobufjs: true
