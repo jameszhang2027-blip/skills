@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+html, body, #root {
+  height: 100%;
+  background: #0f1115;
+  color: #e5e7eb;
+}
+
+/* 最小可用尺寸：更小的窗口出滚动条，布局永不挤坏 */
+html, body {
+  min-width: 1080px;
+  min-height: 620px;
+}
+
+@utility panel {
+  @apply rounded-lg border border-zinc-800 bg-zinc-900/60;
+}
+@utility btn {
+  @apply inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors;
+}
+@utility btn-primary {
+  @apply inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors;
+  @apply bg-sky-600 text-white hover:bg-sky-500 disabled:opacity-40 disabled:cursor-not-allowed;
+}
+@utility btn-ghost {
+  @apply inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors;
+  @apply border border-zinc-700 text-zinc-300 hover:bg-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed;
+}
+@utility btn-danger {
+  @apply inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors;
+  @apply bg-red-600/90 text-white hover:bg-red-500 disabled:opacity-40 disabled:cursor-not-allowed;
+}
+@utility input {
+  @apply w-full rounded-md border border-zinc-700 bg-zinc-900 px-2.5 py-1.5 text-sm text-zinc-200 outline-none focus:border-sky-600;
+}
+@utility label {
+  @apply text-xs font-medium text-zinc-400;
+}
+
+/* indeterminate progress bar — transform-only so it animates on the compositor
+   even while the main thread is busy (e.g. model loading) */
+.indet-bar {
+  animation: indet 1.4s ease-in-out infinite;
+}
+@keyframes indet {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(420%); }
+}
+
+/* gentle enter transition when switching projects / rail tabs.
+   OPACITY ONLY — a filled transform animation (translateY) would make every
+   fade-in element a containing block for `fixed` descendants, hijacking modal
+   dialogs (e.g. the export confirm) into rendering confined to the rail column */
+@utility fade-in {
+  animation: fade-in 0.2s ease-out both;
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

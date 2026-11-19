@@ -8,12 +8,15 @@
 skills/
 ├── README.md           仓库说明
 ├── .gitignore          Git 忽略规则
-└── skills/
-    ├── README.md          目录说明与 Skill 登记表
-    ├── _template/         新建 Skill 的模板
-    │   └── SKILL.md
-    └── <skill-name>/      每个 Skill 一个目录
-        └── SKILL.md       Skill 定义（必需，含 frontmatter）
+├── skills/             技能集合（每个子目录一个 Skill）
+│   ├── README.md          目录说明与 Skill 登记表
+│   ├── _template/         新建 Skill 的模板
+│   │   └── SKILL.md
+│   └── <skill-name>/      每个 Skill 一个目录
+│       └── SKILL.md       Skill 定义（必需，含 frontmatter）
+└── packages/           待转 Skill 的应用 / 代码（暂存）
+    ├── README.md
+    └── tab-dub/          视频字幕翻译 / 配音工具
 ```
 
 ## 什么是 Skill
@@ -41,3 +44,11 @@ Skill 是一个包含 `SKILL.md` 的目录，用于给 Agent 扩展专门的知�
 | [overseas-startup-trends-digest](skills/overseas-startup-trends-digest/) | 抓海外创业热点，产出中文《海外创业热点日报》 |
 | [agent-mail-auto-forward](skills/agent-mail-auto-forward/) | 智能体邮箱（Agent Mail）自动转发 / 定时汇总 |
 | [bs4-doc-scraper](skills/bs4-doc-scraper/) | 文档站抓取为 Markdown 语料（BeautifulSoup） |
+
+## Packages（待转 Skill 的应用）
+
+暂存「尚未提炼成 Skill、但希望集中沉淀」的应用，见 [packages/](packages/)：
+
+| 目录 | 说明 |
+|-------|------|
+| [tab-dub](packages/tab-dub/) | 视频字幕翻译 / 配音工具（whisper ASR + kokoro TTS + ffmpeg），待转 Skill |

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TabDub — 开源许可与第三方声明</title>
+<style>
+  :root { color-scheme: dark; }
+  body { background:#09090b; color:#d4d4d8; font:14px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif; max-width:880px; margin:0 auto; padding:40px 24px 80px; }
+  h1 { font-size:22px; color:#fafafa; } h2 { font-size:16px; color:#fafafa; margin-top:36px; border-bottom:1px solid #27272a; padding-bottom:8px; }
+  a { color:#7dd3fc; }
+  table { width:100%; border-collapse:collapse; margin-top:12px; font-size:13px; }
+  th,td { text-align:left; padding:7px 10px; border-bottom:1px solid #1f1f23; vertical-align:top; }
+  th { color:#a1a1aa; font-weight:600; }
+  code { background:#18181b; border:1px solid #27272a; border-radius:4px; padding:1px 6px; font-size:12px; }
+  .note { background:#18181b; border:1px solid #27272a; border-radius:8px; padding:14px 18px; margin-top:16px; }
+  .badge { display:inline-block; background:#1e293b; color:#7dd3fc; border-radius:4px; padding:0 8px; font-size:12px; }
+</style>
+</head>
+<body>
+<h1>开源许可与第三方声明（Third-Party Notices）</h1>
+<p>TabDub 是一个完全运行在浏览器中的视频字幕翻译与 AI 配音工具。本页列出本产品使用的全部第三方代码、模型及其开源许可。除下述第三方组件外，其余代码均为 TabDub 原创作品，以 <strong>MIT</strong> 许可发布。</p>
+
+<h2>一、运行时依赖（JavaScript / WASM 库）</h2>
+<table>
+  <tr><th>组件</th><th>用途</th><th>许可</th></tr>
+  <tr><td><a href="https://react.dev">react / react-dom</a></td><td>UI 框架</td><td><span class="badge">MIT</span></td></tr>
+  <tr><td><a href="https://zustand.docs.pmnd.rs">zustand</a></td><td>状态管理</td><td><span class="badge">MIT</span></td></tr>
+  <tr><td><a href="https://tailwindcss.com">tailwindcss</a></td><td>样式（构建时）</td><td><span class="badge">MIT</span></td></tr>
+  <tr><td><a href="https://dexie.org">dexie / dexie-react-hooks</a></td><td>IndexedDB 项目存储</td><td><span class="badge">Apache-2.0</span></td></tr>
+  <tr><td><a href="https://lucide.dev">lucide-react</a></td><td>图标</td><td><span class="badge">ISC</span></td></tr>
+  <tr><td><a href="https://github.com/gpac/mp4box.js">mp4box.js</a></td><td>MP4 解析</td><td><span class="badge">BSD-3-Clause</span></td></tr>
+  <tr><td><a href="https://github.com/Vanilagy/mp4-muxer">mp4-muxer</a></td><td>MP4 封装（WebCodecs 导出）</td><td><span class="badge">MIT</span></td></tr>
+  <tr><td><a href="https://github.com/ffmpegwasm/ffmpeg.wasm">@ffmpeg/ffmpeg + @ffmpeg/util</a></td><td>ffmpeg.wasm 胶水层（导出回退路径）</td><td><span class="badge">MIT</span></td></tr>
+  <tr><td><a href="https://github.com/ffmpegwasm/ffmpeg.wasm">@ffmpeg/core / core-mt（ffmpeg-core.wasm）</a></td><td>FFmpeg 多媒体引擎（wasm 构建）</td><td><span class="badge">LGPL-2.1</span></td></tr>
+  <tr><td><a href="https://github.com/huggingface/transformers.js">@huggingface/transformers</a></td><td>transformers.js 推理运行时</td><td><span class="badge">Apache-2.0</span></td></tr>
+  <tr><td><a href="https://github.com/hexgrad/kokoro">kokoro-js</a></td><td>Kokoro TTS 推理封装</td><td><span class="badge">Apache-2.0</span></td></tr>
+  <tr><td><a href="https://github.com/microsoft/onnxruntime">onnxruntime-web（ORT wasm）</a></td><td>ONNX 推理运行时</td><td><span class="badge">MIT</span></td></tr>
+  <tr><td><a href="https://github.com/zh-lx/pinyin-pro">pinyin-pro</a>（已内嵌至源码）</td><td>汉字转拼音（中文 G2P）</td><td><span class="badge">MIT</span></td></tr>
+</table>
+
+<h2>二、AI 模型权重</h2>
+<table>
+  <tr><th>模型</th><th>用途</th><th>许可</th></tr>
+  <tr><td><a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M v1.0 / <a href="https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh">v1.1-zh</a></td><td>语音合成（TTS）</td><td><span class="badge">Apache-2.0</span></td></tr>
+  <tr><td><a href="https://huggingface.co/onnx-community">onnx-community</a> Kokoro / Whisper ONNX 转换版</td><td>浏览器内推理格式</td><td><span class="badge">Apache-2.0</span></td></tr>
+  <tr><td><a href="https://github.com/openai/whisper">OpenAI Whisper</a>（base / small）</td><td>语音识别（ASR）</td><td><span class="badge">MIT</span></td></tr>
+  <tr><td><a href="https://github.com/hexgrad/misaki">misaki</a> 中文音素映射表（ZH_MAP）</td><td>中文注音→音素转换</td><td><span class="badge">Apache-2.0</span></td></tr>
+</table>
+
+<h2>三、许可义务说明</h2>
+<div class="note">
+  <p><strong>MIT / ISC / BSD-3</strong>：允许商用、修改、再分发；需在本声明页保留原作者版权与许可声明。</p>
+  <p><strong>Apache-2.0</strong>：允许商用、修改、再分发；需保留 LICENSE 与 NOTICE 副本，并对修改做出声明。</p>
+  <p><strong>LGPL-2.1（FFmpeg core）</strong>：允许商用。本产品以<strong>未经修改</strong>的独立 wasm 文件形式加载 FFmpeg core（未静态链接、未修改其源码），符合 LGPL 的独立进程/进程边界要求。FFmpeg 的 JS 胶水层（MIT）与 core（LGPL）相互独立。</p>
+  <p><strong>AI 模型权重</strong>：Kokoro 与 Whisper 权重分别为 Apache-2.0 与 MIT，明确允许商用与随产品再分发。</p>
+  <p>本产品不含任何 GPL（含 GPLv3）组件：早期引入的 espeak-ng 音素化器已从代码与发布产物中完全移除。</p>
+</div>
+
+<p style="margin-top:32px;color:#71717a;">本声明页随应用一同分发。如需查看各组件的完整许可文本，请访问上表对应的官方仓库。</p>
+</body>
+</html>
