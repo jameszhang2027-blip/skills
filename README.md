@@ -19,6 +19,10 @@ skills/
     └── tab-dub/          视频字幕翻译 / 配音工具
 ```
 
+> kb 系列（kb-extract / kb-polish / kb-orchestrate / kb-topics / kb-cleanup）源自
+> [kbase 仓库](https://github.com/jameszhang2027-blip/kbase)，运行时依赖 kbase 项目目录，
+> 详见 `skills/README.md` 的「kb 系列」说明。
+
 ## 什么是 Skill
 
 Skill 是一个包含 `SKILL.md` 的目录，用于给 Agent 扩展专门的知识、流程或工具用法。
@@ -44,6 +48,11 @@ Skill 是一个包含 `SKILL.md` 的目录，用于给 Agent 扩展专门的知�
 | [overseas-startup-trends-digest](skills/overseas-startup-trends-digest/) | 抓海外创业热点，产出中文《海外创业热点日报》 |
 | [agent-mail-auto-forward](skills/agent-mail-auto-forward/) | 智能体邮箱（Agent Mail）自动转发 / 定时汇总 |
 | [bs4-doc-scraper](skills/bs4-doc-scraper/) | 文档站抓取为 Markdown 语料（BeautifulSoup） |
+| [kb-extract](skills/kb-extract/) | kb 系列：收集素材到 kbase sources/（源自 kbase 仓库） |
+| [kb-polish](skills/kb-polish/) | kb 系列：端到端内容加工到微信草稿箱（源自 kbase 仓库） |
+| [kb-orchestrate](skills/kb-orchestrate/) | kb 系列：端到端流水线入口（源自 kbase 仓库） |
+| [kb-topics](skills/kb-topics/) | kb 系列：每日热榜选题建议（源自 kbase 仓库） |
+| [kb-cleanup](skills/kb-cleanup/) | kb 系列：修复 kbase 不合规文件（源自 kbase 仓库） |
 
 ## Packages（待转 Skill 的应用）
 

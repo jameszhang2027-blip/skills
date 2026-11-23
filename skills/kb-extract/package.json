@@ -1,0 +1,16 @@
+{
+  "name": "kb-extract-skill",
+  "private": true,
+  "type": "module",
+  "description": "kb-extract skill 自带依赖（脚本从 kbase 仓库独立迁移，ESM bare import 就近解析）",
+  "scripts": {
+    "postinstall": "npx playwright install chromium 2>&1 | grep -v 'already exists' || true"
+  },
+  "dependencies": {
+    "@mozilla/readability": "^0.6.0",
+    "gray-matter": "^4.0.3",
+    "jsdom": "^29.1.1",
+    "playwright": "^1.52.0",
+    "turndown": "^7.2.4"
+  }
+}
