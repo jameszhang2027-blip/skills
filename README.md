@@ -40,6 +40,7 @@ Skill 是一个包含 `SKILL.md` 的目录，用于给 Agent 扩展专门的知�
 | Skill | 用途 |
 |-------|------|
 | [mobile-ui-design](skills/mobile-ui-design/) | 移动端 UI 设计系统（框架无关）：design tokens、组件规格、页面骨架、各栈实现映射 |
+| [math-model-coach](skills/math-model-coach/) | 初中数学拔高几何题辅导教练：模型识别 + 引导闯关页生成 + 变式出题（含完整题库示例） |
 | [wx-studio](skills/wx-studio/) | 一站式构建 + 发布微信小程序（零编程基础，全程免微信开发者工具） |
 | [design-file-to-png](skills/design-file-to-png/) | 设计文件（PSD/CDR/PDF/AI）批量转 PNG + AI 视觉分类归档 |
 | [local-rag-kb](skills/local-rag-kb/) | 一键搭建本地私有知识库（AnythingLLM + Ollama/云端 API + MCP 接入） |

@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>闯关 · 一线三垂直(期中23题)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f5f7;color:#2c2c2a;line-height:1.7;padding:16px}
+.wrap{max-width:640px;margin:0 auto}
+.hero{background:#185FA5;color:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.hero h1{font-size:18px;font-weight:500}
+.hero p{font-size:12px;opacity:.85;margin-top:4px}
+.bar{background:rgba(255,255,255,.25);height:10px;border-radius:99px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:#9FE1CB;border-radius:99px;transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:12px;margin-top:6px;opacity:.9}
+.card{background:#fff;border-radius:12px;padding:18px;margin-bottom:14px;border:none;box-shadow:0 1px 8px rgba(0,0,0,.06),0 3px 16px rgba(0,0,0,.05)}
+.readout{background:#E6F1FB;border:0.5px solid #B5D4F4;color:#185FA5;border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:12px}
+.q{font-size:16px;font-weight:500;margin-bottom:12px}
+.opt{display:block;width:100%;text-align:left;background:#fafaf8;border:0.5px solid #d3d1c7;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:10px;cursor:pointer;color:#2c2c2a;font-family:inherit}
+.opt:hover{border-color:#185FA5}
+.opt:disabled{cursor:default}
+.opt.right{background:#E1F5EE;border-color:#1D9E75;color:#085041;font-weight:500}
+.opt.wrong{background:#FCEBEB;border-color:#F09595;color:#791F1F;opacity:.75}
+.fb{border-radius:12px;padding:10px 14px;font-size:13.5px;margin:4px 0 10px;display:none}
+.fb.good{background:#E1F5EE;color:#085041}
+.fb.bad{background:#FCEBEB;color:#791F1F}
+.hint{background:#FAEEDA;color:#633806;border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:10px;display:none}
+button.act{background:#185FA5;color:#fff;border:none;border-radius:12px;padding:10px 22px;font-size:14px;cursor:pointer;font-family:inherit}
+button.act.ghost{background:#fff;color:#185FA5;border:0.5px solid #B5D4F4;margin-right:8px}
+button.act.build{background:#FAEEDA;color:#633806;border:0.5px solid #E3C289;margin:0 8px 8px 0}
+button.act:disabled{opacity:.5;cursor:default}
+#sliderBox{background:#E6F1FB;border-radius:12px;padding:10px 14px;margin-bottom:12px;display:none}
+#sliderBox p{font-size:12px;color:#185FA5;margin-bottom:6px}
+#tSlider{width:100%;accent-color:#185FA5}
+#measures{font-size:13px;color:#633806;background:#FAEEDA;border-radius:10px;padding:6px 12px;margin-top:8px;display:none}
+#fig,#figThink{width:100%;max-width:340px;display:block;margin:0 auto 6px}
+.legend{font-size:11px;color:#888780;text-align:center;margin:-6px 0 10px}
+#final .stars{font-size:15px;margin:8px 0}
+#final h2{font-size:18px;font-weight:500;margin-bottom:6px}
+.summary{font-size:13px;color:#444;background:#fafaf8;border:0.5px solid #e8e7e2;border-radius:12px;padding:12px 14px;margin-top:12px}
+.summary li{margin-left:18px;padding:2px 0}
+.note{font-size:12px;color:#888780;text-align:center;padding:8px 0 20px}
+.pcard{background:#fafaf8;border:0.5px solid #e8e7e2;border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.pcard h3{font-size:14px;font-weight:500;margin-bottom:6px}
+.pcard p{font-size:13.5px;line-height:1.8;margin-bottom:6px}
+.pcard details{margin-top:6px;font-size:13px}
+.pcard summary{cursor:pointer;color:#185FA5;background:#E6F1FB;border-radius:8px;padding:6px 12px;display:inline-block;list-style:none}
+.pcard summary::-webkit-details-marker{display:none}
+.pcard .ans{margin-top:8px;color:#085041;background:#E1F5EE;border-radius:8px;padding:8px 12px;line-height:1.8}
+.pcard .hintbox{margin-top:8px;color:#633806;background:#FAEEDA;border-radius:8px;padding:8px 12px;line-height:1.8}
+.stepTag{font-size:12px;color:#185FA5;background:#E6F1FB;border-radius:10px;padding:8px 12px;margin-bottom:10px}
+.pfig{width:72%;max-width:260px;display:block;margin:0 auto 4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>闯关:一线三垂直 · 期中第 23 题</h1>
+    <p>一关一个问题,答错不扣分。小符号:∠ 读"角",△ 读"三角形"。图是可以玩的:能拖、能画!</p>
+    <div class="bar"><i id="bar" style="width:0%"></i></div>
+    <div class="meta"><span id="stepLabel">第 1 / 10 关</span><span id="starLabel">☆ 0 颗星</span></div>
+  </div>
+
+  <div class="card" id="think">
+    <p class="stepTag">第 0 步 · 原题自思:先自己想,再来看引导——自己想出来的那一下,最值钱。</p>
+    <div class="q">原题(期中第 23 题,三问三图,和卷子一模一样):</div>
+
+    <p style="font-size:13px;font-weight:600;color:#185FA5;margin:8px 0 4px">【教材再现】问题 1(图 1):</p>
+    <p style="font-size:13.5px;line-height:1.8;margin-bottom:6px">如图 1,∠C=∠D=90°,AD、BC 相交于点 E。求证:∠CAE=∠DBE。请你完成问题 1 的解答过程。</p>
+<svg class="pfig" viewBox="0 0 320 262" role="img">
+<title>图1(问题1):∠C=∠D=90°,AD 与 BC 交于 E</title>
+<path d="M30.0,235.0 L290.0,235.0 L137.4,107.0 Z" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.2" opacity="0.9"/>
+<path d="M30.0,235.0 L290.0,235.0 L259.6,151.4 Z" fill="#E1F5EE" stroke="#185FA5" stroke-width="1.2" opacity="0.85"/>
+<path d="M30.0,235.0 L259.6,151.4" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+<path d="M290.0,235.0 L137.4,107.0" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+<path d="M132.9,112.3 L138.3,116.8 L142.8,111.5" fill="none" stroke="#888780" stroke-width="1.5"/>
+<path d="M253.0,153.8 L255.4,160.4 L262.0,158.0" fill="none" stroke="#888780" stroke-width="1.5"/>
+<circle cx="30.0" cy="235.0" r="2.5" fill="#185FA5"/>
+<circle cx="290.0" cy="235.0" r="2.5" fill="#185FA5"/>
+<circle cx="137.4" cy="107.0" r="2.5" fill="#185FA5"/>
+<circle cx="259.6" cy="151.4" r="2.5" fill="#185FA5"/>
+<circle cx="211.3" cy="169.0" r="2.5" fill="#185FA5"/>
+<text x="16.0" y="253.0" font-size="13" fill="#2C2C2A">A</text>
+<text x="296.0" y="251.0" font-size="13" fill="#2C2C2A">B</text>
+<text x="123.4" y="99.0" font-size="13" fill="#2C2C2A">C</text>
+<text x="268.6" y="155.4" font-size="13" fill="#2C2C2A">D</text>
+<text x="217.3" y="183.0" font-size="13" fill="#2C2C2A">E</text>
+</svg>
+    <p class="legend">图 1:两个直角三角形共底 AB,AD 与 BC 交于 E(灰色小方块 = 直角)</p>
+
+    <p style="font-size:13px;font-weight:600;color:#185FA5;margin:14px 0 4px">【拓展探究】问题 2(图 2、图 3):</p>
+    <p style="font-size:13.5px;line-height:1.8;margin-bottom:6px">如图 2,在 △ABC 中,∠ACB=90°,AC=BC,E 为 BC 边上一点(不与点 B、C 重合),分别过点 B、C 作射线 AE 的垂线,垂足分别为点 D、F,连接 CD。求 ∠CDB 的度数。借助问题 1 的结论,可以利用"一边一角构造全等"的思路来解决问题 2:如图 3,在线段 AE 上截取 AH=BD,连接 CH,构造出全等三角形,经过推理和计算就能够求出 ∠CDB 的度数。根据以上思路,完成问题 2 的解答过程。</p>
+<svg class="pfig" viewBox="0 0 320 262" role="img">
+<title>图2(问题2):B、C 向射线 AE 作垂线,垂足 D、F,连接 CD</title>
+<path d="M30.0,230.0 L290.0,230.0 L160.0,100.0 Z" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.2"/>
+<path d="M155.1,104.9 L160.0,109.9 L164.9,104.9" fill="none" stroke="#888780" stroke-width="1.5"/>
+<path d="M30.0,230.0 L269.8,160.4" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+<path d="M290.0,230.0 L269.8,160.4" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+<path d="M160.0,100.0 L184.7,185.1" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+<path d="M160.0,100.0 L269.8,160.4" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+<path d="M271.5,166.1 L266.2,163.3 L264.5,157.5" fill="none" stroke="#888780" stroke-width="1.5"/>
+<path d="M183.0,179.3 L188.8,177.7 L190.5,183.4" fill="none" stroke="#888780" stroke-width="1.5"/>
+<circle cx="30.0" cy="230.0" r="2.5" fill="#185FA5"/>
+<circle cx="290.0" cy="230.0" r="2.5" fill="#185FA5"/>
+<circle cx="160.0" cy="100.0" r="2.5" fill="#185FA5"/>
+<circle cx="231.5" cy="171.5" r="2.5" fill="#185FA5"/>
+<circle cx="269.8" cy="160.4" r="2.5" fill="#185FA5"/>
+<circle cx="184.7" cy="185.1" r="2.5" fill="#185FA5"/>
+<text x="16.0" y="248.0" font-size="13" fill="#2C2C2A">A</text>
+<text x="296.0" y="248.0" font-size="13" fill="#2C2C2A">B</text>
+<text x="144.0" y="90.0" font-size="13" fill="#2C2C2A">C</text>
+<text x="213.5" y="179.5" font-size="13" fill="#2C2C2A">E</text>
+<text x="277.8" y="164.4" font-size="13" fill="#2C2C2A">D</text>
+<text x="190.7" y="201.1" font-size="13" fill="#2C2C2A">F</text>
+</svg>
+    <p class="legend">图 2:B、C 向射线 AE 作垂线,垂足 D、F;CD 已连接</p>
+<svg class="pfig" viewBox="0 0 320 262" role="img">
+<title>图3(问题2提示):在线段 AE 上截取 AH=BD,连接 CH</title>
+<path d="M30.0,230.0 L290.0,230.0 L160.0,100.0 Z" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.2"/>
+<path d="M155.1,104.9 L160.0,109.9 L164.9,104.9" fill="none" stroke="#888780" stroke-width="1.5"/>
+<path d="M30.0,230.0 L269.8,160.4" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+<path d="M290.0,230.0 L269.8,160.4" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+<path d="M160.0,100.0 L184.7,185.1" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+<path d="M160.0,100.0 L269.8,160.4" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+<path d="M271.5,166.1 L266.2,163.3 L264.5,157.5" fill="none" stroke="#888780" stroke-width="1.5"/>
+<path d="M183.0,179.3 L188.8,177.7 L190.5,183.4" fill="none" stroke="#888780" stroke-width="1.5"/>
+<path d="M30.0,230.0 L99.6,209.8" fill="none" stroke="#BA7517" stroke-width="2.5"/>
+<path d="M160.0,100.0 L99.6,209.8" fill="none" stroke="#BA7517" stroke-width="2.5" stroke-dasharray="5 4"/>
+<circle cx="30.0" cy="230.0" r="2.5" fill="#185FA5"/>
+<circle cx="290.0" cy="230.0" r="2.5" fill="#185FA5"/>
+<circle cx="160.0" cy="100.0" r="2.5" fill="#185FA5"/>
+<circle cx="231.5" cy="171.5" r="2.5" fill="#185FA5"/>
+<circle cx="269.8" cy="160.4" r="2.5" fill="#185FA5"/>
+<circle cx="184.7" cy="185.1" r="2.5" fill="#185FA5"/>
+<circle cx="99.6" cy="209.8" r="2.5" fill="#BA7517"/>
+<text x="16.0" y="248.0" font-size="13" fill="#2C2C2A">A</text>
+<text x="296.0" y="248.0" font-size="13" fill="#2C2C2A">B</text>
+<text x="144.0" y="90.0" font-size="13" fill="#2C2C2A">C</text>
+<text x="213.5" y="179.5" font-size="13" fill="#2C2C2A">E</text>
+<text x="277.8" y="164.4" font-size="13" fill="#2C2C2A">D</text>
+<text x="190.7" y="201.1" font-size="13" fill="#2C2C2A">F</text>
+<text x="105.6" y="225.8" font-size="13" fill="#BA7517">H</text>
+</svg>
+    <p class="legend">图 3:在线段 AE 上截取 AH=BD(橙色),连接 CH(橙色虚线)</p>
+
+    <p style="font-size:13px;font-weight:600;color:#185FA5;margin:14px 0 4px">【类比迁移】问题 3(图 4):</p>
+    <p style="font-size:13.5px;line-height:1.8;margin-bottom:6px">如图 4,在问题 2 的基础上,当 E 运动到 BC 的中点时,试探究线段 AF 和线段 BD 的数量关系,并证明。</p>
+<svg class="pfig" viewBox="0 0 320 262" role="img">
+<title>图4(问题3):E 是 BC 中点,探究 AF 与 BD 的关系</title>
+<path d="M30.0,230.0 L290.0,230.0 L160.0,100.0 Z" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.2"/>
+<path d="M155.1,104.9 L160.0,109.9 L164.9,104.9" fill="none" stroke="#888780" stroke-width="1.5"/>
+<path d="M30.0,230.0 L264.0,152.0" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+<path d="M290.0,230.0 L264.0,152.0" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+<path d="M160.0,100.0 L186.0,178.0" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+<path d="M160.0,100.0 L264.0,152.0" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+<path d="M265.9,157.7 L260.5,155.0 L258.6,149.3" fill="none" stroke="#888780" stroke-width="1.5"/>
+<path d="M184.1,172.3 L189.8,170.4 L191.7,176.1" fill="none" stroke="#888780" stroke-width="1.5"/>
+<path d="M30.0,230.0 L108.0,204.0" fill="none" stroke="#BA7517" stroke-width="2.5"/>
+<path d="M160.0,100.0 L108.0,204.0" fill="none" stroke="#BA7517" stroke-width="2.5" stroke-dasharray="5 4"/>
+<path d="M220,170 L230,160" fill="none" stroke="#1D9E75" stroke-width="2"/>
+<circle cx="30.0" cy="230.0" r="2.5" fill="#185FA5"/>
+<circle cx="290.0" cy="230.0" r="2.5" fill="#185FA5"/>
+<circle cx="160.0" cy="100.0" r="2.5" fill="#185FA5"/>
+<circle cx="225.0" cy="165.0" r="2.5" fill="#185FA5"/>
+<circle cx="264.0" cy="152.0" r="2.5" fill="#185FA5"/>
+<circle cx="186.0" cy="178.0" r="2.5" fill="#185FA5"/>
+<circle cx="108.0" cy="204.0" r="2.5" fill="#BA7517"/>
+<text x="16.0" y="248.0" font-size="13" fill="#2C2C2A">A</text>
+<text x="296.0" y="248.0" font-size="13" fill="#2C2C2A">B</text>
+<text x="144.0" y="90.0" font-size="13" fill="#2C2C2A">C</text>
+<text x="207.0" y="173.0" font-size="13" fill="#2C2C2A">E</text>
+<text x="272.0" y="156.0" font-size="13" fill="#2C2C2A">D</text>
+<text x="192.0" y="194.0" font-size="13" fill="#2C2C2A">F</text>
+<text x="114.0" y="220.0" font-size="13" fill="#BA7517">H</text>
+</svg>
+    <p class="legend">图 4:E 是 BC 中点(绿色刻度),H、F 是构造点</p>
+
+    <p style="font-size:13px;margin-bottom:12px">建议先认真想 5 分钟,把思路写在纸上。然后选:</p>
+    <button class="act" onclick="startQuest()">想不出来,带我一步步闯关</button>
+    <button class="act ghost" style="margin-left:8px" onclick="skipToPractice()">我想出来了,直接去练一练</button>
+  </div>
+
+  <div class="card" id="stage">
+    <div id="figMain">
+    <svg id="fig" viewBox="0 0 320 262" role="img">
+      <title>题23动态图形:与原卷图2/图4同构图(A 左下、B 右下、C 顶点),E 沿 CB 移动</title>
+      <path d="M30,230 L290,230 L160,100 Z" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.2"/>
+      <path d="M155.1,104.9 L160,109.9 L164.9,104.9" fill="none" stroke="#888780" stroke-width="1.5"/>
+      <path id="lineAD" d="" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+      <path id="cf" d="" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+      <path id="bd" d="" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+      <path id="cd" d="" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+      <path class="sp" id="triHCD" d="" fill="#FAEEDA" stroke="none"/>
+      <path class="sp" id="ch" d="" fill="none" stroke="#BA7517" stroke-width="2.5" stroke-dasharray="5 4"/>
+      <path class="sp" id="ah" d="" fill="none" stroke="#BA7517" stroke-width="3"/>
+      <path class="sp" id="bdhl" d="" fill="none" stroke="#BA7517" stroke-width="3"/>
+      <path class="sp" id="cdhl" d="" fill="none" stroke="#BA7517" stroke-width="3"/>
+      <path class="sp" id="pA" d="" fill="#534AB7" fill-opacity="0.3" stroke="#534AB7" stroke-width="2.5"/>
+      <path class="sp" id="pB" d="" fill="#534AB7" fill-opacity="0.3" stroke="#534AB7" stroke-width="2.5"/>
+      <path class="sp" id="vCE" d="" fill="none" stroke="#0E7490" stroke-width="2.5"/>
+      <path class="sp" id="vBED" d="" fill="none" stroke="#0E7490" stroke-width="2.5"/>
+      <path class="sp" id="arcC" d="" fill="#BA7517" fill-opacity="0.3" stroke="#BA7517" stroke-width="2.5"/>
+      <path class="sp" id="arcH" d="" fill="#BA7517" fill-opacity="0.3" stroke="#BA7517" stroke-width="2.5"/>
+      <path class="sp" id="arcD" d="" fill="#BA7517" fill-opacity="0.3" stroke="#BA7517" stroke-width="2.5"/>
+      <path class="sp" id="arcDH" d="" fill="#BA7517" fill-opacity="0.3" stroke="#BA7517" stroke-width="2.5"/>
+      <path class="sp" id="midTick" d="M220,170 L230,160" fill="none" stroke="#1D9E75" stroke-width="2"/>
+      <circle id="dotC" cx="160" cy="100" r="2.5" fill="#185FA5"/>
+      <circle id="dotA" cx="30" cy="230" r="2.5" fill="#185FA5"/>
+      <circle id="dotB" cx="290" cy="230" r="2.5" fill="#185FA5"/>
+      <circle id="dotE" cx="80" cy="150" r="2.5" fill="#185FA5"/>
+      <circle id="dotD" cx="44" cy="134" r="2.5" fill="#185FA5"/>
+      <circle id="dotF" cx="116" cy="166" r="2.5" fill="#185FA5"/>
+      <circle id="dotH" cx="188" cy="198" r="2.5" fill="#185FA5"/>
+      <text x="16" y="248" font-size="14" fill="#2C2C2A">A</text>
+      <text x="292" y="248" font-size="14" fill="#2C2C2A">B</text>
+      <text x="144" y="90" font-size="14" fill="#2C2C2A">C</text>
+      <text id="lblE" x="62" y="152" font-size="14" fill="#2C2C2A">E</text>
+      <text id="lblD" x="30" y="130" font-size="14" fill="#2C2C2A">D</text>
+      <text id="lblF" x="122" y="174" font-size="14" fill="#2C2C2A">F</text>
+      <text id="lblH" x="194" y="212" font-size="14" fill="#2C2C2A">H</text>
+    </svg>
+    <p class="legend">紫色/橙色扇形 = 这一关要看的地方 · 青色小弧 = E 点的一对对顶角 · 绿色刻度 = BC 中点位置</p>
+    </div>
+
+    <div id="figV2Wrap" style="display:none">
+      <svg id="figV2" viewBox="0 0 320 230" role="img">
+        <title>变式2(反转题)图形:直线l过A,等腰直角+两条垂线</title>
+        <line x1="20" y1="190" x2="300" y2="190" stroke="#999" stroke-width="1.2"/>
+        <path class="sp" id="v2tABD" d="M90,100 L150,190 L90,190 Z" fill="#FAEEDA" stroke="none"/>
+        <path class="sp" id="v2tACE" d="M240,130 L150,190 L240,190 Z" fill="#FAEEDA" stroke="none"/>
+        <path d="M90,100 L150,190 L240,130 Z" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+        <path class="sp" id="v2bd" d="M90,100 L90,190" fill="none" stroke="#BA7517" stroke-width="2.5"/>
+        <path class="sp" id="v2ce" d="M240,130 L240,190" fill="none" stroke="#BA7517" stroke-width="2.5"/>
+        <path class="sp" id="v2ad" d="M90,190 L150,190" fill="none" stroke="#BA7517" stroke-width="3"/>
+        <path class="sp" id="v2ae" d="M150,190 L240,190" fill="none" stroke="#BA7517" stroke-width="3"/>
+        <path class="sp" id="v2arcB" d="M90,100 L97.8,111.6 A14,14 0 0 1 90,114 Z" fill="#534AB7" fill-opacity="0.3" stroke="#534AB7" stroke-width="2.5"/>
+        <path class="sp" id="v2arcA" d="M150,190 L163.3,181.1 A16,16 0 0 1 166,190 Z" fill="#534AB7" fill-opacity="0.3" stroke="#534AB7" stroke-width="2.5"/>
+        <path d="M90,183 L97,183 L97,190" fill="none" stroke="#888780" stroke-width="1.5"/>
+        <path d="M240,183 L233,183 L233,190" fill="none" stroke="#888780" stroke-width="1.5"/>
+        <circle cx="150" cy="190" r="2.5" fill="#185FA5"/><circle cx="90" cy="100" r="2.5" fill="#185FA5"/><circle cx="240" cy="130" r="2.5" fill="#185FA5"/><circle cx="90" cy="190" r="2.5" fill="#185FA5"/><circle cx="240" cy="190" r="2.5" fill="#185FA5"/>
+        <text x="142" y="208" font-size="13" fill="#2C2C2A">A</text><text x="72" y="96" font-size="13" fill="#2C2C2A">B</text><text x="246" y="126" font-size="13" fill="#2C2C2A">C</text><text x="74" y="208" font-size="13" fill="#2C2C2A">D</text><text x="234" y="208" font-size="13" fill="#2C2C2A">E</text>
+      </svg>
+      <p class="legend">紫色弧 = 这一对相等的角 · 橙色 = 关键线段 · 灰色小方块 = 直角</p>
+    </div>
+
+    <div id="sliderBox">
+      <p>拖动滑块,E 点会沿着 BC 边移动</p>
+      <input type="range" id="tSlider" min="0.18" max="0.66" step="0.01" value="0.5">
+      <div id="measures"></div>
+    </div>
+
+    <div class="readout" id="readout" style="display:none"></div>
+    <div class="q" id="q"></div>
+    <div id="opts"></div>
+    <div id="buildBtns" style="display:none"></div>
+    <div class="fb" id="fb"></div>
+    <div class="hint" id="hint"></div>
+    <div id="btns">
+      <button class="act ghost" id="hintBtn" onclick="showHint()">看提示(这关最多 1 颗星)</button>
+      <button class="act" id="nextBtn" onclick="nextStep()" style="display:none">下一关</button>
+    </div>
+  </div>
+
+  <div class="card" id="final" style="display:none">
+    <h2>闯关完成!</h2>
+    <div class="stars" id="starTotal"></div>
+    <p id="starMsg" style="font-size:14px"></p>
+    <div class="summary" id="mainSummary">
+      <b style="font-size:13px">闯关路线复盘(念一遍):</b>
+      <ul>
+        <li>动手拖一拖:E 怎么动,紫色那对角都相等(第 1 问的结论一直成立)</li>
+        <li>发现 △CDB 里什么条件都没有 → 得把条件"搬"过来 → 全等是搬运工</li>
+        <li>一边一角齐了,还缺一条边 → 所以在 AE 上截取 AH=BD(辅助线是被逼出来的!)</li>
+        <li>凑出 △CAH ≌ △CBD → 搬来 CH=CD 和一对对应角 → 拼出 ∠HCD=90°</li>
+        <li>△HCD 等腰直角 → D 点的底角 45° + 垂线的 90° → 拼出 ∠CDB=135°</li>
+        <li>E 到中点:△CFE≌△BDE → CF=BD → AF=2BD(读数里亲眼看到 2.00)</li>
+      </ul>
+    </div>
+    <p style="font-size:13px;margin-top:12px;color:#185FA5" id="previewLine">下一张卡片预告:<b>手拉手模型</b>(期中 24 题)——两个等腰直角三角形共用顶点 A,记得找教练领提示卡!</p>
+    <div class="summary" id="varSummary" style="display:none;margin-top:12px">
+      <b style="font-size:13px">这条路走了哪几步(念一遍):</b>
+      <ul id="varRecap"></ul>
+    </div>
+    <div style="margin-top:14px" id="finalBtnsMain">
+      <button class="act" onclick="skipToPractice()">去练一练(变式三连)→</button>
+      <button class="act ghost" style="margin-left:8px" onclick="restart()">再闯一遍</button>
+      <a class="act ghost" style="display:inline-block;text-decoration:none;margin-left:8px" href="闯关-手拉手-期中24题.html">下一关:手拉手模型</a>
+    </div>
+    <div style="margin-top:14px" id="finalBtnsVar" style2="">
+      <button class="act" id="backPracticeBtn" style="display:none" onclick="backPractice()">回到练一练</button>
+      <button class="act ghost" id="againVarBtn" style="display:none;margin-left:8px" onclick="restart()">再闯一遍这条变式</button>
+    </div>
+  </div>
+
+  <div class="card" id="practice" style="display:none">
+    <h2 style="font-size:17px;font-weight:500;margin-bottom:4px">练一练 · 变式三连</h2>
+    <p style="font-size:13px;color:#888780;margin-bottom:12px">还是这张"一线三垂直"卡片,三种练法:先稳手,再反转,最后挑战。先自己做,做完再展开提示和答案;不会做?每道题都有"引导我做",一步步带你走。</p>
+
+    <div class="pcard">
+      <h3>★ 稳手题(换个数字,找回手感)</h3>
+      <p>条件同原题第(3)问:E 为 BC 中点,BD=2。求 CF 和 AF 的长。</p>
+      <svg class="pfig" viewBox="0 0 320 262" role="img">
+<title>变式1配图:同原卷图4构图,E 为 BC 中点</title>
+<path d="M30.0,230.0 L290.0,230.0 L160.0,100.0 Z" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.2"/>
+<path d="M155.1,104.9 L160.0,109.9 L164.9,104.9" fill="none" stroke="#888780" stroke-width="1.5"/>
+<path d="M30.0,230.0 L264.0,152.0" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+<path d="M290.0,230.0 L264.0,152.0" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+<path d="M160.0,100.0 L186.0,178.0" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+<path d="M160.0,100.0 L264.0,152.0" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+<path d="M265.9,157.7 L260.5,155.0 L258.6,149.3" fill="none" stroke="#888780" stroke-width="1.5"/>
+<path d="M184.1,172.3 L189.8,170.4 L191.7,176.1" fill="none" stroke="#888780" stroke-width="1.5"/>
+<path d="M30.0,230.0 L108.0,204.0" fill="none" stroke="#BA7517" stroke-width="2.5"/>
+<path d="M160.0,100.0 L108.0,204.0" fill="none" stroke="#BA7517" stroke-width="2.5" stroke-dasharray="5 4"/>
+<path d="M220,170 L230,160" fill="none" stroke="#1D9E75" stroke-width="2"/>
+<circle cx="30.0" cy="230.0" r="2.5" fill="#185FA5"/>
+<circle cx="290.0" cy="230.0" r="2.5" fill="#185FA5"/>
+<circle cx="160.0" cy="100.0" r="2.5" fill="#185FA5"/>
+<circle cx="225.0" cy="165.0" r="2.5" fill="#185FA5"/>
+<circle cx="264.0" cy="152.0" r="2.5" fill="#185FA5"/>
+<circle cx="186.0" cy="178.0" r="2.5" fill="#185FA5"/>
+<circle cx="108.0" cy="204.0" r="2.5" fill="#BA7517"/>
+<text x="16.0" y="248.0" font-size="13" fill="#2C2C2A">A</text>
+<text x="296.0" y="248.0" font-size="13" fill="#2C2C2A">B</text>
+<text x="144.0" y="90.0" font-size="13" fill="#2C2C2A">C</text>
+<text x="207.0" y="173.0" font-size="13" fill="#2C2C2A">E</text>
+<text x="272.0" y="156.0" font-size="13" fill="#2C2C2A">D</text>
+<text x="192.0" y="194.0" font-size="13" fill="#2C2C2A">F</text>
+<text x="114.0" y="220.0" font-size="13" fill="#BA7517">H</text>
+</svg>
+      <p class="legend" style="margin-top:-2px">配图:与原卷图 4 同构图,E 为 BC 中点(绿色刻度);橙色 H、F 是构造点</p>
+      <button class="act ghost" style="margin:2px 0 6px" onclick="startVarQuest('v1')">不会做?一步步引导我做</button>
+      <details><summary>看提示(先自己想!)</summary><div class="hintbox">中点条件给谁用了?先找一对全等三角形(盯着 CE 和 BE);再用第(2)问留下的 ∠CHD=45°,在直角三角形 CFH 里想 FH 和 CF 的关系。</div></details>
+      <details><summary>看答案</summary><div class="ans">△CFE≌△BDE(两对直角、对顶角、CE=BE)→ CF=BD=2;∠CHF=45° → FH=CF=2;AF=AH+HF=2+2=4。</div></details>
+    </div>
+
+    <div class="pcard">
+      <h3>★★ 反转题(换个构图,同一个模型)</h3>
+      <p>△ABC 中,∠BAC=90°,AB=AC,直线 l 过点 A,B、C 在 l 的同侧,BD⊥l 于 D,CE⊥l 于 E。求证:DE=BD+CE。</p>
+      <button class="act ghost" style="margin:2px 0 6px" onclick="startVarQuest('v2')">不会做?一步步引导我做</button>
+      <svg class="pfig" viewBox="0 0 320 230" role="img">
+        <title>变式2配图</title>
+        <line x1="20" y1="190" x2="300" y2="190" stroke="#999" stroke-width="1.2"/>
+        <path d="M90,100 L150,190 L240,130 Z" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.2"/>
+        <path d="M90,100 L90,190" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+        <path d="M240,130 L240,190" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+        <circle cx="150" cy="190" r="2.5" fill="#185FA5"/><circle cx="90" cy="100" r="2.5" fill="#185FA5"/><circle cx="240" cy="130" r="2.5" fill="#185FA5"/><circle cx="90" cy="190" r="2.5" fill="#185FA5"/><circle cx="240" cy="190" r="2.5" fill="#185FA5"/>
+        <text x="142" y="208" font-size="13" fill="#2C2C2A">A</text><text x="72" y="96" font-size="13" fill="#2C2C2A">B</text><text x="246" y="126" font-size="13" fill="#2C2C2A">C</text><text x="74" y="208" font-size="13" fill="#2C2C2A">D</text><text x="234" y="208" font-size="13" fill="#2C2C2A">E</text>
+      </svg>
+      <p class="legend" style="margin-top:-2px">变式2配图:直线 l 过 A,B、C 同侧,D、E 为垂足(A 在 D、E 之间)</p>
+      <details><summary>看提示(先自己想!)</summary><div class="hintbox">在直角三角形 ABD 里,∠ABD=90°−∠BAD;再看 A 点:∠BAD、∠BAC、∠CAE 三个角拼成平角 → ∠CAE=90°−∠BAD。同角的余角相等(原题第 1 问的老朋友)→ AAS 全等;最后把 DE 拆成 DA+AE 两段。</div></details>
+      <details><summary>看答案</summary><div class="ans">∠ABD=90°−∠BAD(直角三角形 ABD);∠BAD+∠BAC+∠CAE=180°(D、A、E 共线,A 在中间)→ ∠CAE=180°−90°−∠BAD=90°−∠BAD。同角的余角相等 → ∠ABD=∠CAE;又 ∠ADB=∠CEA=90°、AB=CA → △ABD≌△CAE(AAS)→ BD=AE、AD=CE → DE=DA+AE=BD+CE。</div></details>
+    </div>
+
+    <div class="pcard">
+      <h3>★★★ 挑战题(动起来,学会分类)</h3>
+      <p>在第(2)问的图中,让 E 在<b>直线 CB</b> 上运动(E 不与 B、C 重合)。∠CDB 的大小会变吗?会变成哪些值?</p>
+      <svg class="pfig" viewBox="0 0 320 262" role="img">
+<title>变式3配图:同原卷图2构图,E 在 CB 上</title>
+<path d="M30.0,230.0 L290.0,230.0 L160.0,100.0 Z" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.2"/>
+<path d="M155.1,104.9 L160.0,109.9 L164.9,104.9" fill="none" stroke="#888780" stroke-width="1.5"/>
+<path d="M30.0,230.0 L269.8,160.4" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+<path d="M290.0,230.0 L269.8,160.4" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+<path d="M160.0,100.0 L184.7,185.1" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+<path d="M160.0,100.0 L269.8,160.4" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+<path d="M271.5,166.1 L266.2,163.3 L264.5,157.5" fill="none" stroke="#888780" stroke-width="1.5"/>
+<path d="M183.0,179.3 L188.8,177.7 L190.5,183.4" fill="none" stroke="#888780" stroke-width="1.5"/>
+<path d="M30.0,230.0 L99.6,209.8" fill="none" stroke="#BA7517" stroke-width="2.5"/>
+<path d="M160.0,100.0 L99.6,209.8" fill="none" stroke="#BA7517" stroke-width="2.5" stroke-dasharray="5 4"/>
+<circle cx="30.0" cy="230.0" r="2.5" fill="#185FA5"/>
+<circle cx="290.0" cy="230.0" r="2.5" fill="#185FA5"/>
+<circle cx="160.0" cy="100.0" r="2.5" fill="#185FA5"/>
+<circle cx="231.5" cy="171.5" r="2.5" fill="#185FA5"/>
+<circle cx="269.8" cy="160.4" r="2.5" fill="#185FA5"/>
+<circle cx="184.7" cy="185.1" r="2.5" fill="#185FA5"/>
+<circle cx="99.6" cy="209.8" r="2.5" fill="#BA7517"/>
+<text x="16.0" y="248.0" font-size="13" fill="#2C2C2A">A</text>
+<text x="296.0" y="248.0" font-size="13" fill="#2C2C2A">B</text>
+<text x="144.0" y="90.0" font-size="13" fill="#2C2C2A">C</text>
+<text x="213.5" y="179.5" font-size="13" fill="#2C2C2A">E</text>
+<text x="277.8" y="164.4" font-size="13" fill="#2C2C2A">D</text>
+<text x="190.7" y="201.1" font-size="13" fill="#2C2C2A">F</text>
+<text x="105.6" y="225.8" font-size="13" fill="#BA7517">H</text>
+</svg>
+      <p class="legend" style="margin-top:-2px">配图:与原卷图 2 同构图(E 在 CB 上);让 E 沿直线 CB 跑出线段,再看 ∠CDB</p>
+      <button class="act ghost" style="margin:2px 0 6px" onclick="startVarQuest('v3')">不会做?一步步引导我做</button>
+      <details><summary>看提示(先自己想!)</summary><div class="hintbox">先代特殊位置(中点)猜答案;再让 E 跑出线段——B 外侧、C 外侧各试一次:线段 AH=BD 还截得到吗?△HCD 的位置翻到哪一侧了?动点题要分类讨论。</div></details>
+      <details><summary>看答案</summary><div class="ans">E 在线段 CB 上时,∠CDB=135°;E 跑出线段(B 外侧或 C 外侧)时,△HCD 的位置翻转,∠CDB=45°。同一个模型,两种结果——分类讨论是动点题的标配。</div></details>
+    </div>
+
+    <div style="margin-top:14px">
+      <button class="act ghost" onclick="startQuest()">回闯关页,再走一遍引导</button>
+      <a class="act" style="display:inline-block;text-decoration:none;margin-left:8px" href="闯关-手拉手-期中24题.html">下一关:手拉手模型 →</a>
+    </div>
+  </div>
+
+  <p class="note">卡在哪一关,把情况告诉 WorkBuddy,它会给你专属提示。</p>
+</div>
+
+<script>
+// ============ 关卡数据(唯一需要替换的部分) ============
+// 每关:{ readout,q,hint,hl(图上高亮id),mode:"explore"滑块/"build"作图/省略=静态, measures:true显示读数, startT:进入本关时滑块归位值, options:[...] }
+// ⚠️ 动态图形防退化:滑块/几何参数范围必须限制在本图形"还能看清"的区间,生成时用 node 抽查端点间距。
+// 页面结构(三阶段,勿删):#think 原题自思(原题全文+两个入口按钮)→ #stage 引导闯关 → #practice 变式三连(details 折叠提示/答案)。
+const mainSteps = [
+ { mode:"explore", startT:0.35, readout:"先动手玩:下面有个滑块,拖动它,E 点就会沿 CB 边来回滑动(从 B 那头滑向 C 那头)。图上紫色的两个扇形,一个是 AC 与 AE 的夹角(A 点),一个是 BD 与 BC 的夹角(B 点)。E 点旁边还有一对青色小弧——∠CEF 和 ∠BED,它们是一对对顶角(永远相等),第 1 问的证明就要靠它们搭桥。",
+   q:"拖动滑块,让 E 停在三个不同的位置,每次都看看紫色两个角的开口大小。你发现了什么?",
+   hint:"分别停在靠近 B、中间、靠近 C 三个位置对比。",
+   hl:["pA","pB","vCE","vBED"],
+   options:[
+    {t:"不管 E 在哪,紫色两个角始终相等",ok:true,fb:"对!这就是第 1 问的结论:两个 90° + 一对对顶角推出来的,和 E 的位置无关。记住这个'不变',后面全靠它。"},
+    {t:"只有 E 在中间时才相等",ok:false,fb:"再拖几个位置试试?这个相等是第 1 问证明过的定理,不是巧合。"},
+    {t:"不确定,两个角好像没什么关系",ok:false,fb:"盯着紫色弧看:一个在 A 点、一个在 B 点,开口是不是始终一样大?换三个位置再对比。"}]},
+ { readout:"目标来了:求 ∠CDB(D 点处的角)。先把丑话说在前面——",
+   q:"盯着 C、D、B 三点连成的三角形看:它的三条边、三个角,我们知道哪一个?好像什么条件都不在它身上,条件全在图形另一头。这种局面,下一步最该干什么?",
+   hint:"条件在 CA=CB 和紫色角那里,目标在 △CDB 这里——中间隔着一整条线。",
+   hl:[],
+   options:[
+    {t:"想办法把已知条件'搬'到 C、D、B 附近——用全等三角形当搬运工",ok:true,fb:"对!这就是辅助线的真正动机:条件搬不过去,就得造一条桥。全等三角形是最常用的桥。"},
+    {t:"再读一遍题,等灵感",ok:false,fb:"读题有用,但数学上更靠谱的做法是主动'搬运'条件。想想手里有什么:CA=CB、一对相等的角。"},
+    {t:"用量角器量出 ∠CDB",ok:false,fb:"量出来只能猜,考试要证明。回到正道:把条件搬到 △CDB 旁边。"}]},
+ { q:"搬条件 = 凑全等。盘点手里已有的:CA=CB 是一组相等的边(一条'边'),紫色那对角相等(一个'角')。提示说'一边一角构造全等'——要用 SAS 凑,现在还缺什么?",
+   hint:"SAS 需要:边、角、边,而且两条边要夹住那个角。现在手上有几条边?",
+   hl:["pA","pB"],
+   options:[
+    {t:"还缺一条边:一条和 BD 相等、又和 CA 夹住那个角的边",ok:true,fb:"对!SAS 要'边-角-边',现在只有 CA 和夹角,所以需要再造一条和 BD 相等的边——这就是辅助线的任务!"},
+    {t:"条件已经够了,可以直接写全等",ok:false,fb:"再数数:SAS 要两组对应边夹一组对应角,现在只有一组边。缺的那条边怎么办?"},
+    {t:"还缺一个相等的角",ok:false,fb:"角已经有了(紫色一对)。缺的是边——SAS 是'边角边',中间那个'边'还空着。"}]},
+ { q:"缺一条和 BD 相等的边。想想:这条边往哪儿放,才能既等于 BD,又和 CA 夹住紫色那个角?",
+   hint:"紫色角在 A 点,它的一条边是 CA,另一条边沿着 AE。这条'新边'应该放在哪条线上?",
+   hl:["pA","pB","bdhl"],
+   options:[
+    {t:"在 AE 上截取一段 AH,让 AH=BD,再连出 CH",ok:true,fb:"就是这样!AH 落在 AE 上,正好和 CA 夹住紫色角;长度又抄了 BD。辅助线不是灵机一动,是被条件一步步逼出来的!"},
+    {t:"过 C 再作一条 AE 的垂线",ok:false,fb:"垂线已经有两条了(BD、CF),再作一条还是老样子,凑不出'和 BD 相等的边'。缺的是能和 CA 夹角的边——往 AE 上想?"},
+    {t:"延长 BC 到某个点",ok:false,fb:"延长 BC,新边夹不住紫色角(那个角在 A 点,另一边沿 AE)。往 AE 这条线上想?"}]},
+ { mode:"build", q:"轮到你亲手画:点下面的按钮,把辅助线'画'出来——先①截取 AH=BD,再②连接 CH。画完看看,两个三角形是不是成形了?",
+   hint:"按顺序来:先截取(①),再连接(②)。",
+   hl:["pA","pB","bdhl"],
+   build:[
+    {id:"ah", label:"① 在 AE 上截取 AH=BD"},
+    {id:"ch", label:"② 连接 CH"}],
+   done:"画好了!橙色虚线 CH 一连,△CAH 和 △CBD 两个三角形成形了——这正是'一边一角构造全等'。",
+   options:[]},
+ { q:"有了辅助线,check 一下:CA=CB(边)、AH=BD(边)、夹角是紫色那对角——△CAH ≌ △CBD 成立!全等之后,能'搬'过来哪些结论?",
+   hint:"全等搬来两样:对应边相等、对应角相等。CH 对应谁?它们夹的角对应谁?",
+   hl:["ah","bdhl","ch","cdhl"],
+   options:[
+    {t:"CH=CD,并且两个三角形里对应的那组角也相等",ok:true,fb:"全对!一组边、一组角,马上有大用。"},
+    {t:"CA=CB",ok:false,fb:"CA=CB 是本来就知道的条件,不是搬来的。想想 CH 在两个三角形里各对应谁?"},
+    {t:"只有 CH=CD",ok:false,fb:"对了一半!对应角也搬过来了,它俩要拼在一起用。"}]},
+ { q:"把搬来的角用上:图上 C 点处的橙色弧标出了 ∠HCD。它等于多少?",
+   hint:"∠HCD = ∠HCB + 那个搬来的对应角。换一下,拼出的是原图里哪个熟悉的角?",
+   hl:["ch","cdhl","arcC"],
+   options:[
+    {t:"90°,正好拼出原来的直角 ∠ACB",ok:true,fb:"漂亮!这就是拼角技巧:把搬来的角换进去,正好拼出 ∠ACB 那个直角。"},
+    {t:"135°",ok:false,fb:"135° 是最后答案,但图上橙色弧这个角是中间量。先把它算出来?"},
+    {t:"45°",ok:false,fb:"45° 是下一步的底角。图上橙色弧是 C 点处的夹角,用'搬来的角'替换再试试?"}]},
+ { q:"现在 CH=CD,夹角又是 90°——图上橙色三角形(HCD)是等腰直角三角形。它的两个底角各是多少?",
+   hint:"三角形内角和 180°,顶角占了 90°,剩下两个底角怎么分?",
+   hl:["triHCD","arcC"],
+   options:[
+    {t:"45°",ok:true,fb:"对!顶角 90°,两个底角平分剩下的 90°。"},
+    {t:"90°",ok:false,fb:"90° 是顶角。底角 =(180°−90°)÷2=?"},
+    {t:"60°",ok:false,fb:"60° 是等边三角形。这里是等腰 + 顶角 90°,底角 =(180°−90°)÷2=?"}]},
+ { q:"最后一步,自己收尾:等腰直角 △HCD 在 D 点也有一个 45° 底角(∠CDH)。再看 BD⊥AE,垂线给出的 ∠HDB 是多少?两个角在 D 点拼起来,∠CDB 是多少?",
+   hint:"BD⊥AE 这个直角就站在 D 点旁边;45° 的底角和它是'拼'在一起。",
+   hl:["arcDH","arcD","arcH"],
+   options:[
+    {t:"∠HDB=90°,45°+90°=135°",ok:true,fb:"135°!底角 45° 加上垂线的直角 90°,在 D 点拼出 ∠CDB。你刚刚独立拿下一道压轴题的全套辅助线思路——而且这条辅助线为什么这么画,是你自己想明白的。"},
+    {t:"∠HDB=90°,90°−45°=45°",ok:false,fb:"两个角是'拼'在一起(相加),不是相减:∠CDH 和 ∠HDB 共享 DH 那条边,拼出的大角是多少?"},
+    {t:"∠HDB=90°,直接就是 90°",ok:false,fb:"45° 那个底角别丢了:∠CDB = ∠CDH + ∠HDB = 45° + ?"}]},
+ { mode:"explore", startT:0.5, measures:true, readout:"第 3 问:E 变成 BC 的中点。自己动手:把滑块拖到绿色刻度处(那里就是中点),看下面出现的读数。",
+   q:"读数里 AF ÷ BD 等于多少?这说明 AF 和 BD 有什么关系?",
+   hint:"读数保留两位小数,拖准一点:滑块对准绿色刻度。",
+   hl:["pA","pB","midTick"],
+   options:[
+    {t:"AF÷BD=2.00,AF 是 BD 的 2 倍",ok:true,fb:"对!原理:中点让 △CFE≌△BDE,所以 CF=BD;再用刚才的 ∠CHD=45° 得 FH=CF;而 AH 本来就等于 BD——AF=AH+HF=2BD。"},
+    {t:"AF÷BD=1.00,一样长",ok:false,fb:"再对准绿色刻度看看读数?注意 AF 明显更长——它是两段拼起来的。"},
+    {t:"AF÷BD=1.50",ok:false,fb:"接近了但不对,再拖准一点。对齐绿色刻度时读数是多少?"}]}
+];
+
+// ============ 变式题引导链(每道变式一条,复用同一引擎) ============
+// fig:"main"=用主图(可拖/可高亮) | "v2"=用变式专用静态图
+const QUESTS = {
+ main:{ title:"", fig:"main", steps: mainSteps },
+ v1:{ title:"★ 稳手题", fig:"main",
+  recap:[
+   "中点 → CE=BE → △CFE≌△BDE(两个直角 + 对顶角)",
+   "搬来 CF=BD=2",
+   "∠CHD=45° 还在 → 直角三角形 CFH 里 FH=CF=2",
+   "AF=AH+HF=2+2=4"],
+  steps:[
+  { readout:"条件同第(3)问:BD=2,E 是中点。辅助线(AH、CH、CF)都画好了,只差把数算出来。",
+    q:"中点条件给谁用?E 是中点 → CE=BE。加上两个直角、一对对顶角,哪一对三角形全等?",
+    hint:"盯 CF 和 BD 各自在哪个三角形里:F 在 △CFE,D 在 △BDE。",
+    hl:["midTick"],
+    options:[
+     {t:"△CFE 和 △BDE",ok:true,fb:"对!两个直角(∠CFE=∠BDE=90°)、一对对顶角(在 E 点)、CE=BE——全等成立。"},
+     {t:"△CAH 和 △CBD",ok:false,fb:"那是第(2)问造辅助线时的全等,搬运的是 AH=BD。这次的'新货'是中点:找 CF、BD 各自所在的那对三角形。"},
+     {t:"△HCD 和 △BCD",ok:false,fb:"它们不全等。回到中点:CE=BE 能配上哪两个直角?"}]},
+  { q:"全等之后搬运:CF 的对应边是谁?CF=多少?",
+    hint:"△CFE 的 CF,对应 △BDE 的哪条边?",
+    hl:["bdhl"],
+    options:[
+     {t:"CF=BD=2",ok:true,fb:"对!对应关系:直角对直角、CE 对 BE,所以 CF 对 BD——CF=2。"},
+     {t:"CF=CE",ok:false,fb:"CE 是全等里相等的一组边,但 CF 的对应边是 BD。按全等式 △CFE↔△BDE 写对应。"},
+     {t:"先求 AF 再回来算 CF",ok:false,fb:"顺序反了:AF 要由 AH 和 HF 拼出来,HF 又依赖 CF——先把 CF 定下来。"}]},
+  { q:"第(2)问的结论还挂着:∠CHD=45°。F、D 都在 H 的同一侧 → ∠CHF=∠CHD=45°。直角三角形 CFH 里,一个 45° 锐角意味着 FH 和 CF 什么关系?",
+    hint:"直角三角形里有一个 45° 锐角,另一个锐角也是 45°——它是什么三角形?",
+    hl:["arcH"],
+    options:[
+     {t:"FH=CF=2(等腰直角)",ok:true,fb:"对!两个锐角都是 45° → 两腰相等 → FH=CF=2。"},
+     {t:"FH=2×CF",ok:false,fb:"45° 的是'等腰'直角三角形:两腰相等,不是倍数关系。"},
+     {t:"FH=CF÷2",ok:false,fb:"反过来也不对。两个锐角都是 45°,两条直角边相等。"}]},
+  { q:"收官,自己算:AF=AH+HF。AH 是第(2)问截取的(AH=BD=2),HF 刚算出=2。AF=?",
+    hint:"两段加起来。",
+    hl:["ah","arcH"],
+    options:[
+     {t:"4",ok:true,fb:"AF=2+2=4!换数字根本不用重新想——模型链一步没变。"},
+     {t:"2",ok:false,fb:"只算了 AH 一段。AF=AH+HF,HF 是多少?"},
+     {t:"3",ok:false,fb:"AH 和 HF 各是几?再加起来。"}]}]},
+ v2:{ title:"★★ 反转题", fig:"v2",
+  recap:[
+   "直角三角形 ABD 里:∠ABD=90°−∠BAD",
+   "A 点平角:∠CAE=180°−90°−∠BAD=90°−∠BAD",
+   "同角的余角相等 → ∠ABD=∠CAE → △ABD≌△CAE(AAS)",
+   "搬来 BD=AE、AD=CE → DE=DA+AE=BD+CE"],
+  steps:[
+  { readout:"构图变了:直线 l 过 A,B、C 在同侧,垂足 D、E 分居左右(A 在 D、E 之间)。但配方没变——等腰直角 + 两条垂线,还是'一线三垂直'。",
+    q:"第一步,在直角三角形 ABD 里算一个角:∠ABD 等于多少?(用 ∠BAD 表示)",
+    hint:"直角三角形的两个锐角互余。",
+    hl:["v2tABD","v2arcB"],
+    options:[
+     {t:"90°−∠BAD",ok:true,fb:"对!∠ADB=90°,两个锐角互余。"},
+     {t:"∠BAD",ok:false,fb:"∠ADB 是直角,∠ABD 只能是它的余角:90°−∠BAD。"},
+     {t:"180°−∠BAD",ok:false,fb:"内角和是 180°,但 ∠ADB 占了 90°:∠ABD=180°−90°−∠BAD。"}]},
+  { q:"第二步,看 A 点:D、A、E 在一条直线上,∠BAD、∠BAC、∠CAE 三个角拼成平角,而 ∠BAC=90°。∠CAE 等于多少?",
+    hint:"∠CAE=180°−∠BAD−90°。",
+    hl:["v2arcA","v2tACE"],
+    options:[
+     {t:"90°−∠BAD",ok:true,fb:"对!和 ∠ABD 的表达式一模一样——'同角的余角相等'的局做好了。"},
+     {t:"∠BAD",ok:false,fb:"∠CAE=180°−90°−∠BAD,不是 ∠BAD 本身。"},
+     {t:"90°",ok:false,fb:"90° 是 ∠BAC。∠CAE 是平角里剩下的那块:180°−∠BAD−90°=?"}]},
+  { q:"第三步,老朋友上线:∠ABD 和 ∠CAE 都是 ∠BAD 的余角 → 相等!加上 ∠ADB=∠CEA=90°、AB=CA。用什么判定 △ABD≌△CAE?",
+    hint:"两个角 + 一条对边:AB、CA 正是两个直角各自的对边。",
+    hl:["v2tABD","v2tACE"],
+    options:[
+     {t:"AAS(两角及其中一角的对边)",ok:true,fb:"对!AAS 一下,全等成立。"},
+     {t:"SAS",ok:false,fb:"SAS 要角夹在两条已知边中间——这里 AB、CA 不是同一个三角形里的两条边。用角:两角 + 一条对边。"},
+     {t:"ASA",ok:false,fb:"ASA 要两角夹边:90° 和锐角的夹边是 AD、CE,还没证相等。AAS 才对。"}]},
+  { q:"第四步,搬运:全等搬来哪两样?",
+    hint:"按全等式 △ABD↔△CAE 写对应:BD 对谁?AD 对谁?",
+    hl:["v2bd","v2ce"],
+    options:[
+     {t:"BD=AE、AD=CE",ok:true,fb:"对!BD↔AE、AD↔CE,马上用来拼 DE。"},
+     {t:"BD=CE",ok:false,fb:"看对应:△ABD 的 BD,在 △CAE 里对应的是 90° 角另一侧的直角边 AE,不是 CE。"},
+     {t:"AB=AE",ok:false,fb:"AB 的对应是 CA(已知),AE 对应的是 BD。"}]},
+  { q:"最后一步,自己收尾:D、A、E 在一条线上,A 在中间 → DE=DA+AE。把搬来的结论代进去,DE=?",
+    hint:"DA=CE、AE=BD,加起来。",
+    hl:["v2ad","v2ae"],
+    options:[
+     {t:"CE+BD,证完了!",ok:true,fb:"DA=CE、AE=BD → DE=CE+BD。换了个构图,套路一点没变——这就是'认得模型'的力量。"},
+     {t:"CE−BD",ok:false,fb:"是相加:DE=DA+AE,而 DA=CE、AE=BD。"},
+     {t:"还差条件",ok:false,fb:"都在手里了:DA=CE、AE=BD,加起来就是 DE。"}]}]},
+ v3:{ title:"★★★ 挑战题", fig:"main",
+  recap:[
+   "先代特殊位置:E=中点 → ∠CDB=135°",
+   "E 沿直线 CB 跑出线段:辅助线照样能造,模型认的是'结构'",
+   "线段外:△HCD 翻到另一侧,45° 和 90° 从'相加'变成'相减'",
+   "答案:线段上 135°,线段外 45°——动点题必须分类讨论"],
+  steps:[
+  { readout:"让 E 在直线 CB 上运动(可以跑出线段)。动点题第一招:先代一个特殊位置。",
+    q:"先把 E 代到中点(第(3)问刚做过):这时 ∠CDB 等于多少?",
+    hint:"第(3)问的图里,D 点的角是 45° 和 90° 拼出来的。",
+    hl:["arcD"],
+    options:[
+     {t:"135°",ok:true,fb:"对!这是'基本盘'。接下来让 E 跑出线段,看这个角会不会变。"},
+     {t:"45°",ok:false,fb:"45° 是 H 点的底角。D 点的角=45°+90°。"},
+     {t:"90°",ok:false,fb:"90° 只是垂线那个角。∠CDB=底角 45°+垂线 90°。"}]},
+  { q:"现在让 E 沿直线跑出线段 CB(比如越过 B)。关键一问:第(2)问那套辅助线(截取 AH=BD、连 CH)还能造出来吗?",
+    hint:"垂线还能作(BD⊥AE 与 E 的位置无关),AH=BD 也还能截——看'结构'变没变。",
+    hl:["ah","ch"],
+    options:[
+     {t:"能,等腰直角 + 两条垂线的结构没变,全等照样成立",ok:true,fb:"对!模型认的是'结构',不是 E 的位置:CH=CD、∠HCD=90° 依然成立——只是 △HCD 翻了个身。"},
+     {t:"不能,E 出了线段模型就散了",ok:false,fb:"再想:E 只是位置变了,等腰直角三角形、两条垂线都还在,结构没变!"},
+     {t:"不确定,得看 E 具体在哪",ok:false,fb:"位置确实影响图形长相,但'等腰直角+两垂线'这个结构在直线上任何位置都成立。"}]},
+  { q:"E 在线段外时,△HCD 翻到了另一侧:D 点那个 45° 底角和垂线的 90° 直角,从'拼在一起(相加)'变成了什么关系?",
+    hint:"翻转后 45° 的底角跑进了 90° 直角的内部:大角里抠掉小角。",
+    hl:["arcD","arcDH","arcH"],
+    options:[
+     {t:"相减:∠CDB=90°−45°=45°",ok:true,fb:"对!翻转把'加'变'减':线段外 ∠CDB=45°。"},
+     {t:"还是相加:135°",ok:false,fb:"135° 是线段上的答案。翻转后 45° 的底角和 90° 直角重叠了:90°−45°。"},
+     {t:"变成 90°",ok:false,fb:"45° 那个底角别忘了:90° 和它是什么运算关系?"}]},
+  { q:"收官,自己总结:E 在线段 CB 上时 ∠CDB=135°;E 在线段外(B 外侧或 C 外侧)时,∠CDB=?",
+    hint:"上一关刚算过。",
+    hl:["arcD"],
+    options:[
+     {t:"45°——同一个模型两种答案,动点题必须分类讨论",ok:true,fb:"满分总结!以后见到'点在直线上运动',条件反射:先分类。"},
+     {t:"135°,全程不变",ok:false,fb:"翻转那一关刚算过:线段外是 90°−45°。"},
+     {t:"45°,不需要分类,处处都是 45°",ok:false,fb:"线段上可是 135°(代中点验证过)。两段答案不一样——这正是分类讨论的价值。"}]}]}
+};
+let steps = mainSteps, questCtx = "main", savedStars = [];
+
+// ============ 引擎(不用改) ============
+let idx=0, tries=0, usedHint=false, stars=[], built={};
+const $=id=>document.getElementById(id);
+function starText(n){return "★".repeat(n)+"☆".repeat(3-n)}
+function P(x,y){return {x:30+65*x, y:230-65*y}}
+function dir(p,q){const dx=q.x-p.x,dy=q.y-p.y,l=Math.hypot(dx,dy);return {x:dx/l,y:dy/l}}
+function arcPath(p,u1,u2,r){
+  const cross=u1.x*u2.y-u1.y*u2.x, sweep=cross>0?1:0;
+  const s={x:p.x+r*u1.x,y:p.y+r*u1.y}, e={x:p.x+r*u2.x,y:p.y+r*u2.y};
+  return `M${s.x.toFixed(1)},${s.y.toFixed(1)} A${r},${r} 0 0 ${sweep} ${e.x.toFixed(1)},${e.y.toFixed(1)}`;
+}
+function wedgePath(p,u1,u2,r){
+  const cross=u1.x*u2.y-u1.y*u2.x, sweep=cross>0?1:0;
+  const s={x:p.x+r*u1.x,y:p.y+r*u1.y}, e={x:p.x+r*u2.x,y:p.y+r*u2.y};
+  return `M${p.x.toFixed(1)},${p.y.toFixed(1)} L${s.x.toFixed(1)},${s.y.toFixed(1)} A${r},${r} 0 0 ${sweep} ${e.x.toFixed(1)},${e.y.toFixed(1)} Z`;
+}
+function drawFig(t){
+  t=Math.min(0.66,Math.max(0.18,t));
+  // 数学坐标:A(0,0) B(4,0) C(2,2),∠ACB=90° 且 AC=BC;E=B+t(C-B) 在 CB 上
+  const ex=4-2*t, ey=2*t, den2=16-16*t+8*t*t, den=Math.sqrt(den2);
+  const sD=(16-8*t)/den2, Dm=[sD*ex,sD*ey];
+  const sF=8/den2, Fm=[sF*ex,sF*ey];
+  const BDm=Math.hypot(4-Dm[0],Dm[1]), Hm=[BDm*ex/den,BDm*ey/den];
+  const A=P(0,0),B=P(4,0),C=P(2,2),E=P(ex,ey),D=P(Dm[0],Dm[1]),F=P(Fm[0],Fm[1]),H=P(Hm[0],Hm[1]);
+  $("lineAD").setAttribute("d",`M${A.x},${A.y} L${D.x.toFixed(1)},${D.y.toFixed(1)}`);
+  $("bd").setAttribute("d",`M${B.x},${B.y} L${D.x.toFixed(1)},${D.y.toFixed(1)}`);
+  $("bdhl").setAttribute("d",`M${B.x},${B.y} L${D.x.toFixed(1)},${D.y.toFixed(1)}`);
+  $("cf").setAttribute("d",`M${C.x},${C.y} L${F.x.toFixed(1)},${F.y.toFixed(1)}`);
+  $("cd").setAttribute("d",`M${C.x},${C.y} L${D.x.toFixed(1)},${D.y.toFixed(1)}`);
+  $("cdhl").setAttribute("d",`M${C.x},${C.y} L${D.x.toFixed(1)},${D.y.toFixed(1)}`);
+  $("ah").setAttribute("d",`M${A.x},${A.y} L${H.x.toFixed(1)},${H.y.toFixed(1)}`);
+  $("ch").setAttribute("d",`M${C.x},${C.y} L${H.x.toFixed(1)},${H.y.toFixed(1)}`);
+  $("triHCD").setAttribute("d",`M${C.x},${C.y} L${H.x.toFixed(1)},${H.y.toFixed(1)} L${D.x.toFixed(1)},${D.y.toFixed(1)} Z`);
+  $("pA").setAttribute("d",wedgePath(A,dir(A,C),dir(A,E),28));
+  $("pB").setAttribute("d",wedgePath(B,dir(B,C),dir(B,D),18));
+  $("vCE").setAttribute("d",arcPath(E,dir(E,C),dir(E,F),13));
+  $("vBED").setAttribute("d",arcPath(E,dir(E,B),dir(E,D),13));
+  $("arcC").setAttribute("d",wedgePath(C,dir(C,H),dir(C,D),22));
+  $("arcH").setAttribute("d",wedgePath(H,dir(H,C),dir(H,D),14));
+  $("arcD").setAttribute("d",wedgePath(D,dir(D,C),dir(D,B),15));
+  $("arcDH").setAttribute("d",wedgePath(D,dir(D,H),dir(D,C),10));
+  [["dotE",E],["dotD",D],["dotF",F],["dotH",H]].forEach(a=>{
+    $(a[0]).setAttribute("cx",a[1].x.toFixed(1));$(a[0]).setAttribute("cy",a[1].y.toFixed(1));});
+  $("lblE").setAttribute("x",E.x-18);$("lblE").setAttribute("y",E.y+8);
+  $("lblD").setAttribute("x",D.x+8);$("lblD").setAttribute("y",D.y+4);
+  $("lblF").setAttribute("x",F.x+6);$("lblF").setAttribute("y",F.y+16);
+  $("lblH").setAttribute("x",H.x+6);$("lblH").setAttribute("y",H.y+16);
+  if($("measures").style.display==="block"){
+    const AF=8/den;
+    $("measures").textContent=`读数:AF = ${AF.toFixed(2)},BD = ${BDm.toFixed(2)},AF ÷ BD = ${(AF/BDm).toFixed(2)}`;
+  }
+}
+function applyHl(hl){
+  const bid=(steps[idx].build||[]).map(b=>b.id);
+  document.querySelectorAll("#fig .sp, #figV2 .sp").forEach(e=>{
+    let op=(hl&&hl.indexOf(e.id)>=0)?1:0.12;
+    if(steps[idx].mode==="build"&&bid.indexOf(e.id)>=0) op=built[e.id]?1:0;
+    e.style.opacity=op;
+  });
+}
+function render(){
+  const s=steps[idx];
+  const qd=QUESTS[questCtx];
+  $("figMain").style.display=(qd.fig||"main")==="main"?"block":"none";
+  $("figV2Wrap").style.display=(qd.fig||"main")==="v2"?"block":"none";
+  $("sliderBox").style.display=s.mode==="explore"?"block":"none";
+  $("measures").style.display=s.measures?"block":"none";
+  if(s.startT!==undefined)$("tSlider").value=s.startT;
+  drawFig(parseFloat($("tSlider").value));
+  applyHl(s.hl);
+  $("readout").style.display=s.readout?"block":"none";
+  if(s.readout)$("readout").textContent=s.readout;
+  $("q").textContent=s.q;
+  $("hint").style.display="none";
+  $("fb").style.display="none";
+  $("fb").className="fb";
+  $("hintBtn").style.display="inline-block";
+  $("hintBtn").disabled=false;
+  $("nextBtn").style.display="none";
+  $("stepLabel").textContent=(questCtx==="main"?"":QUESTS[questCtx].title+" 引导 · ")+"第 "+(idx+1)+" / "+steps.length+" 关";
+  $("starLabel").textContent="☆ "+stars.reduce((a,b)=>a+b,0)+" 颗星";
+  $("bar").style.width=(idx/steps.length*100)+"%";
+  const box=$("opts");box.innerHTML="";
+  if(s.mode==="build"){
+    box.style.display="none";
+    const bb=$("buildBtns");bb.style.display="block";bb.innerHTML="";
+    built={};
+    s.build.forEach(b=>{
+      const btn=document.createElement("button");
+      btn.className="act build";btn.textContent=b.label;
+      btn.onclick=()=>{
+        built[b.id]=true;
+        btn.disabled=true;
+        applyHl(s.hl);
+        const all=s.build.every(x=>built[x.id]);
+        if(all){
+          $("fb").className="fb good";$("fb").textContent="✓ "+s.done;$("fb").style.display="block";
+          $("hintBtn").style.display="none";
+          $("nextBtn").textContent=(idx===steps.length-1)?"看成绩":"下一关";
+          $("nextBtn").style.display="inline-block";
+          const n=usedHint?1:3;stars.push(n);
+          $("starLabel").textContent="★ "+stars.reduce((a,b)=>a+b,0)+" 颗星(本关 "+starText(n)+")";
+        }
+      };
+      bb.appendChild(btn);
+    });
+  }else{
+    $("buildBtns").style.display="none";
+    box.style.display="block";
+    s.options.forEach((o,i)=>{
+      const b=document.createElement("button");
+      b.className="opt";b.textContent=String.fromCharCode(65+i)+". "+o.t;
+      b.onclick=()=>pick(b,o);
+      box.appendChild(b);
+    });
+  }
+}
+function pick(btn,o){
+  const fb=$("fb");fb.style.display="block";
+  if(o.ok){
+    btn.classList.add("right");
+    document.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+    fb.className="fb good";fb.textContent="✓ "+o.fb;
+    const n=usedHint?1:(tries===0?3:2);
+    stars.push(n);
+    $("starLabel").textContent="★ "+stars.reduce((a,b)=>a+b,0)+" 颗星(本关 "+starText(n)+")";
+    $("hintBtn").style.display="none";
+    $("nextBtn").textContent=(idx===steps.length-1)?"看成绩":"下一关";
+    $("nextBtn").style.display="inline-block";
+  }else{
+    btn.classList.add("wrong");btn.disabled=true;
+    fb.className="fb bad";fb.textContent="再想想:"+o.fb;
+    tries++;
+  }
+}
+function showHint(){
+  usedHint=true;
+  $("hint").textContent="提示:"+steps[idx].hint;
+  $("hint").style.display="block";
+  $("hintBtn").disabled=true;
+}
+$("tSlider").addEventListener("input",e=>drawFig(parseFloat(e.target.value)));
+function restart(){
+  idx=0;tries=0;usedHint=false;built={};stars=[];
+  $("final").style.display="none";
+  $("stage").style.display="block";
+  render();
+}
+function setPhase(p){
+  $("think").style.display=p==="think"?"block":"none";
+  $("stage").style.display=p==="quest"?"block":"none";
+  $("final").style.display="none";
+  $("practice").style.display=p==="practice"?"block":"none";
+  if(p==="think"){$("bar").style.width="0%";$("stepLabel").textContent="第 0 步 · 原题自思";$("starLabel").textContent="☆ 0 颗星";}
+  if(p==="quest"){$("stepLabel").textContent="第 "+(idx+1)+" / "+steps.length+" 关";}
+  if(p==="practice"){$("bar").style.width="100%";$("stepLabel").textContent="练一练 · 变式三连";$("starLabel").textContent="★ "+stars.reduce((a,b)=>a+b,0)+" 颗星";}
+}
+function startQuest(){
+  steps=mainSteps;questCtx="main";
+  setPhase("quest");render();
+}
+function startVarQuest(key){
+  if(questCtx==="main")savedStars=stars.slice();
+  questCtx=key;steps=QUESTS[key].steps;
+  idx=0;tries=0;usedHint=false;built={};stars=[];
+  setPhase("quest");render();
+}
+function backPractice(){
+  steps=mainSteps;questCtx="main";stars=savedStars;savedStars=[];
+  setPhase("practice");
+}
+function skipToPractice(){setPhase("practice");}
+function nextStep(){
+  idx++;tries=0;usedHint=false;built={};
+  if(idx<steps.length){render();}
+  else{
+    $("stage").style.display="none";
+    const total=stars.reduce((a,b)=>a+b,0), full=steps.length*3;
+    const isVar=questCtx!=="main";
+    $("bar").style.width="100%";
+    $("starTotal").textContent="总成绩:"+total+" / "+full+" 颗星(平均每关 "+starText(Math.round(total/steps.length))+")";
+    $("starMsg").textContent= isVar?"这条变式也拿下了!回到练一练看下一道,或者隔两天连提示都不看再走一遍。":( total>=steps.length*1.5?"太棒了!这张模型卡你已经真正拿下,下次见到'等腰直角+垂线'直接说认得它。":"完成闯关!有几关看提示很正常——第一次见嘛。隔两天再来闯一遍,试试不看提示。");
+    $("mainSummary").style.display=isVar?"none":"block";
+    $("previewLine").style.display=isVar?"none":"block";
+    $("finalBtnsMain").style.display=isVar?"none":"block";
+    $("varSummary").style.display=isVar?"block":"none";
+    $("backPracticeBtn").style.display=isVar?"inline-block":"none";
+    $("againVarBtn").style.display=isVar?"inline-block":"none";
+    if(isVar)$("varRecap").innerHTML=QUESTS[questCtx].recap.map(r=>"<li>"+r+"</li>").join("");
+    $("final").style.display="block";
+  }
+}
+drawFig(0.5);
+render();
+setPhase("think");
+</script>
+<script>
+// ===== 进度桥(2026-12-03):与闯关总览双向同步,总览负责 IndexedDB 存取;独立打开本页时自动不挂桥 =====
+(function(){
+  if(window.parent===window) return;
+  const PAGE="q23";
+  const POST=m=>{try{window.parent.postMessage(Object.assign({page:PAGE},m),"*")}catch(e){}};
+  function phaseNow(){
+    if($("final").style.display==="block")return "final";
+    if($("practice").style.display==="block")return "practice";
+    if($("think").style.display==="block")return "think";
+    return "quest";
+  }
+  function sync(){POST({type:"q-progress",phase:phaseNow(),questCtx:questCtx,idx:idx,stars:stars.slice(),total:steps.length,savedStars:savedStars.slice()});}
+  const _render=render,_pick=pick,_nextStep=nextStep;
+  render=function(){_render();sync();};
+  pick=function(b,o){_pick(b,o);POST({type:"q-event",text:(o.ok?"答对":"再想想")+" · "+(questCtx==="main"?"主线":"变式")+"第"+(idx+1)+"关"});sync();};
+  nextStep=function(){_nextStep();sync();POST({type:"q-event",text:(phaseNow()==="final"?"闯完 "+(questCtx==="main"?"主线":"变式"):"翻到 "+(questCtx==="main"?"主线":"变式")+"第"+(idx+1)+"关")});};
+  window.addEventListener("message",e=>{
+    const d=e.data||{};
+    if(d.type==="q-restore"&&d.state){const s=d.state;try{
+      if(s.questCtx&&s.questCtx!=="main"&&QUESTS[s.questCtx]){questCtx=s.questCtx;steps=QUESTS[questCtx].steps;}
+      idx=Math.max(0,Math.min(s.idx||0,steps.length-1));
+      stars=Array.isArray(s.stars)?s.stars.slice():[];
+      savedStars=Array.isArray(s.savedStars)?s.savedStars.slice():savedStars;
+      tries=0;usedHint=false;built={};
+      if(s.phase==="think"){setPhase("think");}
+      else if(s.phase==="final"){questCtx==="main"?skipToPractice():backPractice();}
+      else if(s.phase==="practice"){skipToPractice();}
+      else{setPhase("quest");render();}
+    }catch(err){}}
+    if(d.type==="q-goto"){
+      if(d.to==="practice")skipToPractice();
+      else if(d.to==="quest")startQuest();
+    }
+    if(d.type==="q-zoom"){document.body.style.zoom=d.value||1;}
+  });
+  POST({type:"q-ready"});
+  sync();
+})();
+</script>
+</body>
+</html>

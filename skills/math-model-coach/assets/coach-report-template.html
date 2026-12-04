@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ============================================================
+  辅导手册模板(面向普通家长,手机/电脑均可打开)
+  使用方法:复制本文件 → 替换各区块中的示例内容 → 另存为
+  「辅导手册-<题目简称>.html」→ 用 present_files 打开给用户。
+  结构:①头部战绩 ②考点雷达卡 ③引导脚本(聊天气泡,可照念)
+        ④变式题卡(提示/答案可折叠) ⑤模型收集册
+  风格铁律:说人话、无术语黑话、无表格;给家长的话都是能直接
+  对孩子念出口的完整句子。
+============================================================ -->
+<title>今天的辅导手册</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f6f7f9;color:#2c2c2a;line-height:1.7;padding:16px}
+.wrap{max-width:680px;margin:0 auto}
+.hero{background:#185FA5;color:#fff;border-radius:16px;padding:22px 20px;margin-bottom:16px}
+.hero h1{font-size:20px;font-weight:500}
+.hero p{font-size:13px;opacity:.85;margin-top:6px}
+.badge{display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:2px 12px;font-size:12px;margin-right:6px}
+.card{background:#fff;border-radius:16px;padding:18px 18px 14px;margin-bottom:16px;border:0.5px solid #e8e7e2}
+.card h2{font-size:16px;font-weight:500;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.dot{width:8px;height:8px;border-radius:50%;background:#185FA5;flex:none}
+.sub{font-size:12px;color:#888780;margin-bottom:12px}
+.qcard{border:0.5px solid #e8e7e2;border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fafaf8}
+.qcard .tag{font-size:12px;color:#fff;border-radius:6px;padding:1px 8px;display:inline-block;margin-right:8px}
+.t-blue{background:#378ADD}.t-amber{background:#BA7517}.t-green{background:#1D9E75}
+.qcard b{font-weight:500}
+.chat{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.bubble{max-width:88%;padding:10px 14px;border-radius:14px;font-size:14px}
+.parent{align-self:flex-end;background:#185FA5;color:#fff;border-bottom-right-radius:4px}
+.parent.say{background:#E6F1FB;color:#185FA5;border:0.5px solid #B5D4F4}
+.child{align-self:flex-start;background:#F1EFE8;color:#444;border-bottom-left-radius:4px;font-size:13px}
+.hint-box{background:#FAEEDA;border-radius:12px;padding:10px 14px;font-size:13px;color:#633806;margin:8px 0}
+.hint-box b{font-weight:500}
+details{border:0.5px solid #e8e7e2;border-radius:12px;margin:8px 0;background:#fafaf8}
+summary{cursor:pointer;padding:10px 14px;font-size:13px;color:#185FA5;font-weight:500;list-style:none}
+summary::before{content:"▸ ";color:#888780}
+details[open] summary::before{content:"▾ "}
+details .inner{padding:0 14px 12px;font-size:13.5px;color:#444}
+.lv{font-size:12px;border-radius:6px;padding:1px 8px;color:#fff;margin-right:6px}
+.lv1{background:#1D9E75}.lv2{background:#BA7517}.lv3{background:#D85A30}
+.progress{background:#E8E7E2;height:10px;border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.progress i{display:block;height:100%;background:#1D9E75;border-radius:99px}
+.check li{list-style:none;padding:6px 0;font-size:14px;border-bottom:0.5px dashed #e8e7e2;display:flex;gap:8px;align-items:baseline}
+.check li:last-child{border:none}
+.ok{color:#1D9E75;font-weight:500;flex:none}
+.todo{color:#B4B2A9;flex:none}
+.foot{font-size:12px;color:#B4B2A9;text-align:center;padding:10px 0 20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <h1>{{今天练什么:如 一线三垂直 · 期中23题}}</h1>
+    <p>{{一句话鼓励:如 这道题你其实已经拿到钥匙了,就差开门}}</p>
+    <div style="margin-top:10px">
+      <span class="badge">{{年级 · 章节}}</span><span class="badge">{{预计用时 25 分钟}}</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="dot"></span>这道题考什么(家长先看)</h2>
+    <p class="sub">看懂就行,不用讲给孩子听。孩子只需要跟着下面的对话走。</p>
+    <div class="qcard"><span class="tag t-blue">第1问</span><b>{{考的是什么}}</b><br>{{一句话:条件里的什么特征决定了它}}</div>
+    <div class="qcard"><span class="tag t-amber">第2问</span><b>{{考的是什么}}</b><br>{{一句话解法路径 + 最终答案}}</div>
+    <div class="qcard"><span class="tag t-green">第3问</span><b>{{考的是什么}}</b><br>{{一句话解法路径 + 最终答案}}</div>
+    <div class="hint-box"><b>孩子卡在哪:</b>{{用一句大白话诊断,如 问1他其实会,卡在不知道那条辅助线是干嘛的}}</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="dot"></span>引导对话(照着念就行)</h2>
+    <p class="sub">蓝色气泡 = 你对孩子说的话。一次只说一句,等孩子回答再继续。灰色气泡是孩子大概率的反应。</p>
+    <div class="chat">
+      <div class="bubble parent">{{开场:重新归因,不给答案}}</div>
+      <div class="bubble child">{{孩子大概率的回应}}</div>
+      <div class="bubble parent say">{{第二个问题}}</div>
+      <div class="hint-box"><b>如果卡住了,改说:</b>{{降级半步的话术}}</div>
+      <div class="bubble parent">{{追问下一步}}</div>
+      <div class="bubble parent">{{最后一步留给孩子收尾的问句}}</div>
+    </div>
+    <div class="hint-box"><b>收尾必做:</b>最后一句结论一定让孩子自己说出口,你只负责确认:"对!你自己推出来的。"</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="dot"></span>练一练(先做再看答案)</h2>
+    <p class="sub">三道题由易到难。点开"提示"只能看一条,看完提示做出来得两颗星,完全独立做出来得三颗星。</p>
+    <div class="qcard"><span class="lv lv1">稳手题</span><b>{{题目1}}</b>
+      <details><summary>看提示</summary><div class="inner">{{两条提示,逐条给}}</div></details>
+      <details><summary>看答案(做完再看)</summary><div class="inner">{{答案与一行理由}}</div></details>
+    </div>
+    <div class="qcard"><span class="lv lv2">反转题</span><b>{{题目2}}</b>
+      <details><summary>看提示</summary><div class="inner">{{提示}}</div></details>
+      <details><summary>看答案(做完再看)</summary><div class="inner">{{答案}}</div></details>
+    </div>
+    <div class="qcard"><span class="lv lv3">挑战题</span><b>{{题目3}}</b>
+      <details><summary>看提示</summary><div class="inner">{{提示,含"先代特殊位置猜答案"}}</div></details>
+      <details><summary>看答案(做完再看)</summary><div class="inner">{{答案,含分类讨论说明}}</div></details>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="dot"></span>我的模型收集册</h2>
+    <p class="sub">新题不可怕,只是还没见过的卡片。念给孩子听!</p>
+    <div class="progress"><i style="width:{{百分比}}%"></i></div>
+    <p style="font-size:13px;margin-bottom:8px">已收集 <b>{{N}}</b> / 12 个模型</p>
+    <ul class="check">
+      <li><span class="ok">已收集</span>{{模型名}} —— {{一句话备注}}</li>
+      <li><span class="todo">待收集</span>{{下一个想介绍给他的新模型}}(下次带提示卡玩)</li>
+    </ul>
+  </div>
+
+  <p class="foot">由 WorkBuddy 数学引导教练生成 · {{日期}}</p>
+</div>
+</body>
+</html>

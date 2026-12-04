@@ -15,6 +15,7 @@
 | Skill | 用途 |
 |-------|------|
 | mobile-ui-design | 移动端 UI 设计系统（框架无关） |
+| math-model-coach | 初中数学拔高几何题辅导教练（引导闯关页 + 变式出题，含完整题库示例 examples/） |
 | wx-studio | 一站式构建 + 发布微信小程序 |
 | design-file-to-png | 设计文件（PSD/CDR/PDF/AI）批量转 PNG + AI 分类 |
 | local-rag-kb | 一键搭建本地私有知识库（RAG） |
