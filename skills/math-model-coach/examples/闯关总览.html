@@ -68,6 +68,8 @@
   .subnav button:active{transform:scale(.96)}
   .subnav button.ghost{background:transparent;color:var(--link);box-shadow:inset 0 0 0 1px rgba(0,102,204,.55)}
   .subnav button.ghost:hover{background:rgba(0,102,204,.06)}
+  .subnav button.reset{background:transparent;color:var(--text3);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);margin-left:auto}
+  .subnav button.reset:hover{background:rgba(255,59,48,.07);color:#c5221d;box-shadow:inset 0 0 0 1px rgba(255,59,48,.4)}
 
   /* 收起态窄栏 */
   .railItem{width:40px;height:40px;margin:0 auto 10px;border-radius:50%;border:none;background:#fff;cursor:pointer;font-size:16px;font-weight:600;color:var(--text2);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-soft);transition:all .15s}
@@ -135,9 +137,10 @@
 
 <script>
 // ============ 题卡注册表:新题往这里加一行 ============
+const CACHE_VER=Date.now(); // 每次打开总览页生成,子页面 URL 带上它以绕过浏览器缓存
 const QUESTIONS=[
   {id:"q23", title:"一线三垂直(K型)", tag:"期中 23 题 · 教材再现/拓展探究/类比迁移", file:"闯关-一线三垂直-期中23题.html", mainTotal:10},
-  {id:"q24", title:"手拉手(共顶点双等腰)", tag:"期中 24 题 · 定值 AP=5/2", file:"闯关-手拉手-期中24题.html", mainTotal:8},
+  {id:"q24", title:"手拉手(共顶点双等腰)", tag:"期中 24 题 · 定值 AP=5/2", file:"闯关-手拉手-期中24题.html", mainTotal:9},
   {id:"q25", title:"半角模型", tag:"下一张卡片 · 记得找教练领提示卡", file:null, mainTotal:0},
 ];
 const PHASE_TXT={think:"原题自思",quest:"引导闯关中",practice:"拓展练习",final:"已通关"};
@@ -178,6 +181,18 @@ const Store=(()=>{
       if(useIDB){ try{ db.transaction("events","readwrite").objectStore("events").add(ev); }catch(e){} }
     },
     getEvents(){ return lsGet("evs")||[]; },
+    async resetProgress(page){
+      localStorage.removeItem("mc-p-"+page);
+      lsSet("evs",(lsGet("evs")||[]).filter(e=>e.page!==page));
+      if(useIDB){ await new Promise(res=>{ try{
+        const t=db.transaction(["progress","events"],"readwrite");
+        t.objectStore("progress").delete(page);
+        const cur=t.objectStore("events").openCursor();
+        cur.onsuccess=e=>{const c=e.target.result; if(c){ if(c.value&&c.value.page===page) c.delete(); c.continue(); } else res();};
+        cur.onerror=()=>res();
+        t.oncomplete=()=>res(); t.onerror=()=>res();
+      }catch(e){res();} }); }
+    },
     backendName(){ return useIDB?"IndexedDB":"localStorage(兜底)"; }
   };
 })();
@@ -214,6 +229,9 @@ function cardHTML(q){
     badge='<span class="pill">未开始</span>'; prog="点卡片开始闯"; pct=0;
   }
   const active=activePage===q.id?" active":"";
+  // 完全初始状态(还在原题自思、没答过题、没进过变式)不显示重置按钮
+  const pristine=!p||((p.idx===0)&&!(p.stars||[]).length&&!(p.savedStars||[]).length&&p.phase!=="practice"&&p.phase!=="final"&&(!p.questCtx||p.questCtx==="main"));
+  const resetBtn=pristine?"":`<button class="reset" title="清除该题进度、星星与答题记录,回到初始状态" onclick="event.stopPropagation();resetQ('${q.id}')">重置</button>`;
   return `<div class="qcard${active}" onclick="openQ('${q.id}')">
     <div class="qhead"><h3>${q.title}</h3>${badge}</div>
     <div class="tag">${q.tag}</div>
@@ -222,6 +240,7 @@ function cardHTML(q){
     <div class="subnav">
       <button onclick="event.stopPropagation();goto('${q.id}','quest')">主线闯关</button>
       <button class="ghost" onclick="event.stopPropagation();goto('${q.id}','practice')">拓展三连 →</button>
+      ${resetBtn}
     </div></div>`;
 }
 function railHTML(q,i){
@@ -256,7 +275,7 @@ function openQ(id){
   const f=document.getElementById("frame");
   document.getElementById("empty").style.display="none";
   f.style.display="block";
-  f.src=q.file;
+  f.src=q.file+"?v="+CACHE_VER; // 缓存戳:保证子页面总是最新版
   renderCards();
 }
 function startBest(){
@@ -270,6 +289,16 @@ function goto(id,to){
   const needLoad = activePage!==id || !f.src || f.style.display==="none";
   if(needLoad){ openQ(id); pendingGoto={id,to}; }
   else { f.contentWindow.postMessage({type:"q-goto",to},"*"); }
+}
+async function resetQ(id){
+  const q=QUESTIONS.find(x=>x.id===id); if(!q||!q.file) return;
+  if(!confirm(`确定重置《${q.title}》吗?\n\n该题的进度、星星和答题记录会全部清除,回到初始状态。此操作不可撤销。`)) return;
+  await Store.resetProgress(id);
+  delete progCache[id];
+  await Store.addEvent({page:id,text:"进度已重置,回到初始状态",ts:Date.now()});
+  renderCards(); renderEvents();
+  const f=document.getElementById("frame");
+  if(activePage===id&&f.style.display==="block"){ f.src=q.file; } // 正在开着:重载回原题自思
 }
 let pendingGoto=null;
 function zoom(d){

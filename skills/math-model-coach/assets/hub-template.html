@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>闯关总览 · 数学模型营</title>
+<style>
+  /* ===== Design tokens (Apple design system) ===== */
+  :root{
+    --bg:#ffffff;
+    --bg-gray:#f5f5f7;
+    --text:#1d1d1f;
+    --text2:rgba(0,0,0,.8);
+    --text3:rgba(0,0,0,.48);
+    --blue:#0071e3;
+    --blue-hover:#0077ed;
+    --link:#0066cc;
+    --green:#34c759;
+    --star:#b58a00;
+    --shadow-soft:0 1px 8px rgba(0,0,0,.06),0 3px 16px rgba(0,0,0,.05);
+    --shadow-lift:0 4px 24px rgba(0,0,0,.10),0 1px 6px rgba(0,0,0,.06);
+    --side-w:340px;
+    --rail-w:64px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;background:var(--bg-gray);color:var(--text);font-size:17px;letter-spacing:-.374px;line-height:1.47;display:flex;height:100vh;overflow:hidden;-webkit-font-smoothing:antialiased}
+  button{font-family:inherit;letter-spacing:-.224px}
+
+  /* ===== 侧边栏 ===== */
+  #side{width:var(--side-w);min-width:var(--side-w);background:var(--bg-gray);display:flex;flex-direction:column;transition:width .24s cubic-bezier(.4,0,.2,1),min-width .24s cubic-bezier(.4,0,.2,1)}
+  body.collapsed #side{width:var(--rail-w);min-width:var(--rail-w)}
+  #sideHead{padding:22px 20px 18px;display:flex;align-items:flex-start;gap:10px}
+  body.collapsed #sideHead{padding:18px 0;justify-content:center}
+  #sideHead .titles{flex:1;min-width:0}
+  #sideHead h1{font-size:24px;font-weight:600;letter-spacing:-.28px;line-height:1.14}
+  #sideHead p{font-size:14px;color:var(--text2);margin-top:6px;line-height:1.43}
+  body.collapsed #sideHead .titles{display:none}
+  /* 折叠开关(圆形媒体控件样式) */
+  #sideToggle{flex:none;width:32px;height:32px;border-radius:50%;border:none;background:rgba(210,210,215,.64);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text2);transition:background .12s,transform .12s}
+  #sideToggle:hover{background:rgba(210,210,215,.9);color:var(--text)}
+  #sideToggle:active{transform:scale(.9)}
+  #sideToggle svg{transition:transform .24s cubic-bezier(.4,0,.2,1)}
+  body.collapsed #sideToggle svg{transform:rotate(180deg)}
+
+  #cardList{flex:1;overflow-y:auto;overflow-x:hidden;padding:4px 16px 16px}
+  /* 展开态题卡:灰底上的白卡,无边框 */
+  .qcard{border:none;border-radius:12px;padding:18px;margin-bottom:12px;background:#fff;cursor:pointer;transition:box-shadow .18s,transform .18s}
+  .qcard:hover{box-shadow:var(--shadow-soft);transform:translateY(-1px)}
+  .qcard.active{box-shadow:0 0 0 2.5px var(--blue),var(--shadow-soft)}
+  .qcard.locked{opacity:.5;cursor:default;background:rgba(255,255,255,.55)}
+  .qcard.locked:hover{box-shadow:none;transform:none}
+  .qcard .qhead{display:flex;align-items:center;gap:8px}
+  .qcard h3{font-size:19px;font-weight:600;letter-spacing:-.28px;line-height:1.19;flex:1}
+  .qcard .tag{font-size:12px;color:var(--text3);margin-top:4px;letter-spacing:-.12px}
+  .qcard .prog{font-size:14px;font-weight:400;color:var(--link);margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .qcard .prog .done{color:#1d8a3e}
+  .qcard .star{color:var(--star);font-weight:600}
+  .pbar{height:4px;border-radius:980px;background:rgba(0,0,0,.08);margin-top:10px;overflow:hidden}
+  .pbar i{display:block;height:100%;border-radius:980px;background:var(--blue);transition:width .3s ease}
+  .pill{display:inline-block;padding:2px 9px;border-radius:980px;font-size:12px;font-weight:600;letter-spacing:-.12px;background:rgba(0,0,0,.06);color:var(--text2)}
+  .pill.ok{background:rgba(52,199,89,.15);color:#1d8a3e}
+  .pill.lock{background:rgba(0,0,0,.05);color:var(--text3)}
+  /* 胶囊按钮:苹果签名式 980px 圆角 */
+  .subnav{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+  .subnav button{font-size:14px;font-weight:400;padding:6px 16px;border-radius:980px;border:none;background:var(--blue);cursor:pointer;color:#fff;transition:background .12s,transform .12s}
+  .subnav button:hover{background:var(--blue-hover)}
+  .subnav button:active{transform:scale(.96)}
+  .subnav button.ghost{background:transparent;color:var(--link);box-shadow:inset 0 0 0 1px rgba(0,102,204,.55)}
+  .subnav button.ghost:hover{background:rgba(0,102,204,.06)}
+  .subnav button.reset{background:transparent;color:var(--text3);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);margin-left:auto}
+  .subnav button.reset:hover{background:rgba(255,59,48,.07);color:#c5221d;box-shadow:inset 0 0 0 1px rgba(255,59,48,.4)}
+
+  /* 收起态窄栏 */
+  .railItem{width:40px;height:40px;margin:0 auto 10px;border-radius:50%;border:none;background:#fff;cursor:pointer;font-size:16px;font-weight:600;color:var(--text2);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-soft);transition:all .15s}
+  .railItem:hover{color:var(--text);transform:translateY(-1px)}
+  .railItem.active{background:var(--blue);color:#fff}
+  .railItem.locked{opacity:.45;cursor:default;background:rgba(255,255,255,.55);box-shadow:none}
+  .railDot{width:7px;height:7px;border-radius:50%;background:var(--blue);position:absolute;transform:translate(15px,-16px);box-shadow:0 0 0 2px var(--bg-gray)}
+  body:not(.collapsed) .railWrap{display:none}
+  body.collapsed .qcard{display:none}
+  body.collapsed #cardList{padding:14px 11px}
+
+  #evBox{padding:16px 20px 18px;max-height:216px;overflow-y:auto;background:var(--bg-gray)}
+  body.collapsed #evBox{display:none}
+  #evBox h4{font-size:12px;font-weight:600;letter-spacing:-.12px;color:var(--text3);margin-bottom:8px}
+  .ev{font-size:13px;color:var(--text2);padding:5px 0;line-height:1.43}
+  .ev time{color:var(--text3);margin-right:8px;font-size:12px}
+
+  /* ===== 主区 ===== */
+  #main{flex:1;display:flex;flex-direction:column;min-width:0;background:#fff}
+  #topbar{display:flex;align-items:center;gap:12px;padding:10px 16px;background:#fff;border-bottom:1px solid rgba(0,0,0,.06)}
+  #topbar .hint{font-size:13px;color:var(--text3);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #topbar button{font-size:14px;padding:6px 14px;border-radius:980px;border:none;background:rgba(0,0,0,.06);cursor:pointer;color:var(--text2);transition:background .12s,transform .12s}
+  #topbar button:hover{background:rgba(0,0,0,.1);color:var(--text)}
+  #topbar button:active{transform:scale(.94)}
+  #frameWrap{flex:1;position:relative;background:#fff}
+  #frame{width:100%;height:100%;border:none}
+  #empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#fff}
+  #empty .big{font-size:48px;font-weight:600;letter-spacing:-.28px;line-height:1.07;color:var(--text)}
+  #empty .sub{font-size:21px;font-weight:400;letter-spacing:.196px;line-height:1.19;color:var(--text2)}
+  #empty .cta{margin-top:18px;font-size:17px;font-weight:400;padding:10px 24px;border-radius:980px;border:none;background:var(--blue);color:#fff;cursor:pointer;transition:background .12s,transform .12s}
+  #empty .cta:hover{background:var(--blue-hover)}
+  #empty .cta:active{transform:scale(.96)}
+  @media (max-width:900px){ :root{--side-w:280px} }
+</style>
+</head>
+<body>
+  <aside id="side">
+    <div id="sideHead">
+      <div class="titles">
+        <h1>数学模型闯关营</h1>
+        <p>选一张卡片开始 / 接着上次继续。做完主线,直接去拓展!</p>
+      </div>
+      <button id="sideToggle" title="收起 / 展开侧边栏" onclick="toggleSide()">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div id="cardList"></div>
+    <div id="evBox"><h4>最近动态 · v3 苹果版</h4><div id="evList"></div></div>
+  </aside>
+  <main id="main">
+    <div id="topbar">
+      <span class="hint">投屏电视建议:浏览器全屏(Ctrl+⌘F),字号不够可点右侧 A+ 调大</span>
+      <button onclick="zoom(-0.1)">A−</button>
+      <button onclick="zoom(0.1)">A+</button>
+    </div>
+    <div id="frameWrap">
+      <div id="empty">
+        <div class="big">数学模型闯关营</div>
+        <div class="sub">进度自动保存,下次打开接着做</div>
+        <button class="cta" onclick="startBest()">开始闯关</button>
+      </div>
+      <iframe id="frame" style="display:none"></iframe>
+    </div>
+  </main>
+
+<script>
+// ============ 题卡注册表:新题往这里加一行 ============
+const CACHE_VER=Date.now(); // 每次打开总览页生成,子页面 URL 带上它以绕过浏览器缓存
+const QUESTIONS=[
+  {id:"q23", title:"一线三垂直(K型)", tag:"期中 23 题 · 教材再现/拓展探究/类比迁移", file:"闯关-一线三垂直-期中23题.html", mainTotal:10},
+  {id:"q24", title:"手拉手(共顶点双等腰)", tag:"期中 24 题 · 定值 AP=5/2", file:"闯关-手拉手-期中24题.html", mainTotal:9},
+  {id:"q25", title:"半角模型", tag:"下一张卡片 · 记得找教练领提示卡", file:null, mainTotal:0},
+];
+const PHASE_TXT={think:"原题自思",quest:"引导闯关中",practice:"拓展练习",final:"已通关"};
+
+// ============ 存储:IndexedDB 优先,localStorage 兜底(file:// 也能存) ============
+const Store=(()=>{
+  let db=null, useIDB=false;
+  const lsGet=k=>{try{return JSON.parse(localStorage.getItem("mc-"+k))}catch(e){return null}};
+  const lsSet=(k,v)=>{try{localStorage.setItem("mc-"+k,JSON.stringify(v))}catch(e){}};
+  return {
+    async init(){
+      try{
+        db=await new Promise((res,rej)=>{
+          const r=indexedDB.open("math-coach",1);
+          r.onupgradeneeded=e=>{const d=e.target.result;
+            if(!d.objectStoreNames.contains("progress")) d.createObjectStore("progress",{keyPath:"page"});
+            if(!d.objectStoreNames.contains("events")) d.createObjectStore("events",{keyPath:"id",autoIncrement:true});};
+          r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); r.onblocked=()=>rej(new Error("blocked"));
+        });
+        useIDB=true;
+      }catch(e){ useIDB=false; }
+    },
+    async getProgress(page){
+      const ls=lsGet("p-"+page); // 镜像兜底
+      if(useIDB){ return await new Promise(res=>{
+        try{ const t=db.transaction("progress").objectStore("progress").get(page);
+          t.onsuccess=()=>res(t.result||ls||null); t.onerror=()=>res(ls||null);
+        }catch(e){ res(ls||null); } }); }
+      return ls||null;
+    },
+    async putProgress(p){
+      lsSet("p-"+p.page,p);
+      if(useIDB){ await new Promise(res=>{ try{ const t=db.transaction("progress","readwrite");
+        t.objectStore("progress").put(p); t.oncomplete=()=>res(); t.onerror=()=>res(); }catch(e){res();} }); }
+    },
+    async addEvent(ev){
+      const evs=lsGet("evs")||[]; evs.unshift(ev); lsSet("evs",evs.slice(0,60));
+      if(useIDB){ try{ db.transaction("events","readwrite").objectStore("events").add(ev); }catch(e){} }
+    },
+    getEvents(){ return lsGet("evs")||[]; },
+    async resetProgress(page){
+      localStorage.removeItem("mc-p-"+page);
+      lsSet("evs",(lsGet("evs")||[]).filter(e=>e.page!==page));
+      if(useIDB){ await new Promise(res=>{ try{
+        const t=db.transaction(["progress","events"],"readwrite");
+        t.objectStore("progress").delete(page);
+        const cur=t.objectStore("events").openCursor();
+        cur.onsuccess=e=>{const c=e.target.result; if(c){ if(c.value&&c.value.page===page) c.delete(); c.continue(); } else res();};
+        cur.onerror=()=>res();
+        t.oncomplete=()=>res(); t.onerror=()=>res();
+      }catch(e){res();} }); }
+    },
+    backendName(){ return useIDB?"IndexedDB":"localStorage(兜底)"; }
+  };
+})();
+
+// ============ 侧边栏折叠 ============
+let collapsed=false;
+function toggleSide(force){
+  collapsed=(force!==undefined)?force:!collapsed;
+  document.body.classList.toggle("collapsed",collapsed);
+  try{localStorage.setItem("mc-side",JSON.stringify(collapsed))}catch(e){}
+  renderCards();
+}
+
+// ============ 侧边栏渲染 ============
+const progCache={};
+function barPct(q,p){
+  if(!p) return 0;
+  if(p.phase==="final"||p.phase==="practice") return 100;
+  if(p.phase==="think") return 4;
+  if(p.questCtx&&p.questCtx!=="main") return 100;
+  return Math.max(4,Math.round((p.idx+1)/q.mainTotal*100));
+}
+function cardHTML(q){
+  const p=progCache[q.id];
+  if(!q.file) return `<div class="qcard locked"><div class="qhead"><h3>${q.title}</h3><span class="pill lock">未解锁</span></div><div class="tag">${q.tag}</div><div class="prog">先通关上面的卡,找教练领新卡</div><div class="pbar"><i style="width:0"></i></div></div>`;
+  let prog,badge,pct=0;
+  if(p){
+    const stars=(p.stars||[]).reduce((a,b)=>a+b,0);
+    pct=barPct(q,p);
+    if(p.phase==="final"){ badge='<span class="pill ok">已通关</span>'; prog=`<span class="done">去拓展练一练</span><span class="star">★ ${stars}</span>`; }
+    else if(p.phase==="practice"){ badge='<span class="pill ok">拓展中</span>'; prog=`主线已闯完 · 正在做拓展<span class="star">★ ${stars}</span>`; }
+    else { badge=`<span class="pill">第 ${p.idx+1} / ${q.mainTotal} 关</span>`; prog=`上次:${PHASE_TXT[p.phase]||"闯关中"}<span class="star">★ ${stars}</span>`; }
+  } else {
+    badge='<span class="pill">未开始</span>'; prog="点卡片开始闯"; pct=0;
+  }
+  const active=activePage===q.id?" active":"";
+  // 完全初始状态(还在原题自思、没答过题、没进过变式)不显示重置按钮
+  const pristine=!p||((p.idx===0)&&!(p.stars||[]).length&&!(p.savedStars||[]).length&&p.phase!=="practice"&&p.phase!=="final"&&(!p.questCtx||p.questCtx==="main"));
+  const resetBtn=pristine?"":`<button class="reset" title="清除该题进度、星星与答题记录,回到初始状态" onclick="event.stopPropagation();resetQ('${q.id}')">重置</button>`;
+  return `<div class="qcard${active}" onclick="openQ('${q.id}')">
+    <div class="qhead"><h3>${q.title}</h3>${badge}</div>
+    <div class="tag">${q.tag}</div>
+    <div class="prog">${prog}</div>
+    <div class="pbar"><i style="width:${pct}%"></i></div>
+    <div class="subnav">
+      <button onclick="event.stopPropagation();goto('${q.id}','quest')">主线闯关</button>
+      <button class="ghost" onclick="event.stopPropagation();goto('${q.id}','practice')">拓展三连 →</button>
+      ${resetBtn}
+    </div></div>`;
+}
+function railHTML(q,i){
+  const p=progCache[q.id];
+  const active=activePage===q.id?" active":"";
+  const hasEvent=p&&p.phase!=="final";
+  if(!q.file) return `<div class="railWrap"><div class="railItem locked" title="${q.title}(未解锁)">${i+1}</div></div>`;
+  return `<div class="railWrap" style="position:relative"><div class="railItem${active}" title="${q.title}" onclick="railClick('${q.id}')">${i+1}</div>${hasEvent&&!active?'<span class="railDot"></span>':''}</div>`;
+}
+function renderCards(){
+  const list=document.getElementById("cardList");
+  if(collapsed){ list.innerHTML=QUESTIONS.map(railHTML).join(""); }
+  else{ list.innerHTML=QUESTIONS.map(cardHTML).join(""); }
+}
+function railClick(id){
+  openQ(id); // 窄栏点击:只切题,不展开侧边栏
+}
+function renderEvents(){
+  const evs=Store.getEvents().slice(0,8);
+  document.getElementById("evList").innerHTML=evs.map(e=>{
+    const t=new Date(e.ts); const hh=String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0");
+    const q=QUESTIONS.find(x=>x.id===e.page); const name=q?q.title:e.page;
+    return `<div class="ev"><time>${hh}</time>${name} · ${e.text}</div>`;
+  }).join("")||'<div class="ev">还没有记录,开始闯关后这里会留下足迹</div>';
+}
+
+// ============ 打开题目 / 跳转 ============
+let activePage=null, zoomVal=1;
+function openQ(id){
+  const q=QUESTIONS.find(x=>x.id===id); if(!q||!q.file) return;
+  activePage=id;
+  const f=document.getElementById("frame");
+  document.getElementById("empty").style.display="none";
+  f.style.display="block";
+  f.src=q.file+"?v="+CACHE_VER; // 缓存戳:保证子页面总是最新版
+  renderCards();
+}
+function startBest(){
+  // 优先续上次做过的,否则第一张卡
+  const withProg=QUESTIONS.find(q=>q.file&&progCache[q.id]);
+  openQ((withProg||QUESTIONS.find(q=>q.file)).id);
+}
+function goto(id,to){
+  const q=QUESTIONS.find(x=>x.id===id); if(!q||!q.file) return;
+  const f=document.getElementById("frame");
+  const needLoad = activePage!==id || !f.src || f.style.display==="none";
+  if(needLoad){ openQ(id); pendingGoto={id,to}; }
+  else { f.contentWindow.postMessage({type:"q-goto",to},"*"); }
+}
+async function resetQ(id){
+  const q=QUESTIONS.find(x=>x.id===id); if(!q||!q.file) return;
+  if(!confirm(`确定重置《${q.title}》吗?\n\n该题的进度、星星和答题记录会全部清除,回到初始状态。此操作不可撤销。`)) return;
+  await Store.resetProgress(id);
+  delete progCache[id];
+  await Store.addEvent({page:id,text:"进度已重置,回到初始状态",ts:Date.now()});
+  renderCards(); renderEvents();
+  const f=document.getElementById("frame");
+  if(activePage===id&&f.style.display==="block"){ f.src=q.file; } // 正在开着:重载回原题自思
+}
+let pendingGoto=null;
+function zoom(d){
+  zoomVal=Math.max(0.85,Math.min(1.6,Math.round((zoomVal+d)*10)/10));
+  const f=document.getElementById("frame");
+  if(f.style.display==="block") f.contentWindow.postMessage({type:"q-zoom",value:zoomVal},"*");
+}
+
+// ============ 与子页面通信 ============
+window.addEventListener("message",async e=>{
+  const d=e.data||{};
+  if(d.type==="q-ready"){
+    // 自愈:以 iframe 实际加载的题为准,反向同步侧边栏高亮
+    if(d.page!==activePage){ activePage=d.page; renderCards(); }
+    const st=await Store.getProgress(d.page);
+    const f=document.getElementById("frame");
+    if(st){ f.contentWindow.postMessage({type:"q-restore",state:st},"*"); }
+    f.contentWindow.postMessage({type:"q-zoom",value:zoomVal},"*");
+    if(pendingGoto&&pendingGoto.id===d.page){
+      f.contentWindow.postMessage({type:"q-goto",to:pendingGoto.to},"*"); pendingGoto=null;
+    }
+  }
+  if(d.type==="q-progress"){
+    if(d.page!==activePage){ activePage=d.page; }
+    progCache[d.page]={page:d.page,phase:d.phase,questCtx:d.questCtx,idx:d.idx,stars:d.stars,total:d.total,savedStars:d.savedStars,updated:Date.now()};
+    Store.putProgress(progCache[d.page]);
+    renderCards();
+  }
+  if(d.type==="q-event"){
+    Store.addEvent({page:d.page,text:d.text,ts:Date.now()});
+    renderEvents();
+  }
+});
+
+// ============ 启动 ============
+(async function(){
+  try{ collapsed=JSON.parse(localStorage.getItem("mc-side"))||false; }catch(e){ collapsed=false; }
+  document.body.classList.toggle("collapsed",collapsed);
+  await Store.init();
+  for(const q of QUESTIONS){ if(q.file){ const p=await Store.getProgress(q.id); if(p) progCache[q.id]=p; } }
+  renderCards(); renderEvents();
+})();
+</script>
+</body>
+</html>
