@@ -1,26 +1,26 @@
 ---
 name: stretch-mode
-description: 一组"让人感觉有点不真实"的极限工程提示词（使其速度提升 100 倍、无破坏删除一半代码库、把每个修复过的 bug 变成属性测试、形式化证明所有隐含不变量）。This skill should be used when the user asks to run a stretch/moonshot prompt, do an extreme optimization / massive code reduction / property-test backfill / invariant audit on a codebase, or says keywords like "stretch goal", "不真实提示词", "100倍提速", "删一半代码", "不变量审计", "极限重构", "moonshot", "极限模式".
+description: A set of four "unrealistically ambitious" engineering prompts (make it 100x faster, halve the codebase without breaking anything, turn every fixed bug into a property test, formally prove implicit invariants). This skill should be used when the user asks to run a stretch/moonshot prompt, do an extreme optimization / massive code reduction / property-test backfill / invariant audit on a codebase, or says keywords like "stretch goal", "moonshot", "100x faster", "delete half the codebase", "invariant audit", "extreme refactor".
 ---
 
-# Stretch Mode（极限模式）
+# Stretch Mode
 
 ## Overview
 
-Four engineering prompts that sound impossible but force extreme quality — stretch goals in their purest form. 四条"让人感觉有点不真实"的工程提示词：每一条都把模糊的愿望（"变得更好"）转成一个可度量、够激进的硬目标。When the user invokes this skill, pick the prompt that matches their intent, then execute it with the concrete workflow below — not by treating the target number as decoration.（目标数字是逼出极致的手段，不是装饰。）
+Four engineering prompts that sound impossible but force extreme quality — stretch goals in their purest form. Each one converts a vague ambition ("make it better") into a measurable, aggressive target. When the user invokes this skill, pick the prompt that matches their intent, then execute it with the concrete workflow below — not by treating the target number as decoration.
 
-Source: a viral tweet by lauren (@poteto), Nov 2026: "你的提示应该让人感觉有点不真实".
+Source: a viral tweet by lauren (@poteto), Nov 2026: "你的提示应该让人感觉有点不真实" ("Your prompts should feel a bit unreal").
 
-## Prompt Selection（提示词选择）
+## Prompt Selection
 
-| User intent 用户意图 | Prompt 提示词 |
+| User intent | Prompt |
 |---|---|
-| "太慢了"、"性能优化"、"提速" | 1. Make it 100x faster（使其速度提升 100 倍） |
-| "代码太乱"、"瘦身"、"简化"、"删除冗余" | 2. Delete half the codebase（删除一半代码库，且不破坏任何功能） |
-| "补测试"、"回归保护"、"bug 又复现了" | 3. Every fixed bug becomes a property test（把每个修复过的 bug 变成属性测试） |
-| "这段逻辑不敢动"、"行为没保障" | 4. Prove the implicit invariants（找出所有隐含不变量，证明它们或找出反例） |
+| "Too slow", performance optimization, speedup | 1. Make it 100x faster |
+| Messy code, slim down, simplify, remove redundancy | 2. Delete half the codebase |
+| Backfill tests, regression protection, "the bug came back" | 3. Every fixed bug becomes a property test |
+| "This logic is too risky to touch", unguaranteed behavior | 4. Prove the implicit invariants |
 
-## Prompt 1: Make it 100x Faster（使其速度提升 100 倍）
+## Prompt 1: Make it 100x Faster
 
 The number is a forcing function, not a quota. Execution:
 
@@ -31,7 +31,7 @@ The number is a forcing function, not a quota. Execution:
 5. **Re-benchmark after every change** and keep a table of results. If 100x is unreachable, report the achieved speedup with evidence and explain the remaining physical limits.
 6. **Verify correctness:** behavior must be identical (or differences explicitly listed and approved).
 
-## Prompt 2: Delete Half the Codebase（删除一半代码库，且不破坏任何功能）
+## Prompt 2: Delete Half the Codebase Without Breaking Anything
 
 Deletion is the highest-leverage refactor. Execution:
 
@@ -42,7 +42,7 @@ Deletion is the highest-leverage refactor. Execution:
 5. **Prefer simplification over deletion when needed:** collapse indirection layers, inline single-use abstractions, replace frameworks with plain code where the framework earns its keep nowhere.
 6. **Measure:** report LOC before/after, test-suite status, and what was deleted per batch. If half is unrealistic, delete what is provably dead and report honestly.
 
-## Prompt 3: Turn Every Fixed Bug Into a Property Test（把每个修复过的 bug 变成属性测试）
+## Prompt 3: Turn Every Fixed Bug Into a Property Test
 
 Bugs are specifications of failure modes. Execution:
 
@@ -55,7 +55,7 @@ Bugs are specifications of failure modes. Execution:
 5. **Wire into CI** so the new tests actually run.
 6. **Verify strength:** mutate the code temporarily (flip a condition) and confirm at least one new test fails — otherwise the test is decorative.
 
-## Prompt 4: Find All Implicit Invariants, Prove Them or Find Counterexamples（找出所有隐含不变量，形式化地证明它们或找出反例）
+## Prompt 4: Find All Implicit Invariants, Prove Them or Find Counterexamples
 
 Execution:
 
@@ -65,7 +65,7 @@ Execution:
 4. **Counterexamples become fixes or tests.** Either repair the code so the invariant truly holds, or (if the invariant was wrong) correct the documentation and add a test locking in the real behavior.
 5. **Deliver an invariant ledger:** a table of invariant → where enforced/proof/counterexample → action taken. This document outlives the session.
 
-## General Rules（通用规则）
+## General Rules (All Prompts)
 
 - **Never fake the number.** If the moonshot target is not reached, report the real result with evidence. The value is in the forcing function, not in claiming success.
 - **Safety rails stay on.** Tests must pass, behavior must be preserved or the change explicitly approved.
