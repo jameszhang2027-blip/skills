@@ -39,6 +39,7 @@ Skill 是一个包含 `SKILL.md` 的目录，用于给 Agent 扩展专门的知�
 
 | Skill | 用途 |
 |-------|------|
+| [stretch-mode](skills/stretch-mode/) | 极限工程提示词集（源自 lauren 推文）：100x 提速 / 无破坏删一半代码 / bug 变属性测试 / 隐含不变量证明，每条附可执行方法论 |
 | [mobile-ui-design](skills/mobile-ui-design/) | 移动端 UI 设计系统（框架无关）：design tokens、组件规格、页面骨架、各栈实现映射 |
 | [math-model-coach](skills/math-model-coach/) | 初中数学拔高几何题辅导教练：模型识别 + 引导闯关页生成 + 变式出题（含完整题库示例） |
 | [wx-studio](skills/wx-studio/) | 一站式构建 + 发布微信小程序（零编程基础，全程免微信开发者工具） |

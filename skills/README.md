@@ -14,6 +14,7 @@
 
 | Skill | 用途 |
 |-------|------|
+| stretch-mode | 极限工程提示词集：100x 提速 / 无破坏删一半代码 / bug 变属性测试 / 隐含不变量证明 |
 | mobile-ui-design | 移动端 UI 设计系统（框架无关） |
 | math-model-coach | 初中数学拔高几何题辅导教练（引导闯关页 + 变式出题，含完整题库示例 examples/） |
 | wx-studio | 一站式构建 + 发布微信小程序 |
