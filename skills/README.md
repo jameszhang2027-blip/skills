@@ -25,6 +25,7 @@
 | overseas-startup-trends-digest | 海外创业热点日报 |
 | agent-mail-auto-forward | 智能体邮箱自动转发 / 定时汇总 |
 | bs4-doc-scraper | 文档站抓取为 Markdown 语料 |
+| story-teller | 四格漫画讲故事：主题/故事 → 分镜脚本 → 角色定稿 → 逐格生成 → 手机长图/四宫格交付（含金句尾帧、代码贴字、水印清理脚本） |
 | [kb-extract](kb-extract/) | kb 系列：收集素材到 kbase sources/，完整提取 + 元数据推断 |
 | [kb-polish](kb-polish/) | kb 系列：端到端内容加工（改写→配图→标点→排版→推微信草稿箱） |
 | [kb-orchestrate](kb-orchestrate/) | kb 系列：端到端流水线入口（extract → polish） |

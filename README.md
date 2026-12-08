@@ -45,6 +45,7 @@ Skill 是一个包含 `SKILL.md` 的目录，用于给 Agent 扩展专门的知�
 | [wx-studio](skills/wx-studio/) | 一站式构建 + 发布微信小程序（零编程基础，全程免微信开发者工具） |
 | [design-file-to-png](skills/design-file-to-png/) | 设计文件（PSD/CDR/PDF/AI）批量转 PNG + AI 视觉分类归档 |
 | [local-rag-kb](skills/local-rag-kb/) | 一键搭建本地私有知识库（AnythingLLM + Ollama/云端 API + MCP 接入） |
+| [story-teller](skills/story-teller/) | 四格漫画讲故事：主题→分镜→角色定稿→逐格生成→手机长图交付，含金句尾帧、代码贴字与水印清理脚本 |
 | [system-one-code-review](skills/system-one-code-review/) | 代码评审方法（阻断项门控、不打分、散文 findings） |
 | [overseas-product-analyst](skills/overseas-product-analyst/) | 出海产品竞品分析与文案策略 |
 | [overseas-startup-trends-digest](skills/overseas-startup-trends-digest/) | 抓海外创业热点，产出中文《海外创业热点日报》 |
