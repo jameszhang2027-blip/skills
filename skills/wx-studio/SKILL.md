@@ -15,7 +15,7 @@ examples_en:
 - "Make an anniversary countdown mini program just for the two of us, local-only"
 - "Build a store appointment mini program with cloud sync"
 visibility: "public"
-icon: "assets/ui/icon.png"
+icon: "assets/icon.png"
 version: "1.0.0"
 author: "jameszhang"
 agent_created: true
@@ -63,13 +63,13 @@ agent_created: true
 
 1. **写页面代码前必读 `references/app-redlines.md`**（真机红线：hover-class、zustand 选择器、存储适配、双端 SDK…）。
 2. **做功能设计前过 `references/design-principles.md`**（完成态钩子、防捷径信息通道、难度个性化…）。
-3. 复制 `assets/scaffold/` → 新项目 `app/`，替换占位符：`MINI_PROGRAM_NAME`、`PROJECT_NAME`、`DATE_TODAY`、`DESC`、`KEY_FILE`；`project.config.json` 的 `appid` 先留占位。示例页依赖 `stores/demo.ts`（计数器 demo），开发自己页面时连同示例页一起替换/删除。
+3. 解压脚手架 `unzip assets/scaffold.zip -d 新项目目录/app`，替换占位符：`MINI_PROGRAM_NAME`、`PROJECT_NAME`、`DATE_TODAY`、`DESC`、`KEY_FILE`；`project.config.json` 的 `appid` 先留占位。示例页依赖 `stores/demo.ts`（计数器 demo），开发自己页面时连同示例页一起替换/删除。
 4. `pnpm install` → `pnpm preview:h5` → 浏览器开 `http://127.0.0.1:8088/#/pages/index/index`（**必须带 `#/` hash 路由**）确认示例页可点。
 5. 每轮改动验证链：`tsc --noEmit` → `vitest run` → `pnpm build:h5` → 浏览器/截图验收。
 
 ### 阶段 3：账号注册 + 发布（首次需用户配合）
 
-0. **先弹可视化引导网页**：启动 `node scripts/serve-guide.cjs`（127.0.0.1:8090），用预览面板打开——用户直接看「注册 / AppID / 上传密钥 / 体验成员」图文教程 + 教学视频占位（`assets/guide/index.html`），比纯文档友好；标题用热点词「普通人如何免费开发自己的微信小程序？」。
+0. **先弹可视化引导网页**：启动 `node scripts/serve-guide.cjs`（127.0.0.1:8090），用预览面板打开——用户直接看「注册 / AppID / 上传密钥 / 体验成员」图文教程 + 教学视频占位（`guide/index.html`），比纯文档友好；标题用热点词「普通人如何免费开发自己的微信小程序？」。
 1. 首次发布，按 `references/build-and-release.md` §0 + `account-registration.md` 引导用户：注册主体 → 拿 AppID → 下载上传密钥 → 关 IP 白名单 → 加体验成员。**引导方式三级**（`account-registration.md` §注册引导）：A 纯文档 / B 浏览器自动化 / C 最大化自动——先探测用户是否具备浏览器控制能力再选级；人脸识别、本人扫码、短信验证码等实名关卡只能用户本人做，其余 AI 尽量代劳。代填进 `project.config.json` 与密钥路径。
 2. 日常发布：bump `src/version.ts` 的 APP_VERSION → `pnpm build:weapp` → `NODE_OPTIONS="--max-old-space-size=1536" node scripts/upload.mjs <版本> "<变更摘要>"` → 用户后台「版本管理 → 选为体验版」。
 3. 真机问题排查走「运维中心 → 实时日志」（error-report 已内置），配合 app.tsx 诊断弹窗。
@@ -86,8 +86,8 @@ agent_created: true
 | `references/free-services.md` | 选数据方案、需要联网/存储/后端时 |
 | `references/build-and-release.md` | 首次搭环境、每次发版、真机排查时 |
 | `references/data-and-sync.md` | 设计数据层、加云同步、做内容管线时 |
-| `assets/scaffold/` | 阶段 2 直接整体复制 |
-| `assets/guide/` + `scripts/serve-guide.cjs` | 阶段 3 弹出可视化注册引导网页（图文教程 + 视频占位） |
+| `assets/scaffold.zip` | 阶段 2 解压为项目起点（平台限两级目录，脚手架内嵌为 zip，用时解压） |
+| `guide/` + `scripts/serve-guide.cjs` | 阶段 3 弹出可视化注册引导网页（图文教程 + 视频占位 + 微信人工支持二维码） |
 
 ## 已知坑速查（详见 references）
 

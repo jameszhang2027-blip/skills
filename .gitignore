@@ -28,3 +28,10 @@ node_modules/
 *.log
 # 专家团分享包（可由 sync.sh pack 随时重新生成）
 /fullstack-product-delivery.zip
+
+# 工作区记忆与本地产物
+/.workbuddy/
+
+# 分享包（可随时重打，不入库）
+/*-openworkbuddy.zip
+/fullstack-product-delivery.zip

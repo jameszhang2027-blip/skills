@@ -1,10 +1,15 @@
 ---
 name: design-file-to-png
+display_name: "设计文件批量转图（设计稿→PNG·AI 分类归档）"
+display_name_en: "Design File to PNG (Batch Convert & AI Classify)"
 description: |
   批量把设计文件转成 PNG 并按内容做 AI 分类归档，一条「转换 → 压缩到 ~200KB → 视觉分类 → 落到子文件夹」流水线。
   支持格式：PSD、PDF、AI、CDR（CAD 预留占位，本轮不支持）。
   触发词：批量转图、设计文件转png、多格式转png、psd转png、cdr转png、pdf转图片、ai转png、设计文件批量转换。
   适用场景：团队成员有一堆设计源文件需要归档/预览，想一句话批量跑转换 + 压缩 + 分类。
+description_zh: "批量把设计文件转成 PNG 并按内容 AI 分类归档：转换 → 压缩到 ~200KB → 视觉分类 → 自动落盘。支持 PSD / PDF / AI / CDR，源文件全程只读。试试这样问我：「把这个文件夹的设计稿批量转成 PNG」「帮我按内容自动归类这堆设计文件」「把客户的 CDR 转成图片预览」「把 PDF 每一页都导出成图片」"
+description_en: "Batch-convert design files (PSD / PDF / AI / CDR) to PNG, compress to ~200KB, and auto-classify by AI vision. Sources stay read-only. Try asking: 'Batch convert these design files to PNG', 'Auto-organize my design drafts by content', 'Preview this customer's CDR file as images'"
+version: "1.0.0"
 agent_created: true
 ---
 

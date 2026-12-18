@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>BEACON — 30 秒，就是两种世界</title>
+<style>
+  :root{
+    --teal:#20B1A7;
+    --magenta:#F223B1;
+    --navy:#2E4983;
+    --paper:#FAFAF7;
+    --black:#141414;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--paper);color:var(--black);
+    font-family:"Helvetica Neue","PingFang SC",sans-serif;
+    overflow-x:hidden;
+  }
+  .mono{font-family:"SF Mono",Menlo,monospace}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 48px}
+
+  nav{
+    display:flex;justify-content:space-between;align-items:center;padding:26px 0;
+    border-bottom:4px solid var(--black);
+  }
+  .brand{display:flex;align-items:center;gap:0}
+  .brand .sq{width:30px;height:30px;background:var(--teal);display:inline-block}
+  .brand .sq2{width:30px;height:30px;background:var(--magenta);display:inline-block}
+  .brand-name{font-weight:800;font-size:20px;letter-spacing:.14em;margin-left:16px}
+  .nav-links{display:flex;gap:32px;font-size:14px;font-weight:500}
+  .nav-cta{
+    background:var(--black);color:#fff;border:none;padding:12px 26px;
+    font-size:13.5px;font-weight:700;letter-spacing:.04em;
+  }
+
+  /* HERO：海报式色块对角 + 超大字 */
+  header.hero{position:relative;min-height:640px;display:flex;align-items:flex-end;overflow:hidden}
+  .diag{
+    position:absolute;inset:0;
+    background:
+      linear-gradient(115deg, transparent 70%, var(--teal) 70.2%, var(--teal) 100%);
+  }
+  .diag-m{
+    position:absolute;right:-60px;top:-80px;width:380px;height:380px;
+    background:var(--magenta);transform:rotate(12deg);
+  }
+  .diag-n{
+    position:absolute;right:150px;bottom:70px;width:150px;height:150px;
+    background:var(--navy);transform:rotate(-8deg);
+  }
+  .hero-inner{position:relative;z-index:2;padding:120px 0 90px;max-width:900px}
+  .kicker{
+    display:inline-block;background:var(--black);color:#fff;
+    font-size:12px;font-weight:700;letter-spacing:.28em;padding:8px 16px;margin-bottom:36px;
+  }
+  h1{
+    font-size:clamp(64px,8.5vw,124px);line-height:.98;font-weight:800;letter-spacing:-.02em;
+  }
+  h1 .teal{color:var(--teal)}
+  h1 .mag{color:var(--magenta)}
+  h1 .outline{
+    color:transparent;-webkit-text-stroke:2.5px var(--black);
+  }
+  .hero-sub{
+    margin-top:44px;font-size:17px;line-height:1.85;max-width:31em;color:#333;
+  }
+  .hero-sub b{background:linear-gradient(transparent 62%, rgba(32,177,167,.45) 62%);font-weight:600}
+  .hero-actions{margin-top:52px;display:flex;gap:16px;align-items:center}
+  .btn-primary{
+    background:var(--black);color:#fff;border:none;padding:17px 38px;
+    font-size:15px;font-weight:700;
+  }
+  .btn-primary .arr{color:var(--teal)}
+  .btn-text{font-size:14.5px;font-weight:600;border-bottom:2.5px solid var(--black);padding-bottom:3px;background:none;border-top:none;border-left:none;border-right:none}
+  .hero-stat{
+    position:absolute;right:56px;bottom:96px;z-index:2;text-align:right;
+  }
+  .hero-stat .n{font-size:110px;font-weight:800;line-height:.9;color:#fff;letter-spacing:-.03em}
+  .hero-stat .n small{font-size:34px;font-weight:700}
+  .hero-stat .l{font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--black);margin-top:10px}
+
+  /* 大数字区块：黑底，白字，点阵节奏 */
+  .strip{background:var(--black);color:#fff}
+  .strip .wrap{display:flex;align-items:baseline;gap:60px;padding-top:72px;padding-bottom:72px}
+  .strip .huge{font-size:clamp(80px,9vw,150px);font-weight:800;line-height:.9;letter-spacing:-.03em;color:var(--teal);white-space:nowrap}
+  .strip .huge-lab{font-size:16px;line-height:1.8;max-width:24em}
+  .strip .huge-lab b{color:var(--magenta);font-weight:700}
+
+  section{padding:110px 0}
+  .sec-head{display:flex;align-items:baseline;gap:26px;margin-bottom:70px}
+  .sec-no{font-weight:800;font-size:13px;letter-spacing:.22em;color:var(--magenta)}
+  h2{font-size:44px;font-weight:800;line-height:1.25;letter-spacing:-.01em;max-width:20em}
+
+  /* 不等宽三段：宽度有意不均，打破等距卡片 */
+  .uneven{display:grid;grid-template-columns:1.25fr 1fr .85fr;gap:0;border-top:4px solid var(--black)}
+  .u-block{padding:44px 40px 52px;border-bottom:4px solid var(--black);position:relative}
+  .u-block + .u-block{border-left:4px solid var(--black)}
+  .u-block .idx{font-size:15px;font-weight:800;letter-spacing:.1em;margin-bottom:26px;display:flex;align-items:center;gap:12px}
+  .u-block .chip{width:14px;height:14px;display:inline-block}
+  .u-block h3{font-size:23px;font-weight:800;margin-bottom:16px;line-height:1.35}
+  .u-block p{font-size:14.5px;line-height:1.9;color:#454545}
+  .u-block p b{color:var(--black)}
+  .u-block .foot{margin-top:24px;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--magenta)}
+
+  /* 引述区：超大引号 + teal 大色块 */
+  .quote-sec{background:var(--teal);color:var(--black)}
+  .quote-sec .wrap{padding-top:100px;padding-bottom:100px}
+  .quote-mark{font-size:120px;font-weight:800;line-height:.4;color:#fff;display:block;margin-bottom:34px}
+  blockquote{font-size:clamp(28px,3.4vw,44px);font-weight:800;line-height:1.4;max-width:26em}
+  .quote-attr{margin-top:36px;font-size:13px;font-weight:700;letter-spacing:.14em}
+  .quote-attr span{background:var(--black);color:#fff;padding:6px 14px;display:inline-block}
+
+  footer{border-top:4px solid var(--black);padding:40px 0 60px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:600;letter-spacing:.06em}
+  footer .sqs{display:flex;gap:0}
+  footer .sqs i{width:18px;height:18px;display:inline-block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="brand">
+      <span class="sq"></span><span class="sq2"></span>
+      <span class="brand-name">BEACON</span>
+    </div>
+    <div class="nav-links"><span>探针网络</span><span>事故档案</span><span>接入</span><span>定价</span></div>
+    <button class="nav-cta">接入控制台</button>
+  </nav>
+</div>
+
+<header class="hero">
+  <div class="diag"></div>
+  <div class="diag-m"></div>
+  <div class="diag-n"></div>
+  <div class="wrap" style="max-width:none;padding:0">
+    <div class="hero-inner" style="padding-left:48px">
+      <span class="kicker">REAL-EDGE API MONITORING</span>
+      <h1>故障到达用户<br>之前，<span class="teal">先到达</span><br><span class="mag">你</span><span class="outline">这里。</span></h1>
+      <p class="hero-sub">BEACON 在真实用户网络里跑着 <b>214 个边缘探针</b>，每 30 秒实测一次你的 API 延迟。握手变慢、解析漂移、错误爬升——第一时间推到你手上，<b>不是等用户替你发现</b>。</p>
+      <div class="hero-actions">
+        <button class="btn-primary">部署第一个探针 <span class="arr">→</span></button>
+        <button class="btn-text">看 47 起真实事故档案</button>
+      </div>
+    </div>
+    <div class="hero-stat">
+      <div class="n">4′48″<small>更早</small></div>
+      <div class="l">比传统告警 · 90 天中位数</div>
+    </div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="wrap">
+    <div class="huge">30s</div>
+    <div class="huge-lab">这是探针的采样节奏。你的监控大盘还在 <b>5 分钟一轮</b> 地从机房 ping 机房的时候，我们已经在用户的网络路径上，把每一次握手都量完了。</div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section>
+    <div class="sec-head"><span class="sec-no">N°01</span><h2>三步，装好一套先知系统</h2></div>
+    <div class="uneven">
+      <div class="u-block">
+        <div class="idx"><span class="chip" style="background:var(--teal)"></span>01 — 埋</div>
+        <h3>把探针埋进用户的网络</h3>
+        <p>一行脚本接入。探针从<b>真实用户的位置</b>发请求——不是机房到机房，而是你用户真实要走的那条路。214 个城市节点可选，覆盖三大运营商。</p>
+        <div class="foot">SETUP ≈ 5 MIN</div>
+      </div>
+      <div class="u-block">
+        <div class="idx"><span class="chip" style="background:var(--magenta)"></span>02 — 量</div>
+        <h3>每 30 秒，全链路实测</h3>
+        <p>DNS、TLS、首字节、错误率，分段记录。基线由<b>前 14 天数据滚动校准</b>——不需要人调阈值，也不需要专家知识。</p>
+        <div class="foot">14-DAY ROLLING BASELINE</div>
+      </div>
+      <div class="u-block">
+        <div class="idx"><span class="chip" style="background:var(--navy)"></span>03 — 报</div>
+        <h3>异常后 8 秒内送达</h3>
+        <p>不是又一条含糊的告警。电文里写清<b>哪条链路、什么模式、建议查哪</b>，附三次重试的原始握手记录。</p>
+        <div class="foot">DISPATCH ≤ 8S</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="quote-sec">
+  <div class="wrap">
+    <span class="quote-mark">「</span>
+    <blockquote>上个月 DNS 事故，BEACON 的电文比我们的 APM 告警早到了两分五十一秒——那两分钟里我们止损了一半流量。</blockquote>
+    <div class="quote-attr"><span>事故档案 N°218 · 2026-11-30 · 全文可回放</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <footer>
+    <span>BEACON © 2026</span>
+    <div class="sqs"><i style="background:var(--teal)"></i><i style="background:var(--magenta)"></i><i style="background:var(--navy)"></i><i style="background:var(--black)"></i></div>
+    <span>FREE FOR 3 PROBES · NO CREDIT CARD</span>
+  </footer>
+</div>
+</body>
+</html>

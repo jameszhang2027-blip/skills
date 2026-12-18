@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>BEACON — 边缘链路测绘图</title>
+<style>
+  :root{
+    --paper:#F4F0E6;
+    --paper-dark:#EAE4D5;
+    --ink-blue:#1B4B8F;
+    --ink-blue-light:#5B7BAE;
+    --ink-faint:rgba(27,75,143,.28);
+    --ink-faint2:rgba(27,75,143,.14);
+    --red-ink:#B33A2B;
+    --graphite:#3A3E45;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--paper);
+    color:var(--graphite);
+    font-family:"PingFang SC","Helvetica Neue",sans-serif;
+    overflow-x:hidden;
+  }
+  .mono{font-family:"SF Mono",Menlo,Monaco,monospace}
+  .serif{font-family:"Songti SC","Georgia",serif}
+
+  /* 制图坐标网格 */
+  .grid-bg{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      linear-gradient(var(--ink-faint2) 1px, transparent 1px),
+      linear-gradient(90deg, var(--ink-faint2) 1px, transparent 1px);
+    background-size:64px 64px;
+  }
+  .wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 56px}
+
+  /* 图幅注记式顶栏 */
+  nav{
+    display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:center;
+    padding:22px 0;border-bottom:1.5px solid var(--ink-blue);
+  }
+  .brand{display:flex;align-items:baseline;gap:14px}
+  .brand-name{font-family:"Songti SC",serif;font-weight:900;font-size:24px;color:var(--ink-blue);letter-spacing:.24em}
+  .brand-sub{font-family:"SF Mono",Menlo,monospace;font-size:10.5px;color:var(--ink-blue-light);letter-spacing:.1em}
+  .sheet-no{font-family:"SF Mono",Menlo,monospace;font-size:11px;color:var(--ink-blue);letter-spacing:.12em;text-align:center}
+  .sheet-no b{display:block;font-size:12.5px;margin-bottom:2px}
+  .nav-links{display:flex;gap:28px;font-size:13px;color:var(--graphite)}
+  .nav-links b{color:var(--ink-blue);font-weight:600}
+
+  /* HERO：图幅标题栏排版 */
+  header.hero{padding:84px 0 72px;position:relative}
+  .hero-table{
+    display:grid;grid-template-columns:1fr 300px;
+    border:1.5px solid var(--ink-blue);
+  }
+  .hero-main{padding:56px 60px 52px;border-right:1.5px solid var(--ink-blue);position:relative}
+  .survey-stamp{
+    position:absolute;top:26px;right:30px;
+    border:1.5px solid var(--red-ink);color:var(--red-ink);
+    font-family:"SF Mono",Menlo,monospace;font-size:10.5px;letter-spacing:.22em;
+    padding:6px 14px;transform:rotate(2deg);
+  }
+  .hero-kicker{font-family:"SF Mono",Menlo,monospace;font-size:12px;color:var(--ink-blue);letter-spacing:.24em;margin-bottom:28px}
+  h1{
+    font-family:"Songti SC",serif;font-weight:900;
+    font-size:clamp(46px,5.6vw,76px);line-height:1.22;color:var(--ink-blue);
+  }
+  h1 .under{position:relative}
+  h1 .under::after{
+    content:"";position:absolute;left:0;right:-6px;bottom:6px;height:10px;
+    background:var(--ink-faint);z-index:-1;
+  }
+  .hero-sub{margin-top:34px;font-size:16px;line-height:1.95;color:#565B63;max-width:33em}
+  .hero-sub b{color:var(--ink-blue);font-weight:600}
+  .hero-actions{margin-top:44px;display:flex;gap:18px}
+  .btn-primary{
+    background:var(--ink-blue);color:var(--paper);border:none;padding:15px 34px;
+    font-size:14px;font-weight:600;letter-spacing:.06em;font-family:"SF Mono",Menlo,monospace;
+  }
+  .btn-ghost{
+    border:1.5px solid var(--ink-blue);color:var(--ink-blue);background:none;
+    padding:15px 28px;font-size:14px;font-family:"SF Mono",Menlo,monospace;letter-spacing:.06em;
+  }
+  /* 右侧图例栏 */
+  .hero-legend{padding:34px 32px;background:var(--paper-dark)}
+  .legend-title{font-family:"SF Mono",Menlo,monospace;font-size:10.5px;letter-spacing:.24em;color:var(--ink-blue);border-bottom:1px solid var(--ink-faint);padding-bottom:12px;margin-bottom:20px}
+  .legend-row{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-bottom:1px dotted var(--ink-faint);font-size:12.5px}
+  .legend-row .k{color:#565B63}
+  .legend-row .v{font-family:"SF Mono",Menlo,monospace;color:var(--ink-blue);font-weight:600}
+  .legend-row .v.red{color:var(--red-ink)}
+  .legend-mark{
+    margin-top:26px;font-family:"Songti SC",serif;font-style:italic;
+    color:var(--ink-blue-light);font-size:12px;line-height:1.7;
+  }
+
+  /* 等高线 + 勘测标记装饰 */
+  .contours{position:absolute;left:-80px;bottom:-70px;width:420px;opacity:.5;z-index:0}
+
+  /* 剖面图区块：把探针数据画成测量剖面 */
+  section{padding:110px 0}
+  .sec-rule{display:flex;align-items:center;gap:20px;margin-bottom:22px}
+  .sec-rule .no{font-family:"SF Mono",Menlo,monospace;font-size:11px;letter-spacing:.24em;color:var(--ink-blue)}
+  .sec-rule .line{flex:1;height:1px;background:var(--ink-faint)}
+  h2{font-family:"Songti SC",serif;font-weight:900;font-size:40px;color:var(--ink-blue);line-height:1.3}
+  .sec-sub{font-size:15px;color:#565B63;line-height:1.85;margin-top:16px;max-width:38em}
+
+  /* 观测记录表：真实表格而非卡片 */
+  .survey-table{width:100%;border-collapse:collapse;margin-top:56px;background:#FBF8F0}
+  .survey-table th{
+    font-family:"SF Mono",Menlo,monospace;font-size:10.5px;letter-spacing:.18em;
+    color:var(--ink-blue);text-align:left;padding:14px 20px;
+    border-bottom:1.5px solid var(--ink-blue);border-top:1.5px solid var(--ink-blue);
+  }
+  .survey-table td{
+    padding:15px 20px;font-size:13.5px;border-bottom:1px solid var(--ink-faint);color:#454A52;
+  }
+  .survey-table td.mono{font-family:"SF Mono",Menlo,monospace;font-size:12.5px}
+  .survey-table td .up{color:var(--red-ink);font-family:"SF Mono",Menlo,monospace;font-size:12px}
+  .survey-table td .ok{color:#2E7D4F;font-family:"SF Mono",Menlo,monospace;font-size:12px}
+  .survey-table tr.hl td{background:rgba(179,58,43,.06)}
+  .survey-table .flag{color:var(--red-ink)}
+
+  /* 图幅角落注记 */
+  .plate-note{
+    margin-top:26px;display:flex;justify-content:space-between;
+    font-family:"SF Mono",Menlo,monospace;font-size:10.5px;color:var(--ink-blue-light);letter-spacing:.1em;
+  }
+
+  /* 标高对比：三个大数字，像标高点 */
+  .benchmarks{display:flex;gap:0;border:1.5px solid var(--ink-blue);margin-top:64px}
+  .benchmark{flex:1;padding:40px 44px;position:relative}
+  .benchmark + .benchmark{border-left:1.5px solid var(--ink-blue)}
+  .benchmark .tri{
+    position:absolute;top:-9px;left:44px;width:16px;height:16px;background:var(--paper);
+    border:1.5px solid var(--ink-blue);transform:rotate(45deg);
+  }
+  .benchmark .lab{font-size:12px;color:#565B63;letter-spacing:.06em;margin-bottom:16px}
+  .benchmark .val{font-family:"Songti SC",serif;font-weight:900;font-size:52px;color:var(--ink-blue);line-height:1}
+  .benchmark .val small{font-size:18px;font-weight:600;color:var(--ink-blue-light)}
+  .benchmark .note{margin-top:16px;font-size:12.5px;color:#565B63;line-height:1.75}
+  .benchmark.hl{background:rgba(179,58,43,.05)}
+  .benchmark.hl .val{color:var(--red-ink)}
+
+  footer{
+    border-top:1.5px solid var(--ink-blue);margin-top:20px;padding:34px 0 56px;
+    display:flex;justify-content:space-between;
+    font-family:"SF Mono",Menlo,monospace;font-size:11px;color:var(--ink-blue-light);letter-spacing:.12em;
+  }
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<div class="wrap">
+  <nav>
+    <div class="brand">
+      <span class="brand-name">BEACON</span>
+      <span class="brand-sub">EDGE LINK SURVEY</span>
+    </div>
+    <div class="sheet-no"><b>图幅 N°218</b>SHEET 1 OF 1 · SCALE 1:30000</div>
+    <div class="nav-links"><b>探针网络</b><span>事故档案</span><span>接入</span><span>定价</span></div>
+  </nav>
+
+  <header class="hero">
+    <svg class="contours" viewBox="0 0 400 320" fill="none">
+      <path d="M20 300 C 80 240, 60 180, 130 150 S 260 120, 300 60" stroke="#1B4B8F" stroke-opacity=".3" stroke-width="1"/>
+      <path d="M40 310 C 100 260, 90 200, 160 165 S 280 135, 320 75" stroke="#1B4B8F" stroke-opacity=".22" stroke-width="1"/>
+      <path d="M60 318 C 120 280, 120 220, 190 180 S 300 150, 340 90" stroke="#1B4B8F" stroke-opacity=".14" stroke-width="1"/>
+      <circle cx="130" cy="150" r="3" fill="#B33A2B"/>
+      <text x="140" y="146" font-family="Menlo" font-size="9" fill="#B33A2B">BM-217 · 8.4s</text>
+    </svg>
+    <div class="hero-table">
+      <div class="hero-main">
+        <div class="survey-stamp">LIVE SURVEY ◆ 实测中</div>
+        <div class="hero-kicker">EDGE LINK SURVEY · EST. 2024 · 214 STATIONS</div>
+        <h1>在用户感到<br><span class="under">卡</span>之前，<br>先绘出那条断链。</h1>
+        <p class="hero-sub">BEACON 在真实用户网络路径上布设 <b>214 个测绘站</b>，每 30 秒对整条链路做一次测量：握手、解析、传输，逐段绘制延迟剖面。等值线一旦变形——<b>断链的位置已经标在图上</b>。</p>
+        <div class="hero-actions">
+          <button class="btn-primary">布设测绘站 →</button>
+          <button class="btn-ghost">查看图幅样张</button>
+        </div>
+      </div>
+      <div class="hero-legend">
+        <div class="legend-title">图 例 · LEGEND</div>
+        <div class="legend-row"><span class="k">在线测绘站</span><span class="v">209 / 214</span></div>
+        <div class="legend-row"><span class="k">延迟异常段</span><span class="v red">2 处</span></div>
+        <div class="legend-row"><span class="k">最近一次完整测绘</span><span class="v">20:47:03</span></div>
+        <div class="legend-row"><span class="k">当前全网 P95</span><span class="v">142 ms</span></div>
+        <div class="legend-row"><span class="k">今日电报送达</span><span class="v">3 封</span></div>
+        <div class="legend-mark">「测绘不过是一个动词：<br>先于故障，量出真相。」<br>— 站长手册 · 第 1 页</div>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-rule"><span class="no">§ II — 观测记录 · OBSERVATION LOG</span><span class="line"></span></div>
+    <h2>过去六小时，图上标出的异常</h2>
+    <p class="sec-sub">每条记录都来自至少三个测绘站的交叉验证——单点抖动不上图，上了图的可信。</p>
+    <table class="survey-table">
+      <tr><th>TIME · 时刻</th><th>STATION · 测绘站</th><th>LINK · 链路段</th><th>OBS · 观测值</th><th>BASELINE · 基线</th><th>VERDICT · 判读</th></tr>
+      <tr class="hl">
+        <td class="mono">20:47:03</td><td class="mono">sh-gz × 38</td><td>沪广骨干 · TLS 握手</td><td class="mono">8.4s <span class="up">▲</span></td><td class="mono">86 ms</td><td class="flag">断链 · 电文已送达 12 人</td>
+      </tr>
+      <tr>
+        <td class="mono">19:12:41</td><td class="mono">us-w-11</td><td>美西入口 · DNS 解析</td><td class="mono">1.9s <span class="up">▲</span></td><td class="mono">31 ms</td><td><span class="ok">恢复 · 归档 #217</span></td>
+      </tr>
+      <tr>
+        <td class="mono">18:03:17</td><td class="mono">sg-edge × 6</td><td>新加坡边缘 · 首字节</td><td class="mono">612 ms <span class="up">▲</span></td><td class="mono">148 ms</td><td><span class="ok">恢复 · 归档 #216</span></td>
+      </tr>
+      <tr>
+        <td class="mono">17:44:02</td><td class="mono">hk-ix-02</td><td>香港交换 · 重传率</td><td class="mono">2.1% <span class="up">▲</span></td><td class="mono">0.4%</td><td><span class="ok">恢复 · 归档 #215</span></td>
+      </tr>
+      <tr>
+        <td class="mono">16:20:55</td><td class="mono">bj-bgp-04</td><td>京穗直连 · 丢包</td><td class="mono">0.0%</td><td class="mono">0.2%</td><td><span class="ok">正常 · 采样合格</span></td>
+      </tr>
+    </table>
+    <div class="plate-note">
+      <span>CROSS-VALIDATED BY ≥3 STATIONS</span>
+      <span>每条记录可回放原始握手包 · RETENTION 90D</span>
+      <span>NEXT FULL SWEEP 20:47:30</span>
+    </div>
+  </section>
+
+  <section style="padding-top:40px">
+    <div class="sec-rule"><span class="no">§ III — 标高对比 · BENCHMARKS</span><span class="line"></span></div>
+    <h2>早到的四分四十八秒</h2>
+    <div class="benchmarks">
+      <div class="benchmark">
+        <div class="tri"></div>
+        <div class="lab">传统拨测 · 从机房看机房</div>
+        <div class="val">8<small> 分钟后</small></div>
+        <div class="note">等连续三次超阈值才告警。测绘学上这叫「事后补测」。</div>
+      </div>
+      <div class="benchmark hl">
+        <div class="tri" style="border-color:var(--red-ink)"></div>
+        <div class="lab">BEACON 电报 · 过去 90 天 47 起事故中位数</div>
+        <div class="val">−4′48″</div>
+        <div class="note">比传统告警早到。附交叉验证证据与建议排查段。</div>
+      </div>
+      <div class="benchmark">
+        <div class="tri"></div>
+        <div class="lab">用户投诉 · 最后到达的信号</div>
+        <div class="val" style="font-size:34px;color:#8A8E96">最后</div>
+        <div class="note">超话、帖子、电话。不该让用户替你测绘。</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>BEACON · EDGE LINK SURVEY — 每一张图幅都可回放</span>
+    <span>DECLINATION 2°14′W · UPTIME 99.98%</span>
+    <span>SHEET N°218 · PRINTED 2026-12-08</span>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Mobile UI Design — Token 与组件状态总览</title>
+<style>
+/* ===== Design Tokens（§2，默认蓝） ===== */
+:root{
+  --primary:#4D7CFE; --primary-soft:#EAF1FF; --primary-deep:#2F5FE0; --primary-grad-1:#5B8AFF;
+  --shadow-primary:0 10px 26px rgba(77,124,254,.28);
+  --bg:#F4F6FB; --card:#FFFFFF;
+  --text-main:#1C2333; --text-sub:#8A93A6; --text-light:#B4BCCB;
+  --success:#34C77B; --warning:#FF9F43; --danger:#FF6B6B;
+  --success-soft:#E9FAF1; --warning-soft:#FFF4E5; --danger-soft:#FFECEC;
+  --surface-mute:#F1F3F8; --line:#F2F4F9; --track:#E9EDF5; --switch-off:#E3E7EF;
+  --radius:16px; --radius-sm:12px; --radius-pill:999px;
+  --shadow:0 6px 20px rgba(46,70,130,0.06);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+body{font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif;background:var(--bg);color:var(--text-main);padding:40px 32px 56px;max-width:1280px;margin:0 auto}
+h1{font-size:22px;font-weight:700;margin-bottom:4px}
+.sub{font-size:13px;color:var(--text-sub);margin-bottom:28px}
+h2{font-size:15px;font-weight:600;margin:32px 0 12px}
+h2 .n{font-size:11px;color:var(--text-light);font-weight:500;margin-left:8px}
+.themes{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.theme-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 14px 12px}
+.t-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.t-name{font-size:12px;font-weight:600}
+.t-hex{font-size:10px;color:var(--text-light);font-family:ui-monospace,Menlo,monospace}
+.swatches{display:flex;flex-direction:column;gap:6px}
+.sw{height:28px;border-radius:var(--radius-sm);display:flex;align-items:center;padding:0 10px;font-size:10px;font-weight:600}
+.sw.primary{background:var(--p);color:#fff}
+.sw.soft{background:var(--s);color:var(--p)}
+.sw.deep{background:var(--d);color:#fff}
+.sw .k{opacity:.75;font-weight:500;margin-left:auto;font-family:ui-monospace,Menlo,monospace;font-size:9px}
+.t-grad{height:28px;border-radius:var(--radius-sm);margin-top:6px;background:linear-gradient(135deg,var(--s),var(--p),var(--d))}
+.t-shadow{height:28px;border-radius:var(--radius-sm);margin-top:6px;background:var(--card);box-shadow:var(--shadow-primary);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--primary)}
+.c1{--p:#4D7CFE;--s:#EAF1FF;--d:#2F5FE0;color:var(--primary)}
+.c2{--p:#34C77B;--s:#E9FAF1;--d:#1FA65D;color:var(--success)}
+.c3{--p:#7B61FF;--s:#F0EDFF;--d:#5A3FE0;color:#7B61FF}
+.c4{--p:#FF8A5C;--s:#FFF0E8;--d:#E06A38;color:#FF8A5C}
+.c5{--p:#3D6FE0;--s:#E8EEFB;--d:#2A50B8;color:#3D6FE0}
+.theme-card .sw.primary{background:var(--p)}
+.theme-card .sw.soft{background:var(--s);color:var(--p)}
+.theme-card .sw.deep{background:var(--d)}
+.theme-card .t-grad{background:linear-gradient(135deg,var(--s),var(--p),var(--d))}
+.theme-card .t-shadow{color:var(--p)}
+
+.panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px}
+.row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.row+.row{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.slabel{width:74px;flex-shrink:0;font-size:11px;color:var(--text-sub);font-weight:600}
+
+/* 按钮 */
+.btn{height:48px;border-radius:var(--radius-pill);padding:0 26px;font-size:15px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;font-family:inherit}
+.btn.primary{background:var(--primary);color:#fff}
+.btn.primary.pressed{background:var(--primary-deep)}
+.btn.primary.disabled{background:var(--track);color:var(--text-light);box-shadow:none}
+.btn.primary.loading{background:var(--primary);color:#fff}
+.btn.secondary{background:var(--primary-soft);color:var(--primary)}
+.btn.secondary.pressed{box-shadow:inset 0 0 0 1px var(--primary)}
+.btn.secondary.disabled{background:var(--surface-mute);color:var(--text-light)}
+.btn.text{height:32px;padding:0 10px;background:transparent;color:var(--primary);font-size:14px}
+.btn.text.pressed{color:var(--primary-deep);background:var(--primary-soft)}
+.btn.text.disabled{color:var(--text-light)}
+.spinner{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:var(--card)}
+
+/* 输入行 */
+.field{width:210px;border-radius:var(--radius-sm);padding:10px 12px;background:var(--card);border:1px solid var(--line)}
+.field .lb{font-size:12px;color:var(--text-sub);margin-bottom:2px}
+.field .val{font-size:14px;font-weight:500;color:var(--text-main)}
+.field.focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.field.error{border-color:var(--danger)}
+.field.error .val{color:var(--text-main)}
+.err{font-size:11px;color:var(--danger);margin-top:4px}
+.field.disabled{background:var(--surface-mute);border-color:var(--surface-mute)}
+.field.disabled .val{color:var(--text-sub)}
+
+/* 开关 & chip & 滑杆 */
+.sw-t{width:40px;height:22px;border-radius:11px;background:var(--primary);position:relative}
+.sw-t::after{content:"";position:absolute;right:2px;top:2px;width:18px;height:18px;border-radius:50%;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.sw-t.off{background:var(--switch-off)}
+.sw-t.off::after{right:auto;left:2px}
+.sw-t.pressed::after{width:20px;height:20px;top:1px;right:1px}
+.sw-t.dis{opacity:.5}
+.chip{font-size:11px;font-weight:600;padding:3px 8px;border-radius:var(--radius-pill);background:var(--card);color:var(--text-sub);box-shadow:var(--shadow)}
+.chip.on{background:var(--primary);color:#fff}
+.chip.soft{background:var(--primary-soft);color:var(--primary);box-shadow:none}
+.chip.dis{background:var(--surface-mute);color:var(--text-light);box-shadow:none}
+.slider{position:relative;height:6px;border-radius:3px;background:var(--track);width:220px}
+.slider .fill{position:absolute;left:0;top:0;bottom:0;width:64%;background:var(--primary);border-radius:3px}
+.slider .dot{position:absolute;left:64%;top:50%;transform:translate(-50%,-50%);width:18px;height:18px;border-radius:50%;background:var(--card);border:4px solid var(--primary);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.slider.pressed .dot{width:22px;height:22px}
+.slider.dis{opacity:.4}
+.badge{font-size:11px;font-weight:600;padding:3px 8px;border-radius:var(--radius-pill);background:var(--success-soft);color:var(--success)}
+.badge.warn{background:var(--warning-soft);color:var(--warning)}
+.badge.dgr{background:var(--danger-soft);color:var(--danger)}
+.badge.mute{background:var(--surface-mute);color:var(--text-light)}
+.lrow{width:180px;flex-shrink:0;background:var(--card);border-radius:var(--radius-sm);padding:12px 14px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow);font-size:14px;font-weight:600}
+.lrow.pressed{background:var(--bg);box-shadow:none}
+.lrow.dis{color:var(--text-light)}
+.lrow .grow{flex:1}
+.lrow .arrow{color:var(--text-light);font-size:16px}
+
+/* 页面级状态 */
+.states{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.state-box{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px}
+.state-box .tt{font-size:11px;color:var(--text-sub);font-weight:600;letter-spacing:.06em;position:absolute;top:12px;left:16px}
+.state-box{position:relative}
+.empty-ic{width:64px;height:64px;border-radius:50%;background:var(--surface-mute);display:flex;align-items:center;justify-content:center;color:var(--text-light)}
+.empty-ic.err{background:var(--danger-soft);color:var(--danger)}
+.empty-tx{font-size:13px;color:var(--text-sub)}
+.state-box .btn.small{height:38px;border-radius:var(--radius-pill);padding:0 20px;font-size:13px;background:var(--primary-soft);color:var(--primary);border:none;font-weight:600;font-family:inherit}
+.sk{width:82%;height:44px;border-radius:var(--radius-sm);background:var(--surface-mute);opacity:.6}
+.sk.w80{width:66%}.sk.w60{width:50%}.sk.w50{width:82%}
+.state-box .sk-note{font-size:10px;color:var(--text-light)}
+</style>
+</head>
+<body>
+<h1>Design Tokens & 组件状态总览</h1>
+<div class="sub">改 §2 token 后照此对照：5 套配色色卡 · 按钮/输入/开关/chip/滑杆/列表 状态矩阵 · 页面级空态/加载/错误</div>
+
+<h2>色彩方案（5 套）<span class="n">换肤只改 primary / primary-soft / primary-deep / primary-grad-1 / shadow-primary</span></h2>
+<div class="themes">
+  <div class="theme-card c1"><div class="t-head"><span class="t-name">智能家居/工具</span><span class="t-hex">#4D7CFE</span></div>
+    <div class="swatches"><div class="sw primary">主色<span class="k">--primary</span></div><div class="sw soft">浅底<span class="k">--primary-soft</span></div><div class="sw deep">深<span class="k">--primary-deep</span></div></div><div class="t-grad"></div><div class="t-shadow">shadow-primary</div></div>
+  <div class="theme-card c2"><div class="t-head"><span class="t-name">健康/生活</span><span class="t-hex">#34C77B</span></div>
+    <div class="swatches"><div class="sw primary">主色<span class="k">--primary</span></div><div class="sw soft">浅底<span class="k">--primary-soft</span></div><div class="sw deep">深<span class="k">--primary-deep</span></div></div><div class="t-grad"></div><div class="t-shadow">shadow-primary</div></div>
+  <div class="theme-card c3"><div class="t-head"><span class="t-name">科技/创意</span><span class="t-hex">#7B61FF</span></div>
+    <div class="swatches"><div class="sw primary">主色<span class="k">--primary</span></div><div class="sw soft">浅底<span class="k">--primary-soft</span></div><div class="sw deep">深<span class="k">--primary-deep</span></div></div><div class="t-grad"></div><div class="t-shadow">shadow-primary</div></div>
+  <div class="theme-card c4"><div class="t-head"><span class="t-name">电商/活力</span><span class="t-hex">#FF8A5C</span></div>
+    <div class="swatches"><div class="sw primary">主色<span class="k">--primary</span></div><div class="sw soft">浅底<span class="k">--primary-soft</span></div><div class="sw deep">深<span class="k">--primary-deep</span></div></div><div class="t-grad"></div><div class="t-shadow">shadow-primary</div></div>
+  <div class="theme-card c5"><div class="t-head"><span class="t-name">金融/稳重</span><span class="t-hex">#3D6FE0</span></div>
+    <div class="swatches"><div class="sw primary">主色<span class="k">--primary</span></div><div class="sw soft">浅底<span class="k">--primary-soft</span></div><div class="sw deep">深<span class="k">--primary-deep</span></div></div><div class="t-grad"></div><div class="t-shadow">shadow-primary</div></div>
+</div>
+
+<h2>组件状态矩阵<span class="n">§4.1 —— 状态用独立 class，不靠 :hover</span></h2>
+<div class="panel">
+  <div class="row"><span class="slabel">主按钮</span>
+    <span class="btn primary">默认</span><span class="btn primary pressed">按压</span><span class="btn primary disabled">禁用</span><span class="btn primary loading"><span class="spinner"></span>提交中…</span>
+  </div>
+  <div class="row"><span class="slabel">次按钮</span>
+    <span class="btn secondary">默认</span><span class="btn secondary pressed">按压</span><span class="btn secondary disabled">禁用</span>
+    <span class="btn text">链接默认</span><span class="btn text pressed">链接按压</span><span class="btn text disabled">链接禁用</span>
+  </div>
+  <div class="row"><span class="slabel">输入行</span>
+    <div class="field"><div class="lb">昵称</div><div class="val">James</div></div>
+    <div class="field focus"><div class="lb">邮箱（聚焦）</div><div class="val">james@example.com</div></div>
+    <div class="field error"><div class="lb">手机号（错误）</div><div class="val">138 0000</div><div class="err">请输入 11 位手机号</div></div>
+    <div class="field disabled"><div class="lb">账号（禁用）</div><div class="val">12345678</div></div>
+  </div>
+  <div class="row"><span class="slabel">开关 chip</span>
+    <span class="sw-t"></span><span class="sw-t off"></span><span class="sw-t pressed"></span><span class="sw-t dis"></span>
+    <span style="width:10px"></span>
+    <span class="chip">默认</span><span class="chip on">选中</span><span class="chip soft">按压</span><span class="chip dis">禁用</span>
+    <span style="width:10px"></span>
+    <span class="badge">成功</span><span class="badge warn">警告</span><span class="badge dgr">危险</span><span class="badge mute">离线</span>
+  </div>
+  <div class="row"><span class="slabel">滑杆 列表</span>
+    <div class="slider"><div class="fill"></div><div class="dot"></div></div>
+    <div class="slider pressed"><div class="fill"></div><div class="dot"></div></div>
+    <div class="slider dis"><div class="fill"></div><div class="dot"></div></div>
+    <div class="lrow"><span class="grow">列表行默认</span><span class="arrow">›</span></div>
+    <div class="lrow pressed"><span class="grow">列表行按压</span><span class="arrow">›</span></div>
+    <div class="lrow dis"><span class="grow">列表行禁用</span><span class="arrow">›</span></div>
+  </div>
+</div>
+
+<h2>页面级状态<span class="n">§4.1 —— 空态 / 加载 / 错误</span></h2>
+<div class="states">
+  <div class="state-box">
+    <span class="tt">空态</span>
+    <div class="empty-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M8 15h8"/></svg></div>
+    <div class="empty-tx">暂无设备</div>
+    <button class="btn small">添加设备</button>
+  </div>
+  <div class="state-box">
+    <span class="tt">加载</span>
+    <div class="sk"></div><div class="sk w50"></div><div class="sk"></div>
+    <div class="sk-note">3 条骨架卡 · surface-mute · opacity .6</div>
+  </div>
+  <div class="state-box">
+    <span class="tt">错误</span>
+    <div class="empty-ic err"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg></div>
+    <div class="empty-tx">加载失败</div>
+    <button class="btn small">重试</button>
+  </div>
+</div>
+
+</body>
+</html>

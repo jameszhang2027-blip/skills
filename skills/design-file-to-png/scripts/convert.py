@@ -23,6 +23,13 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 
+# 上架包限两级目录：formatters/ 打为 scripts/formatters.zip。
+# 本地仓库存在 formatters/ 目录时优先用目录；打包版只有 zip，走 Python 原生 zipimport。
+_fmt_dir = os.path.join(_HERE, "formatters")
+_fmt_zip = os.path.join(_HERE, "formatters.zip")
+if not os.path.isdir(_fmt_dir) and os.path.isfile(_fmt_zip):
+    sys.path.insert(0, _fmt_zip)
+
 from formatters import (  # noqa: E402
     EXT_MAP,
     SUPPORTED_EXTENSIONS,

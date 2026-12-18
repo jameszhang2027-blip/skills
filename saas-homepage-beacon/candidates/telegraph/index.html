@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>BEACON — 每次故障，都先发电报</title>
+<style>
+  :root{
+    --void:#0B0A08;
+    --amber:#FFB000;
+    --amber-dim:#8a6200;
+    --amber-ghost:rgba(255,176,0,.14);
+    --green:#33FF66;
+    --red:#FF4433;
+    --ink:#E8DCC0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--void);
+    color:var(--ink);
+    font-family:"PingFang SC","Helvetica Neue",sans-serif;
+    overflow-x:hidden;
+  }
+  .mono{font-family:"SF Mono",Menlo,Monaco,monospace}
+
+  /* 莫尔斯背景：把「BEACON MONITORS EVERY EDGE」编码成点划，横向贯穿 */
+  .morse-bg{
+    position:fixed;inset:0;z-index:0;opacity:.5;pointer-events:none;
+    background-image:
+      radial-gradient(circle 2px at 40px 8px, var(--amber-ghost) 98%, transparent),
+      radial-gradient(circle 2px at 50px 8px, var(--amber-ghost) 98%, transparent),
+      radial-gradient(circle 2px at 66px 8px, var(--amber-ghost) 98%, transparent),
+      radial-gradient(circle 2px at 92px 8px, var(--amber-ghost) 98%, transparent);
+    background-size:140px 26px;
+    background-repeat:repeat;
+  }
+
+  .wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 48px}
+
+  /* 顶栏：像发报机的铭牌 */
+  nav{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:28px 0;border-bottom:1px solid rgba(255,176,0,.25);
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-mark{
+    width:34px;height:34px;border:1px solid var(--amber);
+    display:grid;place-items:center;font-family:"SF Mono",Menlo,monospace;
+    color:var(--amber);font-size:13px;letter-spacing:.05em;
+  }
+  .brand-name{color:var(--amber);font-family:"SF Mono",Menlo,monospace;font-weight:700;letter-spacing:.35em;font-size:15px}
+  .nav-links{display:flex;gap:36px;font-size:13.5px;color:#a89878}
+  .nav-links b{color:var(--ink);font-weight:500}
+  .nav-cta{
+    border:1px solid var(--amber);color:var(--amber);padding:9px 20px;
+    font-size:13px;letter-spacing:.1em;font-family:"SF Mono",Menlo,monospace;
+  }
+
+  /* HERO：电报文排版——收报头 + 正文大字 */
+  header.hero{padding:110px 0 96px;position:relative}
+  .telegraph-head{
+    display:flex;gap:28px;align-items:baseline;
+    font-family:"SF Mono",Menlo,monospace;font-size:12.5px;color:var(--amber-dim);
+    letter-spacing:.14em;margin-bottom:44px;
+  }
+  .telegraph-head .stamp{
+    border:1px solid var(--amber-dim);color:var(--amber);
+    padding:4px 10px;transform:rotate(-1.2deg);
+  }
+  h1{
+    font-size:clamp(52px,6.6vw,92px);line-height:1.14;font-weight:600;
+    letter-spacing:.01em;max-width:18em;
+  }
+  h1 .amber{color:var(--amber)}
+  h1 .dim{color:#6f6250}
+  .hero-sub{
+    margin-top:40px;font-size:17px;line-height:1.9;color:#b0a184;max-width:34em;
+  }
+  .hero-sub b{color:var(--ink);font-weight:500}
+  .hero-actions{margin-top:48px;display:flex;gap:20px;align-items:center}
+  .btn-primary{
+    background:var(--amber);color:#1a1200;border:none;padding:15px 34px;
+    font-size:14.5px;font-weight:600;letter-spacing:.06em;
+    font-family:"SF Mono",Menlo,monospace;
+  }
+  .btn-ghost{
+    border:1px solid rgba(255,176,0,.4);color:var(--amber);background:none;
+    padding:15px 30px;font-size:14.5px;font-family:"SF Mono",Menlo,monospace;letter-spacing:.06em;
+  }
+  .hero-meta{margin-top:60px;font-family:"SF Mono",Menlo,monospace;font-size:12px;color:#7a6c50;letter-spacing:.08em}
+
+  /* 电报纸带：右侧竖直流动的状态流 */
+  .tape{
+    position:absolute;right:-52px;top:120px;width:190px;
+    border-left:1px solid rgba(255,176,0,.25);padding-left:22px;
+    font-family:"SF Mono",Menlo,monospace;font-size:11px;line-height:2.15;color:#8a7a58;
+  }
+  .tape .t-head{color:var(--amber);letter-spacing:.2em;margin-bottom:10px;font-size:10.5px}
+  .tape .ok::before{content:"·";color:var(--green);margin-right:8px}
+  .tape .fail::before{content:"—";color:var(--red);margin-right:8px}
+  .tape .time{color:#5d5340}
+
+  /* 收报区：一条真正的「电文」面板 */
+  .dispatch{
+    border:1px solid rgba(255,176,0,.3);
+    background:linear-gradient(180deg,rgba(255,176,0,.045),rgba(255,176,0,.015));
+    padding:52px 56px;margin:20px 0 0;
+  }
+  .dispatch-label{
+    font-family:"SF Mono",Menlo,monospace;font-size:11px;color:var(--amber);
+    letter-spacing:.3em;margin-bottom:30px;display:flex;justify-content:space-between;
+  }
+  .dispatch-label span:last-child{color:#7a6c50;letter-spacing:.08em}
+  .dispatch-body{
+    font-family:"SF Mono",Menlo,monospace;font-size:14px;line-height:2.3;color:#cdbd92;
+  }
+  .dispatch-body .k{color:var(--amber)}
+  .dispatch-body .v{color:var(--ink)}
+  .dispatch-body .g{color:#6f6250}
+  .dispatch-body .alert{color:var(--red)}
+
+  /* 区块标题通用：电文段格式 */
+  section{padding:120px 0}
+  .sec-head{display:flex;align-items:baseline;gap:24px;margin-bottom:64px}
+  .sec-no{font-family:"SF Mono",Menlo,monospace;color:var(--amber);font-size:13px;letter-spacing:.2em}
+  h2{font-size:38px;font-weight:600;line-height:1.3;letter-spacing:.01em}
+  .sec-sub{font-size:15px;color:#a89878;margin-top:14px;line-height:1.8;max-width:36em}
+
+  /* 三步流程：横向点划线连接，不等距卡片 */
+  .flow{display:flex;gap:0;align-items:stretch}
+  .flow-step{flex:1;padding-right:44px;position:relative}
+  .flow-step + .flow-step{border-left:1px dashed rgba(255,176,0,.3);padding-left:44px}
+  .flow-step .sig{
+    font-family:"SF Mono",Menlo,monospace;color:var(--amber);font-size:12px;
+    letter-spacing:.18em;margin-bottom:22px;
+  }
+  .flow-step h3{font-size:20px;font-weight:600;margin-bottom:14px}
+  .flow-step p{font-size:14.5px;line-height:1.85;color:#a89878}
+  .flow-step p b{color:var(--ink);font-weight:500}
+  .flow-step .dur{margin-top:18px;font-family:"SF Mono",Menlo,monospace;font-size:12px;color:#7a6c50}
+
+  /* 数字对比：电报 vs 传统 */
+  .compare{display:flex;border:1px solid rgba(255,176,0,.25)}
+  .compare-col{flex:1;padding:44px 48px}
+  .compare-col + .compare-col{border-left:1px solid rgba(255,176,0,.25)}
+  .compare-col .lab{font-family:"SF Mono",Menlo,monospace;font-size:11.5px;letter-spacing:.22em;color:#7a6c50;margin-bottom:26px}
+  .compare-col .big{font-family:"SF Mono",Menlo,monospace;font-size:56px;line-height:1;color:var(--ink)}
+  .compare-col .big em{font-style:normal;color:var(--amber)}
+  .compare-col .note{margin-top:18px;font-size:13.5px;color:#a89878;line-height:1.7}
+
+  footer{
+    border-top:1px solid rgba(255,176,0,.25);padding:44px 0 60px;
+    display:flex;justify-content:space-between;align-items:center;
+    font-family:"SF Mono",Menlo,monospace;font-size:12px;color:#7a6c50;letter-spacing:.1em;
+  }
+  footer .morse-line{color:var(--amber-dim)}
+</style>
+</head>
+<body>
+<div class="morse-bg"></div>
+<div class="wrap">
+  <nav>
+    <div class="brand">
+      <div class="brand-mark">▉</div>
+      <div class="brand-name">BEACON</div>
+    </div>
+    <div class="nav-links">
+      <b>探针网络</b><span>事故复盘</span><span>接入方式</span><span>定价</span>
+    </div>
+    <button class="nav-cta">接入控制台</button>
+  </nav>
+
+  <header class="hero">
+    <div class="telegraph-head">
+      <span class="stamp">REC 20:47:03 UTC+8</span>
+      <span>FROM: EDGE-NODE-217 · TO: ALL OPERATORS</span>
+      <span style="margin-left:auto">PRIORITY ◆ URGENT</span>
+    </div>
+    <h1>每一次故障，<br>都会先<span class="amber">发电报</span>。<br><span class="dim">只是大多数人没收到。</span></h1>
+    <p class="hero-sub">BEACON 把<b> 214 个边缘探针</b>部署在真实用户网络里，持续测量真实 API 延迟。当 TLS 握手变慢、DNS 解析漂移、某地区错误率爬升——<b>你在用户投诉之前收到电报</b>。</p>
+    <div class="hero-actions">
+      <button class="btn-primary">部署第一个探针 →</button>
+      <button class="btn-ghost">看一份真实电文</button>
+    </div>
+    <div class="hero-meta">NO CREDIT CARD · 5 MINUTE SETUP · FREE FOR 3 PROBES</div>
+
+    <aside class="tape">
+      <div class="t-head">— TAPE · LIVE —</div>
+      <div><span class="time">20:47:01</span><br><span class="ok">sh-gz-01 200 OK 42ms</span></div>
+      <div><span class="time">20:46:58</span><br><span class="ok">bj-bgp-04 200 OK 38ms</span></div>
+      <div><span class="time">20:46:55</span><br><span class="fail">sg-edge-09 TLS 4.2s ▲</span></div>
+      <div><span class="time">20:46:52</span><br><span class="ok">sh-gz-03 200 OK 45ms</span></div>
+      <div><span class="time">20:46:49</span><br><span class="ok">hk-ix-02 200 OK 51ms</span></div>
+      <div><span class="time">20:46:44</span><br><span class="fail">us-w-11 DNS 1.9s ▲</span></div>
+    </aside>
+  </header>
+
+  <div class="dispatch">
+    <div class="dispatch-label"><span>◆ DISPATCH NO. 218</span><span>RECEIVED 20:47:03 · DELIVERED TO 12 ON-CALL</span></div>
+    <div class="dispatch-body">
+      <span class="g">//</span> <span class="k">WHAT HAPPENED</span>　<span class="v">上海—广州链路 TLS 握手延迟突增</span> <span class="alert">P95 8.4s</span><br>
+      <span class="g">//</span> <span class="k">WHEN</span>　<span class="v">比你的告警系统早</span> <span class="k">3 分 12 秒</span><br>
+      <span class="g">//</span> <span class="k">EVIDENCE</span>　<span class="v">214 个探针中 38 个同时观测到，含三次重试握手记录</span><br>
+      <span class="g">//</span> <span class="k">SUGGESTED NEXT</span>　<span class="v">检查广骨干线光路 · 查看握手耗时分解图 →</span>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-no">§ 01 — HOW IT WORKS</span>
+    </div>
+    <h2>三段电文，跑完一次完整的守望</h2>
+    <p class="sec-sub">不是又一份「监控大盘」。BEACON 的输出是一封封人能读懂的电文——发生了什么、比告警早多久、下一步查哪里。</p>
+    <div class="flow" style="margin-top:72px">
+      <div class="flow-step">
+        <div class="sig">— · —　SEND</div>
+        <h3>部署探针</h3>
+        <p>一行脚本，把探针<b>埋进真实用户的网络路径</b>——不是从机房 ping 机房，而是从用户所在的位置发报。</p>
+        <div class="dur">部署耗时 ≈ 5 分钟</div>
+      </div>
+      <div class="flow-step">
+        <div class="sig">— — ·　LISTEN</div>
+        <h3>持续收报</h3>
+        <p>探针每 30 秒拍发一次：握手耗时、解析漂移、错误率爬升。基线由<b>前 14 天数据</b>滚动校准，不靠人调阈值。</p>
+        <div class="dur">采样间隔 30s · 基线窗口 14d</div>
+      </div>
+      <div class="flow-step">
+        <div class="sig">· — ·　DISPATCH</div>
+        <h3>发出电文</h3>
+        <p>异常判定后 8 秒内，一封<b>含证据链的电文</b>送达 on-call：哪条链路、什么模式、建议查哪。附三次重试的原始握手记录。</p>
+        <div class="dur">判定 → 送达 ≤ 8 秒</div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="sec-head">
+      <span class="sec-no">§ 02 — THE NUMBER</span>
+    </div>
+    <h2>早到的这几分钟，值多少</h2>
+    <div class="compare" style="margin-top:64px">
+      <div class="compare-col">
+        <div class="lab">传统拨测告警</div>
+        <div class="big">8<small style="font-size:22px;color:#7a6c50"> 分钟后</small></div>
+        <div class="note">从机房视角轮询，等连续 3 次超阈值才触发——那时客服工单已经在排队了。</div>
+      </div>
+      <div class="compare-col">
+        <div class="lab">BEACON 探针电报</div>
+        <div class="big"><em>−4′48″</em></div>
+        <div class="note">过去 90 天 47 起真实事故的中位数：BEACON 电文比传统告警早到 4 分 48 秒。</div>
+      </div>
+      <div class="compare-col">
+        <div class="lab">用户投诉到达</div>
+        <div class="big" style="color:#6f6250">最后才来</div>
+        <div class="note">微博超话、V2EX 帖子、客服电话——你的用户不该是你的监控系统。</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>BEACON © 2026 · 每一封电文都有原始握手记录可回放</span>
+    <span class="morse-line">— · — · ·　— · —　· — · ·</span>
+    <span>STATUS: ALL SYSTEMS WATCHING</span>
+  </footer>
+</div>
+</body>
+</html>

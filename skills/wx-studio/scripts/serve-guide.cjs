@@ -10,13 +10,13 @@ const http = require('http')
 const fs = require('fs')
 const path = require('path')
 
-const ROOT = path.resolve(__dirname, '..', 'assets', 'guide')
+const ROOT = path.resolve(__dirname, '..', 'guide')
 const i = process.argv.indexOf('--port')
 const PORT = i > -1 ? Number(process.argv[i + 1]) : 8090
 const HOST = '127.0.0.1'
 
 if (!fs.existsSync(path.join(ROOT, 'index.html'))) {
-  console.error('[serve-guide] 找不到 assets/guide/index.html')
+  console.error('[serve-guide] 找不到 guide/index.html')
   process.exit(1)
 }
 

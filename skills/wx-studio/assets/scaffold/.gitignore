@@ -1,9 +1,0 @@
-node_modules/
-dist/
-dist-h5/
-.pnpm-store/
-*.log
-private.*
-.DS_Store
-.swc/
-coverage/
