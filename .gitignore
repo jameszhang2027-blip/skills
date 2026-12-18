@@ -26,3 +26,5 @@ node_modules/
 
 # Logs
 *.log
+# 专家团分享包（可由 sync.sh pack 随时重新生成）
+/fullstack-product-delivery.zip

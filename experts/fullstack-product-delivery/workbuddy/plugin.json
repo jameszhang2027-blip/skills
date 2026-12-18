@@ -1,0 +1,110 @@
+{
+  "name": "fullstack-product-delivery",
+  "version": "1.0.0",
+  "description": "A five-member fullstack product delivery team covering UX interaction, UI design, React frontend, Node.js/Next.js backend, and quality review.",
+  "author": {
+    "name": "TD-jameszhang"
+  },
+  "agents": [
+    "./agents/fullstack-product-delivery-team-lead.md",
+    "./agents/ux-interaction-designer.md",
+    "./agents/ui-visual-designer.md",
+    "./agents/react-frontend-engineer.md",
+    "./agents/nodejs-fullstack-engineer.md",
+    "./agents/quality-reviewer.md"
+  ],
+  "skills": [
+    "./skills/mobile-ui-design",
+    "./skills/ai-designer",
+    "./skills/refine-to-95",
+    "./skills/system-one-code-review",
+    "./skills/wx-studio"
+  ],
+
+  "expertType": "team",
+  "agentName": "fullstack-product-delivery-team-lead",
+  "teamInfo": {
+    "leadAgent": "fullstack-product-delivery-team-lead",
+    "memberAgents": [
+      "ux-interaction-designer",
+      "ui-visual-designer",
+      "react-frontend-engineer",
+      "nodejs-fullstack-engineer",
+      "quality-reviewer"
+    ]
+  },
+
+  "displayName": {
+    "en": "Fullstack Product Delivery Team",
+    "zh": "全栈产品交付团"
+  },
+  "profession": {
+    "en": "Fullstack Product Delivery Team",
+    "zh": "全栈产品交付团"
+  },
+  "displayDescription": {
+    "en": "A fullstack delivery pipeline from interaction and visual design to React/Next.js development and quality review, covering new features, bug fixes, iterations, and mini programs.",
+    "zh": "交互、视觉到 React/Next.js 开发与评审的交付流水线，覆盖新功能、修 bug、迭代与小程序。"
+  },
+  "avatar": "avatars/team.jpg",
+  "categoryId": "02-Engineering",
+  "defaultInitPrompt": {
+    "zh": "帮我从零做一个 Next.js 全栈应用，从设计、开发到评审完整交付",
+    "en": "Build a fullstack Next.js app end to end, from design to review"
+  },
+  "plugin": "fullstack-product-delivery",
+  "tags": [
+    { "en": "Fullstack Delivery", "zh": "全栈交付" },
+    { "en": "UI and UX Design", "zh": "UI 与交互设计" },
+    { "en": "React and Next.js", "zh": "React 与 Next.js" }
+  ],
+  "quickPrompts": [
+    { "en": "Build a fullstack Next.js app end to end, from design to review", "zh": "帮我从零做一个 Next.js 全栈应用，从设计、开发到评审完整交付" },
+    { "en": "Locate, fix and regression-verify this bug end to end", "zh": "帮我修复这个 bug，定位、修复、回归验证一条龙" },
+    { "en": "Iterate on an existing page and pass a quality review", "zh": "帮我把现有页面迭代改版，并过一遍质量评审" }
+  ],
+  "members": [
+    {
+      "id": "fullstack-product-delivery-team-lead",
+      "displayName": { "en": "Cheng Bida", "zh": "程必达" },
+      "profession": { "en": "Delivery Director", "zh": "交付总监" },
+      "avatar": "avatars/fullstack-product-delivery-team-lead.jpg",
+      "role": "lead"
+    },
+    {
+      "id": "ux-interaction-designer",
+      "displayName": { "en": "He Shunchang", "zh": "何顺畅" },
+      "profession": { "en": "Interaction Designer", "zh": "交互设计师" },
+      "avatar": "avatars/ux-interaction-designer.jpg",
+      "role": "member"
+    },
+    {
+      "id": "ui-visual-designer",
+      "displayName": { "en": "Su Yuemu", "zh": "苏悦目" },
+      "profession": { "en": "UI Designer", "zh": "UI 设计师" },
+      "avatar": "avatars/ui-visual-designer.jpg",
+      "role": "member"
+    },
+    {
+      "id": "react-frontend-engineer",
+      "displayName": { "en": "Fu Huanyuan", "zh": "傅还原" },
+      "profession": { "en": "React Frontend Engineer", "zh": "React 前端工程师" },
+      "avatar": "avatars/react-frontend-engineer.jpg",
+      "role": "member"
+    },
+    {
+      "id": "nodejs-fullstack-engineer",
+      "displayName": { "en": "Chang Zaixian", "zh": "常在线" },
+      "profession": { "en": "Node.js Fullstack Engineer", "zh": "Node.js 全栈工程师" },
+      "avatar": "avatars/nodejs-fullstack-engineer.jpg",
+      "role": "member"
+    },
+    {
+      "id": "quality-reviewer",
+      "displayName": { "en": "Yan Baguan", "zh": "严把关" },
+      "profession": { "en": "Quality Reviewer", "zh": "质量评审" },
+      "avatar": "avatars/quality-reviewer.jpg",
+      "role": "member"
+    }
+  ]
+}
